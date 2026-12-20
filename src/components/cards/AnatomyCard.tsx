@@ -23,11 +23,10 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
     frame,
     fps,
     config: { damping: 18, stiffness: 150 },
-    durationInFrames: 20,
+    durationInFrames: 18,
   });
 
-  // Gentle medical zoom-in for subtle motion
-  const imgScale = interpolate(frame, [0, 240], [1.0, 1.055], {
+  const imgScale = interpolate(frame, [0, 300], [1.0, 1.05], {
     extrapolateRight: 'clamp',
   });
 
@@ -39,11 +38,10 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
         width: '100%',
         height: '100%',
         opacity: cardEnter,
-        transform: `translateY(${interpolate(cardEnter, [0, 1], [14, 0])}px)`,
+        transform: `translateY(${interpolate(cardEnter, [0, 1], [12, 0])}px)`,
         fontFamily: TOKENS.font.family,
       }}
     >
-      {/* Warm cream rounded medical illustration card matching EP01 #02 */}
       <div
         style={{
           flex: 1,
@@ -51,8 +49,8 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
           backgroundColor: TOKENS.colors.creamCardBg,
           overflow: 'hidden',
           position: 'relative',
-          boxShadow: '0 20px 46px rgba(0, 0, 0, 0.42)',
-          border: '2px solid rgba(255, 255, 255, 0.25)',
+          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
+          border: `4px solid ${TOKENS.colors.goldPrimary}`,
         }}
       >
         <Img
@@ -65,21 +63,19 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
           }}
         />
 
-        {/* Top-left dark pill badge ("示意動畫" / "解剖示意") */}
         <div
           style={{
             position: 'absolute',
-            top: 24,
-            left: 24,
-            padding: '8px 22px',
+            top: 16,
+            left: 16,
+            padding: '6px 18px',
             borderRadius: TOKENS.radii.pill,
-            backgroundColor: 'rgba(11, 27, 52, 0.88)',
-            border: `1.5px solid ${TOKENS.colors.goldBorder}`,
-            color: TOKENS.colors.goldBright,
-            fontSize: 23,
-            fontWeight: 700,
-            letterSpacing: '0.04em',
-            boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
+            backgroundColor: TOKENS.colors.darkPillBg,
+            border: `2px solid ${TOKENS.colors.goldPrimary}`,
+            color: TOKENS.colors.goldPrimary,
+            fontSize: 20,
+            fontWeight: 800,
+            letterSpacing: '0.03em',
           }}
         >
           {topBadge}
@@ -124,23 +120,22 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                   x2={pin.targetXPct}
                   y2={pin.targetYPct}
                   stroke={accent}
-                  strokeWidth={0.65}
-                  strokeDasharray="1.4 0.8"
+                  strokeWidth={0.7}
+                  strokeDasharray="1.5 0.9"
                 />
                 <circle
                   cx={pin.targetXPct}
                   cy={pin.targetYPct}
-                  r={1.35}
+                  r={1.45}
                   fill={accent}
                   stroke="#FFFFFF"
-                  strokeWidth={0.45}
+                  strokeWidth={0.5}
                 />
               </g>
             );
           })}
         </svg>
 
-        {/* Vector-sharp Traditional Chinese anatomical callout pins */}
         {pins.map((pin, idx) => {
           const delayFrames = Math.round((pin.delaySec ?? 0.4 + idx * 0.45) * fps);
           const pinSpring = spring({
@@ -168,20 +163,20 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 opacity: visible ? pinSpring : 0,
                 display: 'flex',
                 alignItems: 'center',
-                gap: 10,
-                padding: '10px 18px',
-                borderRadius: 16,
-                backgroundColor: 'rgba(11, 27, 52, 0.92)',
+                gap: 8,
+                padding: '8px 14px',
+                borderRadius: 14,
+                backgroundColor: 'rgba(4, 12, 48, 0.92)',
                 border: `2px solid ${accent}`,
-                boxShadow: '0 10px 26px rgba(11, 27, 52, 0.34)',
+                boxShadow: '0 8px 22px rgba(4, 12, 48, 0.35)',
                 whiteSpace: 'nowrap',
                 zIndex: 10,
               }}
             >
               <div
                 style={{
-                  width: 12,
-                  height: 12,
+                  width: 10,
+                  height: 10,
                   borderRadius: '50%',
                   backgroundColor: accent,
                   flexShrink: 0,
@@ -190,10 +185,10 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span
                   style={{
-                    fontSize: 24,
-                    fontWeight: 800,
+                    fontSize: 21,
+                    fontWeight: 900,
                     color: TOKENS.colors.textPrimary,
-                    lineHeight: 1.2,
+                    lineHeight: 1.18,
                   }}
                 >
                   {pin.label}
@@ -201,10 +196,10 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 {pin.sublabel && (
                   <span
                     style={{
-                      fontSize: 17,
-                      fontWeight: 600,
-                      color: TOKENS.colors.goldBright,
-                      lineHeight: 1.25,
+                      fontSize: 15,
+                      fontWeight: 700,
+                      color: TOKENS.colors.goldPrimary,
+                      lineHeight: 1.2,
                     }}
                   >
                     {pin.sublabel}
@@ -216,15 +211,14 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
         })}
       </div>
 
-      {/* Bottom gray medical transparency disclaimer */}
       <div
         style={{
-          marginTop: 12,
+          marginTop: 8,
           paddingLeft: 4,
-          fontSize: 20,
-          fontWeight: 500,
-          color: TOKENS.colors.textMuted,
-          letterSpacing: '0.01em',
+          fontSize: 17,
+          fontWeight: 600,
+          color: TOKENS.colors.textSecondary,
+          opacity: 0.85,
         }}
       >
         {disclaimer}

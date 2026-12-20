@@ -32,7 +32,6 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // In final mode, seamlessly switch to the approved clinical/filmed media if attached
   if (mode === 'final' && finalMedia) {
     if (finalMedia.kind === 'video') {
       return (
@@ -56,7 +55,7 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
     frame,
     fps,
     config: { damping: 18, stiffness: 150 },
-    durationInFrames: 20,
+    durationInFrames: 18,
   });
 
   return (
@@ -65,88 +64,83 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
         width: '100%',
         height: '100%',
         borderRadius: TOKENS.radii.card,
-        border: `2px solid ${TOKENS.colors.cardDarkBorder}`,
+        border: `4px solid ${TOKENS.colors.goldPrimary}`,
         backgroundColor: TOKENS.colors.cardDarkBg,
-        padding: 18,
+        padding: 14,
         display: 'flex',
         opacity: cardEnter,
-        transform: `translateY(${interpolate(cardEnter, [0, 1], [14, 0])}px)`,
-        boxShadow: '0 20px 46px rgba(0, 0, 0, 0.42)',
+        transform: `translateY(${interpolate(cardEnter, [0, 1], [12, 0])}px)`,
+        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.48)',
         fontFamily: TOKENS.font.family,
       }}
     >
-      {/* Signature inner dashed muted-gold border matching EP01 #05-#07 */}
       <div
         style={{
           flex: 1,
           borderRadius: TOKENS.radii.innerCard,
           border: `2px dashed ${TOKENS.colors.cardDashedBorder}`,
-          padding: '44px 48px',
+          padding: '26px 34px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
         }}
       >
         <div>
-          {/* Large gold index numeral */}
-          <div
-            style={{
-              fontSize: 96,
-              fontWeight: 800,
-              color: TOKENS.colors.goldPrimary,
-              lineHeight: 1.0,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            {indexLabel}
+          {/* Top row: Big yellow index + heading side-by-side so it fits 544px stage cleanly */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+            <div
+              style={{
+                fontSize: 72,
+                fontWeight: 900,
+                color: TOKENS.colors.goldPrimary,
+                lineHeight: 1.0,
+              }}
+            >
+              {indexLabel}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div
+                style={{
+                  fontSize: 34,
+                  fontWeight: 900,
+                  color: TOKENS.colors.textPrimary,
+                  lineHeight: 1.2,
+                }}
+              >
+                {heading}
+              </div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignSelf: 'flex-start',
+                  padding: '5px 18px',
+                  borderRadius: TOKENS.radii.pill,
+                  backgroundColor: TOKENS.colors.olivePillBg,
+                  border: `1.5px solid ${TOKENS.colors.olivePillBorder}`,
+                  color: TOKENS.colors.goldPrimary,
+                  fontSize: 20,
+                  fontWeight: 800,
+                }}
+              >
+                {statusBadge}
+              </div>
+            </div>
           </div>
 
-          {/* Bold white clinical section heading */}
-          <div
-            style={{
-              marginTop: 22,
-              fontSize: 44,
-              fontWeight: 800,
-              color: TOKENS.colors.textPrimary,
-              lineHeight: 1.3,
-            }}
-          >
-            {heading}
-          </div>
-
-          {/* Muted olive-gold status pill */}
-          <div
-            style={{
-              marginTop: 28,
-              display: 'inline-flex',
-              padding: '10px 26px',
-              borderRadius: TOKENS.radii.pill,
-              backgroundColor: TOKENS.colors.olivePillBg,
-              border: `1.5px solid ${TOKENS.colors.olivePillBorder}`,
-              color: TOKENS.colors.goldBright,
-              fontSize: 25,
-              fontWeight: 700,
-              letterSpacing: '0.03em',
-            }}
-          >
-            {statusBadge}
-          </div>
-
-          {/* Bulleted filming / clinical asset checklist */}
           <ul
             style={{
-              marginTop: 34,
-              paddingLeft: 8,
+              marginTop: 24,
+              paddingLeft: 4,
               listStyle: 'none',
               display: 'flex',
               flexDirection: 'column',
-              gap: 20,
+              gap: 14,
             }}
           >
             {bullets.map((bullet, idx) => {
               const itemFade = interpolate(
                 frame,
-                [8 + idx * 5, 18 + idx * 5],
+                [6 + idx * 5, 14 + idx * 5],
                 [0, 1],
                 { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
               );
@@ -157,22 +151,14 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
                     opacity: itemFade,
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: 16,
-                    fontSize: 31,
-                    fontWeight: 600,
+                    gap: 14,
+                    fontSize: 29,
+                    fontWeight: 800,
                     color: TOKENS.colors.textPrimary,
-                    lineHeight: 1.4,
+                    lineHeight: 1.35,
                   }}
                 >
-                  <span
-                    style={{
-                      color: TOKENS.colors.goldPrimary,
-                      fontSize: 30,
-                      lineHeight: 1.35,
-                    }}
-                  >
-                    •
-                  </span>
+                  <span style={{ color: TOKENS.colors.goldPrimary, fontSize: 28 }}>•</span>
                   <span>{bullet}</span>
                 </li>
               );
@@ -180,16 +166,15 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
           </ul>
         </div>
 
-        {/* Bottom clinical compliance / filming safety note */}
         <div
           style={{
-            marginTop: 24,
-            paddingTop: 20,
-            borderTop: '1px solid rgba(148, 163, 184, 0.2)',
-            fontSize: 22,
-            fontWeight: 500,
+            marginTop: 14,
+            paddingTop: 12,
+            borderTop: '1px solid rgba(247, 209, 23, 0.25)',
+            fontSize: 19,
+            fontWeight: 600,
             color: TOKENS.colors.textMuted,
-            lineHeight: 1.5,
+            lineHeight: 1.4,
           }}
         >
           {complianceNote}

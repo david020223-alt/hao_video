@@ -6,17 +6,16 @@ export const BackgroundCanvas: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 42%, ${TOKENS.colors.bgGlow} 0%, ${TOKENS.colors.bgMid} 44%, ${TOKENS.colors.bgOuter} 100%)`,
+        background: `radial-gradient(circle at 44% 34%, ${TOKENS.colors.bgGlow} 0%, ${TOKENS.colors.bgMid} 46%, ${TOKENS.colors.bgOuter} 100%)`,
         fontFamily: TOKENS.font.family,
       }}
     >
-      {/* Subtle architectural vignette */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(180deg, rgba(6,15,32,0.35) 0%, rgba(6,15,32,0) 20%, rgba(6,15,32,0) 78%, rgba(4,10,22,0.55) 100%)',
+            'linear-gradient(180deg, rgba(2,8,38,0.45) 0%, rgba(2,8,38,0) 18%, rgba(2,8,38,0) 76%, rgba(2,6,28,0.65) 100%)',
         }}
       />
     </AbsoluteFill>

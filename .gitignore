@@ -9,6 +9,8 @@ Thumbs.db
 .env
 .env.local
 
-# Optional large private presenter/raw training footage (keep public sample assets tracked)
+# Optional large private presenter/raw training footage & rendered media (keep lightweight templates/images tracked)
 raw_footage/
 private_assets/
+public/episodes/**/dr_hao_*.mp4
+public/episodes/**/google_flow_*.mp4

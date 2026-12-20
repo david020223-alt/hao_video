@@ -7,9 +7,6 @@ interface SubtitleBarProps {
   subtitles: SubtitleCue[];
 }
 
-/**
- * Splits text containing 【highlighted】 markers into styled inline spans.
- */
 function parseHighlightedText(text: string): { content: string; highlight: boolean }[] {
   const parts: { content: string; highlight: boolean }[] = [];
   const regex = /【([^】]+)】/g;
@@ -55,15 +52,15 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
 
   const cueLocalFrames = (currentSec - activeCue.startSec) * fps;
   const cueRemainingFrames = (activeCue.endSec - currentSec) * fps;
-  const fadeIn = interpolate(cueLocalFrames, [0, 6], [0, 1], {
+  const fadeIn = interpolate(cueLocalFrames, [0, 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const fadeOut = interpolate(cueRemainingFrames, [0, 5], [0, 1], {
+  const fadeOut = interpolate(cueRemainingFrames, [0, 4], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const translateY = interpolate(cueLocalFrames, [0, 7], [8, 0], {
+  const translateY = interpolate(cueLocalFrames, [0, 6], [6, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -75,9 +72,9 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
       style={{
         position: 'absolute',
         top: TOKENS.layout.subtitleTop,
-        left: 64,
-        right: 64,
-        minHeight: 140,
+        left: TOKENS.layout.paddingLeft,
+        width: TOKENS.layout.contentWidth,
+        minHeight: 128,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -90,12 +87,12 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
     >
       <div
         style={{
-          fontSize: 44,
-          fontWeight: 700,
-          lineHeight: 1.42,
+          fontSize: 40,
+          fontWeight: 800,
+          lineHeight: 1.38,
           letterSpacing: '0.02em',
           color: TOKENS.colors.textPrimary,
-          textShadow: '0 4px 18px rgba(0, 0, 0, 0.72)',
+          textShadow: '0 4px 18px rgba(0, 0, 0, 0.85)',
           whiteSpace: 'pre-line',
         }}
       >
@@ -104,9 +101,9 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
             key={i}
             style={{
               color: seg.highlight
-                ? TOKENS.colors.goldBright
+                ? TOKENS.colors.goldPrimary
                 : TOKENS.colors.textPrimary,
-              fontWeight: seg.highlight ? 800 : 700,
+              fontWeight: 900,
             }}
           >
             {seg.content}

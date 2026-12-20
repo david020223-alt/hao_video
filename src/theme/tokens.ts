@@ -1,6 +1,11 @@
 /**
- * Design tokens faithfully calibrated to the Dr. Cheng Hao Sports Medicine
- * 9:16 micro-slide Short template ("球星傷病解密" series).
+ * Design tokens calibrated to the YouTube Shorts / IG Reels safe-zone
+ * sports-medicine broadcast layout ("球星傷病解密" series).
+ *
+ * Key safe zones on 1080x1920 canvas:
+ * - Top 0..172px: clear for Shorts back/search/menu bar
+ * - Right 904..1080px (176px): clear for Shorts Like/Comment/Share/Remix column
+ * - Bottom 1500..1920px (420px): clear for channel avatar, subscribe pill, title & nav bar
  */
 export const TOKENS = {
   canvas: {
@@ -9,61 +14,66 @@ export const TOKENS = {
     fps: 30,
   },
   colors: {
-    // Deep medical editorial navy gradient
-    bgOuter: '#08152B',
-    bgMid: '#0D2140',
-    bgGlow: '#15315C',
+    // Rich midnight royal-navy broadcast canvas
+    bgOuter: '#030A2E',
+    bgMid: '#07144A',
+    bgGlow: '#0F2470',
 
     // Card surfaces
-    cardDarkBg: 'rgba(13, 30, 58, 0.88)',
-    cardDarkBorder: 'rgba(212, 175, 55, 0.34)',
-    cardDashedBorder: 'rgba(212, 175, 55, 0.48)',
+    cardDarkBg: 'rgba(7, 20, 68, 0.90)',
+    cardDarkBorder: '#F7D117',
+    cardSubtleBorder: 'rgba(247, 209, 23, 0.55)',
+    cardDashedBorder: 'rgba(247, 209, 23, 0.62)',
     creamCardBg: '#F6F2EB',
 
-    // Gold accent palette
-    goldBright: '#F2C94C',
-    goldPrimary: '#E5B94B',
-    goldMuted: '#C9A243',
-    goldBorder: 'rgba(229, 185, 75, 0.72)',
-    goldPillBg: 'rgba(196, 158, 60, 0.22)',
-    olivePillBg: 'rgba(143, 120, 56, 0.42)',
-    olivePillBorder: 'rgba(212, 175, 55, 0.48)',
+    // Vibrant broadcast yellow / gold accent palette
+    goldBright: '#FFE033',
+    goldPrimary: '#F7D117',
+    goldMuted: '#D9B616',
+    goldBorder: '#F7D117',
+    goldPillBg: 'rgba(247, 209, 23, 0.16)',
+    olivePillBg: 'rgba(180, 148, 28, 0.34)',
+    olivePillBorder: 'rgba(247, 209, 23, 0.62)',
 
     // Text hierarchy
-    textPrimary: '#F8FAFC',
-    textSecondary: '#CBD5E1',
-    textMuted: '#8FA3BF',
-    textDark: '#0B1B34',
+    textPrimary: '#FFFFFF',
+    textSecondary: '#E2E8F0',
+    textMuted: '#A8B7D4',
+    textDark: '#040C30',
 
     // Pill & badge surfaces
-    darkPillBg: 'rgba(8, 21, 43, 0.78)',
-    inactivePillBg: 'rgba(15, 34, 64, 0.85)',
-    inactivePillBorder: 'rgba(148, 163, 184, 0.55)',
+    darkPillBg: 'rgba(4, 12, 48, 0.88)',
+    inactivePillBg: 'rgba(9, 24, 78, 0.92)',
+    inactivePillBorder: 'rgba(203, 213, 225, 0.6)',
 
-    // Alert/medical highlight (used sparingly for clinical callouts)
-    clinicalCoral: '#E06D53',
+    // Clinical highlight accent
+    clinicalCoral: '#FF6B57',
   },
   layout: {
-    // Horizontal padding on 1080px canvas
-    paddingX: 56,
-    // Vertical zone coordinates (1920px height; bottom ~240px reserved for Shorts/Reels UI safe zone)
-    headerTop: 72,
-    stageTop: 248,
-    stageHeight: 790,
-    middleZoneTop: 1106,
-    middleZoneHeight: 332,
-    pipWidth: 276,
-    pipHeight: 312,
-    subtitleTop: 1492,
-    bottomSafeZone: 240,
+    // Asymmetric horizontal safe margins to completely clear Shorts right-side buttons
+    paddingLeft: 48,
+    paddingRight: 176,
+    contentWidth: 1080 - 48 - 176, // 856px
+
+    // Vertical layout bands (1920px height)
+    headerTop: 170,
+    breadcrumbTop: 382,
+    stageTop: 432,
+    stageHeight: 518,
+    middleZoneTop: 1066,
+    middleZoneHeight: 232,
+    pipWidth: 316,
+    pipHeight: 232,
+    subtitleTop: 1336,
+    bottomSafeZone: 420,
   },
   radii: {
-    card: 28,
-    innerCard: 20,
-    pip: 24,
+    card: 24,
+    innerCard: 18,
+    pip: 20,
     pill: 999,
   },
   font: {
-    family: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif',
+    family: '"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif',
   },
 } as const;

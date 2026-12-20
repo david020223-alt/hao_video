@@ -1,13 +1,17 @@
 {
   "id": "ep02_ajay_mitchell_acl",
+  "seriesTitle": "球星傷病解密",
+  "episodeTag": "EP02",
+  "heroTitleWhite": "前十字韌帶",
+  "heroTitleGold": "撕裂傷",
   "seriesBadge": "球星傷病解密 EP02",
   "title": "雷霆隊後衛米契爾（Ajay Mitchell）左膝 ACL + MCL 撕裂：為什麼兩條韌帶會一起斷？",
   "mode": "review",
   "fps": 30,
   "presenter": {
     "nameBadge": "程皓醫師 | 運動醫學",
-    "videoSrc": "",
-    "fallbackPortraitSrc": "",
+    "videoSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_ep02_clinic.mp4",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_avatar.jpg",
     "audioSrc": "",
     "audioVolume": 1
   },
@@ -16,7 +20,7 @@
       "id": "hook_case",
       "index": "01",
       "breadcrumb": "球星傷病開場",
-      "durationSec": 9,
+      "durationSec": 15.8,
       "showHeader": true,
       "showPiP": true,
       "showPiPBadge": true,
@@ -30,14 +34,12 @@
           "creditLine1": "照片：Daiei Onoguchi | CC BY 4.0",
           "creditLine2": "Wikimedia Commons"
         },
+        "actionVideoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_game_action.mp4",
+        "actionVideoBadge": "AI 動態打球示意",
         "caseBadge": "2026.12.20 確診",
         "caseTitle": "左膝雙重韌帶撕裂",
         "caseSubtitle": "ACL 前十字韌帶 ＋ MCL 內側副韌帶",
         "facts": [
-          {
-            "label": "所屬球隊與位置",
-            "value": "奧克拉荷馬雷霆隊 後衛"
-          },
           {
             "label": "確診傷勢部位",
             "value": "左膝 ACL ＋ MCL 撕裂",
@@ -49,28 +51,33 @@
             "highlight": true
           }
         ],
-        "footerNote": "資料來源：球隊官方傷情公告（2026 年 12 月），僅供衛教科普參考"
+        "footerNote": "資料來源：球隊官方公告（2026/12）；動態畫面為匿名 AI 示意，非真實轉播"
       },
       "callout": {
         "type": "headline",
         "line1": "ACL ＋ MCL 同時撕裂",
-        "line2Gold": "為什麼一定要動手術？"
+        "line2Gold": "為什麼常常一起斷？"
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.4,
-          "text": "雷霆隊後衛 【Ajay Mitchell 米契爾】\n確診左膝 【ACL 加 MCL】 同時撕裂"
+          "startSec": 0.4,
+          "endSec": 3.6,
+          "text": "大家好，我是運動醫學科【程皓醫師】"
         },
         {
-          "startSec": 3.5,
-          "endSec": 6.4,
+          "startSec": 3.6,
+          "endSec": 8.9,
+          "text": "雷霆隊後衛【米契爾】確診左膝\n【ACL 加 MCL】 同時撕裂"
+        },
+        {
+          "startSec": 8.9,
+          "endSec": 13.0,
           "text": "確定必須接受【手術治療】\n提前報銷 【2026–27 賽季】"
         },
         {
-          "startSec": 6.5,
-          "endSec": 8.9,
-          "text": "這兩條韌帶為什麼常常【一起斷】？"
+          "startSec": 13.0,
+          "endSec": 15.8,
+          "text": "這兩條韌帶為什麼常常【一起斷】呢？"
         }
       ]
     },
@@ -78,7 +85,7 @@
       "id": "anatomy",
       "index": "02",
       "breadcrumb": "ACL 與 MCL 解剖",
-      "durationSec": 8,
+      "durationSec": 10.0,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -95,7 +102,7 @@
             "label": "MCL 內側副韌帶",
             "sublabel": "防止膝蓋向內凹折",
             "tone": "coral",
-            "delaySec": 0.6
+            "delaySec": 5.2
           },
           {
             "xPct": 77,
@@ -105,7 +112,7 @@
             "label": "ACL 前十字韌帶",
             "sublabel": "防止小腿前移與扭轉",
             "tone": "gold",
-            "delaySec": 1.6
+            "delaySec": 0.4
           }
         ]
       },
@@ -116,13 +123,13 @@
       },
       "subtitles": [
         {
-          "startSec": 0.15,
-          "endSec": 4.05,
+          "startSec": 0.0,
+          "endSec": 5.2,
           "text": "【ACL 前十字韌帶】位在膝關節正中央\n負責拉住小腿、穩定【旋轉急停】"
         },
         {
-          "startSec": 4.05,
-          "endSec": 7.85,
+          "startSec": 5.2,
+          "endSec": 10.0,
           "text": "【MCL 內側副韌帶】守在膝蓋內側\n防止膝蓋往內【過度外翻】"
         }
       ]
@@ -131,36 +138,35 @@
       "id": "injury_mechanism",
       "index": "03",
       "breadcrumb": "如何受傷？",
-      "durationSec": 8,
+      "durationSec": 8.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "video_stage",
         "topBadge": "示意動畫",
-        "videoSrc": "",
+        "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_injury.mp4",
         "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_drive_cut.jpg",
         "stepTag": "1 | 切入急停・左膝內扣",
-        "placeholderPromptHint": "Google Flow 匿名室內球場切入急停示意影片（非球星本人畫面）",
         "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星受傷畫面"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "切入急停", "activateAtSec": 0.5 },
-          { "label": "膝蓋內扣", "activateAtSec": 2.8 },
-          { "label": "外翻扭轉", "activateAtSec": 5.0 }
+          { "label": "切入急停", "activateAtSec": 0.4 },
+          { "label": "膝蓋內扣", "activateAtSec": 3.4 },
+          { "label": "外翻扭轉", "activateAtSec": 5.4 }
         ]
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.8,
+          "startSec": 0.0,
+          "endSec": 3.2,
           "text": "籃球後衛高速【切入禁區急停】或變向時"
         },
         {
-          "startSec": 3.9,
-          "endSec": 7.8,
-          "text": "若腳步踩死、膝蓋瞬間【向內塌陷扭轉】\n巨大剪力就會在毫秒間爆發"
+          "startSec": 3.2,
+          "endSec": 8.4,
+          "text": "如果腳步踩死、膝蓋瞬間【向內塌陷扭轉】\n巨大剪力就會在毫秒之間爆發"
         }
       ]
     },
@@ -168,7 +174,7 @@
       "id": "dual_tear_mechanism",
       "index": "04",
       "breadcrumb": "為何容易一起撕裂？",
-      "durationSec": 8,
+      "durationSec": 10.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -185,7 +191,7 @@
             "label": "內側開口拉扯",
             "sublabel": "先扯傷 MCL",
             "tone": "coral",
-            "delaySec": 0.7
+            "delaySec": 0.6
           },
           {
             "xPct": 77,
@@ -195,26 +201,26 @@
             "label": "中央扭轉剪力",
             "sublabel": "連帶撕裂 ACL",
             "tone": "gold",
-            "delaySec": 2.2
+            "delaySec": 4.2
           }
         ]
       },
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "外翻拉扯 MCL", "activateAtSec": 0.8 },
-          { "label": "旋轉撕裂 ACL", "activateAtSec": 3.2 }
+          { "label": "外翻拉扯 MCL", "activateAtSec": 0.6 },
+          { "label": "旋轉撕裂 ACL", "activateAtSec": 4.2 }
         ]
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.8,
+          "startSec": 0.0,
+          "endSec": 4.0,
           "text": "膝蓋外翻瞬間，內側的 【MCL】 會先被大幅拉扯"
         },
         {
-          "startSec": 3.9,
-          "endSec": 7.8,
+          "startSec": 4.0,
+          "endSec": 10.4,
           "text": "失去內側支撐後，扭轉力量全壓向中央\n連帶扯斷 【ACL】，臨床上非常常見"
         }
       ]
@@ -223,7 +229,7 @@
       "id": "treatment_acute",
       "index": "05",
       "breadcrumb": "治療一 | 急性期保護與消腫",
-      "durationSec": 7,
+      "durationSec": 7.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -242,19 +248,19 @@
         "type": "pills_sequence",
         "pills": [
           { "label": "消腫護內側", "activateAtSec": 0.4 },
-          { "label": "恢復伸直", "activateAtSec": 3.4 }
+          { "label": "恢復伸直", "activateAtSec": 3.8 }
         ]
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.5,
+          "startSec": 0.0,
+          "endSec": 3.8,
           "text": "第一階段先以【護具保護 MCL】、積極消腫"
         },
         {
-          "startSec": 3.6,
-          "endSec": 6.8,
-          "text": "同時儘早喚醒【股四頭肌】並找回膝蓋伸直角度"
+          "startSec": 3.8,
+          "endSec": 7.4,
+          "text": "同時儘早喚醒【股四頭肌】，找回膝蓋伸直角度"
         }
       ]
     },
@@ -262,7 +268,7 @@
       "id": "treatment_prehab",
       "index": "06",
       "breadcrumb": "治療二 | 術前復健與 MCL 評估",
-      "durationSec": 7,
+      "durationSec": 7.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -281,18 +287,18 @@
         "type": "pills_sequence",
         "pills": [
           { "label": "MCL 保守癒合", "activateAtSec": 0.5 },
-          { "label": "術前復健", "activateAtSec": 3.3 }
+          { "label": "術前復健", "activateAtSec": 3.8 }
         ]
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.5,
+          "startSec": 0.0,
+          "endSec": 3.8,
           "text": "好消息是【MCL 血流豐富】，多數能先保守癒合"
         },
         {
-          "startSec": 3.6,
-          "endSec": 6.8,
+          "startSec": 3.8,
+          "endSec": 7.4,
           "text": "把握開刀前的【術前復健】，能讓術後恢復更順利"
         }
       ]
@@ -301,7 +307,7 @@
       "id": "treatment_surgery",
       "index": "07",
       "breadcrumb": "治療三 | ACL 重建手術",
-      "durationSec": 7,
+      "durationSec": 6.8,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -324,12 +330,12 @@
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.5,
+          "startSec": 0.0,
+          "endSec": 2.4,
           "text": "但【ACL 斷裂難以自行癒合】"
         },
         {
-          "startSec": 3.6,
+          "startSec": 2.4,
           "endSec": 6.8,
           "text": "職業選手為了重返高強度切入\n通常需要接受【ACL 重建手術】"
         }
@@ -339,41 +345,40 @@
       "id": "summary_return",
       "index": "08",
       "breadcrumb": "總結 | 重返球場",
-      "durationSec": 8,
+      "durationSec": 11.2,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "video_stage",
         "topBadge": "示意動畫",
-        "videoSrc": "",
+        "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_return.mp4",
         "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
-        "placeholderPromptHint": "Google Flow 匿名球員重返室內球場穩健練球示意影片",
         "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星本人"
       },
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "精準評估", "activateAtSec": 0.6 },
-          { "label": "階段復健", "activateAtSec": 2.4 },
-          { "label": "肌力達標", "activateAtSec": 4.4 }
+          { "label": "精準評估", "activateAtSec": 4.2 },
+          { "label": "階段復健", "activateAtSec": 5.5 },
+          { "label": "肌力達標", "activateAtSec": 7.0 }
         ]
       },
       "subtitles": [
         {
-          "startSec": 0.2,
-          "endSec": 3.8,
-          "text": "ACL 加 MCL 撕裂雖然讓這季提前畫下句點"
+          "startSec": 0.0,
+          "endSec": 4.2,
+          "text": "ACL 加 MCL 撕裂雖然讓米契爾這季提前畫下句點"
         },
         {
-          "startSec": 3.9,
-          "endSec": 7.8,
+          "startSec": 4.2,
+          "endSec": 11.2,
           "text": "透過【精準評估、階段復健與客觀肌力測試】\n期待米契爾穩健復出、強勢回歸球場！"
         }
       ]
     },
     {
       "id": "outro",
-      "durationSec": 4,
+      "durationSec": 4.0,
       "showHeader": false,
       "showPiP": false,
       "stage": {

@@ -7,12 +7,11 @@ import {
   staticFile,
   useCurrentFrame,
 } from 'remotion';
-import { loadFont } from '@remotion/google-fonts/NotoSansTC';
 import { BackgroundCanvas } from '../components/BackgroundCanvas';
 import { CalloutZone } from '../components/CalloutZone';
 import { PresenterPiP } from '../components/PresenterPiP';
 import { SubtitleBar } from '../components/SubtitleBar';
-import { SectionBreadcrumb, SeriesBadge } from '../components/TopHeader';
+import { SectionBreadcrumb, SeriesHeroHeader } from '../components/TopHeader';
 import { AnatomyCard } from '../components/cards/AnatomyCard';
 import {
   CaseSpotlightCard,
@@ -24,10 +23,7 @@ import { VideoStageCard } from '../components/cards/VideoStageCard';
 import { EpisodeConfig, RenderMode, SceneConfig } from '../schema/episode';
 import { TOKENS } from '../theme/tokens';
 
-// Load Traditional Chinese Google Font once at module level
-const { fontFamily } = loadFont('normal', {
-  weights: ['400', '500', '700', '900'],
-});
+const fontFamily = TOKENS.font.family;
 
 export type MedicalShortProps = {
   episode: EpisodeConfig;
@@ -40,8 +36,8 @@ const SceneContent: React.FC<{
 }> = ({ scene, mode }) => {
   const frame = useCurrentFrame();
 
-  // Crisp, gentle fade-in on incoming content ONLY (no dark fade-out dips -> ZERO flicker!)
-  const enterOpacity = interpolate(frame, [0, 7], [0, 1], {
+  // Gentle incoming fade ONLY (no dark dips between scenes -> ZERO flicker!)
+  const enterOpacity = interpolate(frame, [0, 6], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -63,17 +59,18 @@ const SceneContent: React.FC<{
 
   return (
     <AbsoluteFill style={{ fontFamily }}>
-      {showHeader && (
+      {/* Show chapter breadcrumb cleanly on scenes 02+ (scene 01 stays ultra-clean like mockup) */}
+      {showHeader && scene.index && scene.index !== '01' && (
         <SectionBreadcrumb index={scene.index} breadcrumb={scene.breadcrumb} />
       )}
 
-      {/* Main Visual Stage Card */}
+      {/* Main Visual Stage Card (Shorts-safe column: left=48, width=856, height=544) */}
       <div
         style={{
           position: 'absolute',
           top: TOKENS.layout.stageTop,
-          left: TOKENS.layout.paddingX,
-          right: TOKENS.layout.paddingX,
+          left: TOKENS.layout.paddingLeft,
+          width: TOKENS.layout.contentWidth,
           height: TOKENS.layout.stageHeight,
           opacity: enterOpacity,
           zIndex: 15,
@@ -85,6 +82,8 @@ const SceneContent: React.FC<{
         {scene.stage.type === 'case_spotlight' && (
           <CaseSpotlightCard
             portrait={scene.stage.portrait}
+            actionVideoSrc={scene.stage.actionVideoSrc}
+            actionVideoBadge={scene.stage.actionVideoBadge}
             caseBadge={scene.stage.caseBadge}
             caseTitle={scene.stage.caseTitle}
             caseSubtitle={scene.stage.caseSubtitle}
@@ -123,10 +122,8 @@ const SceneContent: React.FC<{
         )}
       </div>
 
-      {/* Left-middle takeaway / pill callout zone */}
       <CalloutZone callout={scene.callout} hasPiP={showPiP} />
 
-      {/* Bottom centered subtitle bar */}
       <SubtitleBar subtitles={scene.subtitles} />
     </AbsoluteFill>
   );
@@ -146,18 +143,20 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
     return { scene, startFrame, durationInFrames };
   });
 
-  // Compute continuous main-body duration (all non-outro scenes) so the series badge
-  // and presenter PiP remain mounted continuously with ZERO flicker across scene cuts!
   const outroEntry = scheduledScenes.find((s) => s.scene.stage.type === 'outro');
   const mainBodyFrames = outroEntry ? outroEntry.startFrame : cursorFrame;
-  const firstSceneFrames = scheduledScenes[0]?.durationInFrames ?? 270;
+
+  // Fallback parsing if hero fields aren't explicitly set
+  const [fallbackSeries, fallbackEp] = episode.seriesBadge.split(' ');
+  const seriesTitle = episode.seriesTitle ?? fallbackSeries ?? episode.seriesBadge;
+  const episodeTag = episode.episodeTag ?? fallbackEp ?? '';
+  const heroTitleWhite = episode.heroTitleWhite ?? episode.title.slice(0, 4);
+  const heroTitleGold = episode.heroTitleGold ?? '解析';
 
   return (
     <AbsoluteFill style={{ fontFamily }}>
-      {/* Layer 1: Continuous navy background (never unmounts) */}
       <BackgroundCanvas />
 
-      {/* Optional continuous master narration audio track */}
       {episode.presenter.audioSrc && (
         <Audio
           src={staticFile(episode.presenter.audioSrc)}
@@ -165,18 +164,19 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
         />
       )}
 
-      {/* Layer 2: Continuous Series Badge & Continuous Presenter PiP (ZERO flicker!) */}
+      {/* Persistent Shorts Broadcast Hero Header + Continuous Presenter PiP (ZERO flicker!) */}
       {mainBodyFrames > 0 && (
         <Sequence from={0} durationInFrames={mainBodyFrames} name="persistent-chrome">
-          <SeriesBadge seriesBadge={episode.seriesBadge} />
-          <PresenterPiP
-            presenter={episode.presenter}
-            badgeEndFrame={firstSceneFrames}
+          <SeriesHeroHeader
+            seriesTitle={seriesTitle}
+            episodeTag={episodeTag}
+            heroTitleWhite={heroTitleWhite}
+            heroTitleGold={heroTitleGold}
           />
+          <PresenterPiP presenter={episode.presenter} />
         </Sequence>
       )}
 
-      {/* Layer 3: Scene cards, breadcrumbs, callouts, subtitles, and outro */}
       {scheduledScenes.map(({ scene, startFrame, durationInFrames }) => (
         <Sequence
           key={scene.id}

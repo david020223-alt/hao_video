@@ -21,18 +21,18 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
   }
 
   const maxWidth = hasPiP
-    ? TOKENS.canvas.width - TOKENS.layout.paddingX * 2 - TOKENS.layout.pipWidth - 36
-    : TOKENS.canvas.width - TOKENS.layout.paddingX * 2;
+    ? TOKENS.layout.contentWidth - TOKENS.layout.pipWidth - 26
+    : TOKENS.layout.contentWidth;
 
   const entryProgress = spring({
     frame,
     fps,
     config: { damping: 18, stiffness: 150 },
-    durationInFrames: 20,
+    durationInFrames: 18,
   });
 
-  const translateY = interpolate(entryProgress, [0, 1], [18, 0]);
-  const opacity = interpolate(frame, [0, 12], [0, 1], {
+  const translateY = interpolate(entryProgress, [0, 1], [14, 0]);
+  const opacity = interpolate(frame, [0, 10], [0, 1], {
     extrapolateRight: 'clamp',
   });
 
@@ -40,10 +40,10 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
     <div
       style={{
         position: 'absolute',
-        left: TOKENS.layout.paddingX,
-        top: TOKENS.layout.middleZoneTop + 18,
+        left: TOKENS.layout.paddingLeft,
+        top: TOKENS.layout.middleZoneTop,
         width: maxWidth,
-        minHeight: TOKENS.layout.middleZoneHeight - 36,
+        height: TOKENS.layout.middleZoneHeight,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -55,13 +55,13 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
       }}
     >
       {callout.type === 'headline' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div
             style={{
-              fontSize: 48,
-              fontWeight: 800,
+              fontSize: 44,
+              fontWeight: 900,
               color: TOKENS.colors.textPrimary,
-              lineHeight: 1.25,
+              lineHeight: 1.22,
               letterSpacing: '0.01em',
             }}
           >
@@ -69,10 +69,10 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
           </div>
           <div
             style={{
-              fontSize: 50,
-              fontWeight: 800,
+              fontSize: 46,
+              fontWeight: 900,
               color: TOKENS.colors.goldPrimary,
-              lineHeight: 1.25,
+              lineHeight: 1.22,
               letterSpacing: '0.01em',
             }}
           >
@@ -81,9 +81,9 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
           {callout.subcaption && (
             <div
               style={{
-                marginTop: 6,
-                fontSize: 25,
-                fontWeight: 500,
+                marginTop: 4,
+                fontSize: 22,
+                fontWeight: 600,
                 color: TOKENS.colors.textMuted,
               }}
             >
@@ -99,17 +99,16 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-start',
-            gap: 18,
+            gap: 14,
           }}
         >
           {callout.eyebrow && (
             <div
               style={{
-                fontSize: 48,
-                fontWeight: 800,
+                fontSize: 38,
+                fontWeight: 900,
                 color: TOKENS.colors.textPrimary,
                 lineHeight: 1.15,
-                letterSpacing: '0.02em',
               }}
             >
               {callout.eyebrow}
@@ -120,7 +119,7 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
-              gap: 16,
+              gap: 12,
             }}
           >
             {callout.pills.map((pill, idx) => {
@@ -142,12 +141,12 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                 <div
                   key={`${pill.label}-${idx}`}
                   style={{
-                    padding: '13px 30px',
+                    padding: '10px 24px',
                     borderRadius: TOKENS.radii.pill,
                     backgroundColor: isActive
                       ? TOKENS.colors.goldPrimary
                       : TOKENS.colors.inactivePillBg,
-                    border: `2px solid ${
+                    border: `2.5px solid ${
                       isActive
                         ? TOKENS.colors.goldBright
                         : TOKENS.colors.inactivePillBorder
@@ -155,12 +154,12 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                     color: isActive
                       ? TOKENS.colors.textDark
                       : TOKENS.colors.textPrimary,
-                    fontSize: 33,
-                    fontWeight: 800,
-                    letterSpacing: '0.03em',
+                    fontSize: 29,
+                    fontWeight: 900,
+                    letterSpacing: '0.02em',
                     transform: `scale(${scale})`,
                     boxShadow: isActive
-                      ? '0 8px 22px rgba(229, 185, 75, 0.32)'
+                      ? '0 6px 18px rgba(247, 209, 23, 0.35)'
                       : 'none',
                   }}
                 >
@@ -178,8 +177,8 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
-            rowGap: 18,
-            columnGap: 14,
+            rowGap: 14,
+            columnGap: 10,
           }}
         >
           {callout.items.map((item, idx) => {
@@ -193,7 +192,9 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                   durationInFrames: 16,
                 })
               : 0;
-            const scale = isActive ? interpolate(pop, [0, 0.6, 1], [0.95, 1.04, 1]) : 1;
+            const scale = isActive
+              ? interpolate(pop, [0, 0.6, 1], [0.95, 1.04, 1])
+              : 1;
 
             return (
               <div
@@ -201,17 +202,16 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 14,
+                  gap: 10,
                   whiteSpace: 'nowrap',
                 }}
               >
                 {idx > 0 && (
                   <span
                     style={{
-                      fontSize: 36,
-                      fontWeight: 800,
+                      fontSize: 30,
+                      fontWeight: 900,
                       color: TOKENS.colors.goldPrimary,
-                      margin: '0 2px',
                     }}
                   >
                     +
@@ -219,12 +219,12 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                 )}
                 <div
                   style={{
-                    padding: '12px 26px',
+                    padding: '9px 22px',
                     borderRadius: TOKENS.radii.pill,
                     backgroundColor: isActive
                       ? TOKENS.colors.goldPrimary
                       : TOKENS.colors.olivePillBg,
-                    border: `2px solid ${
+                    border: `2.5px solid ${
                       isActive
                         ? TOKENS.colors.goldBright
                         : TOKENS.colors.olivePillBorder
@@ -232,12 +232,12 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                     color: isActive
                       ? TOKENS.colors.textDark
                       : TOKENS.colors.goldPrimary,
-                    fontSize: 32,
-                    fontWeight: 800,
-                    letterSpacing: '0.03em',
+                    fontSize: 28,
+                    fontWeight: 900,
+                    letterSpacing: '0.02em',
                     transform: `scale(${scale})`,
                     boxShadow: isActive
-                      ? '0 6px 20px rgba(229, 185, 75, 0.28)'
+                      ? '0 6px 18px rgba(247, 209, 23, 0.3)'
                       : 'none',
                   }}
                 >

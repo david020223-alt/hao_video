@@ -35,6 +35,8 @@ export interface DualPortraitItem {
   meta: string;
   /** Relative path inside `public/` */
   imageSrc: string;
+  /** Optional relative path inside `public/` to dynamic playing basketball video */
+  videoSrc?: string;
   /** Optional top-left pill badge, e.g. "AI 動態示意" */
   topBadge?: string;
   /** Two-line copyright attribution beneath the portrait */
@@ -56,6 +58,9 @@ export type StageCardConfig =
   | {
       type: 'case_spotlight';
       portrait: DualPortraitItem;
+      /** Optional dynamic playing basketball action clip embedded in the right card */
+      actionVideoSrc?: string;
+      actionVideoBadge?: string;
       /** Right-hand structured clinical injury card */
       caseBadge: string;
       caseTitle: string;
@@ -170,6 +175,15 @@ export interface PresenterConfig {
 
 export interface EpisodeConfig {
   id: string;
+  /** Series title rendered in bright yellow on row 1, e.g. "球星傷病解密" */
+  seriesTitle?: string;
+  /** Episode pill code next to seriesTitle, e.g. "EP02" */
+  episodeTag?: string;
+  /** Large white first part of row-2 hero title, e.g. "半月板" or "前十字韌帶" */
+  heroTitleWhite?: string;
+  /** Large yellow second part of row-2 hero title, e.g. "撕裂傷" */
+  heroTitleGold?: string;
+  /** Legacy fallback combined series badge */
   seriesBadge: string;
   title: string;
   mode: RenderMode;

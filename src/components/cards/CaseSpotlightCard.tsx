@@ -1,5 +1,14 @@
 import React from 'react';
-import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  Img,
+  Loop,
+  OffthreadVideo,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { CaseFactItem, DualPortraitItem } from '../../schema/episode';
 import { TOKENS } from '../../theme/tokens';
 
@@ -16,21 +25,22 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: 24,
+        gridTemplateRows: 'minmax(0, 1fr)',
+        gap: 20,
         width: '100%',
         height: '100%',
         fontFamily: TOKENS.font.family,
       }}
     >
       {items.map((item, idx) => {
-        const delay = idx * 6;
+        const delay = idx * 5;
         const enter = spring({
           frame: Math.max(0, frame - delay),
           fps,
-          config: { damping: 18, stiffness: 140 },
-          durationInFrames: 24,
+          config: { damping: 18, stiffness: 150 },
+          durationInFrames: 20,
         });
-        const imgScale = interpolate(frame, [0, 240], [1.02, 1.08], {
+        const imgScale = interpolate(frame, [0, 260], [1.02, 1.08], {
           extrapolateRight: 'clamp',
         });
 
@@ -41,88 +51,125 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
               display: 'flex',
               flexDirection: 'column',
               height: '100%',
+              minHeight: 0,
+              overflow: 'hidden',
               opacity: enter,
-              transform: `translateY(${interpolate(enter, [0, 1], [16, 0])}px)`,
+              transform: `translateY(${interpolate(enter, [0, 1], [14, 0])}px)`,
             }}
           >
+            {/* Bright yellow rounded frame matching Shorts mockup */}
             <div
               style={{
                 flex: 1,
+                minHeight: 0,
                 borderRadius: TOKENS.radii.card,
-                border: `2px solid ${TOKENS.colors.cardDarkBorder}`,
+                border: `4px solid ${TOKENS.colors.goldPrimary}`,
                 overflow: 'hidden',
                 position: 'relative',
-                backgroundColor: '#0E203C',
-                boxShadow: '0 16px 40px rgba(0,0,0,0.4)',
+                backgroundColor: '#0A1845',
+                boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
               }}
             >
-              <Img
-                src={staticFile(item.imageSrc)}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center top',
-                  transform: `scale(${imgScale})`,
-                }}
-              />
-              {/* Bottom gradient scrim */}
+              {item.videoSrc ? (
+                <Loop durationInFrames={236}>
+                  <OffthreadVideo
+                    src={staticFile(item.videoSrc)}
+                    muted
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                </Loop>
+              ) : (
+                <Img
+                  src={staticFile(item.imageSrc)}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 16%',
+                    transform: `scale(${imgScale})`,
+                  }}
+                />
+              )}
+
+              {/* Bottom dark readability scrim */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
                   background:
-                    'linear-gradient(180deg, rgba(8,21,43,0.12) 0%, rgba(8,21,43,0) 50%, rgba(8,21,43,0.88) 100%)',
+                    'linear-gradient(180deg, rgba(4,12,48,0.06) 0%, rgba(4,12,48,0) 48%, rgba(4,12,48,0.94) 100%)',
                 }}
               />
-              {/* Top-left AI badge if present */}
+
               {item.topBadge && (
                 <div
                   style={{
                     position: 'absolute',
-                    top: 18,
-                    left: 18,
-                    padding: '6px 16px',
+                    top: 14,
+                    left: 14,
+                    padding: '5px 14px',
                     borderRadius: TOKENS.radii.pill,
-                    border: `1.5px solid ${TOKENS.colors.goldBorder}`,
+                    border: `2px solid ${TOKENS.colors.goldPrimary}`,
                     backgroundColor: TOKENS.colors.darkPillBg,
                     color: TOKENS.colors.goldPrimary,
-                    fontSize: 20,
-                    fontWeight: 700,
+                    fontSize: 18,
+                    fontWeight: 800,
                   }}
                 >
                   {item.topBadge}
                 </div>
               )}
-              {/* Bottom name + injury meta */}
+
+              {/* Bold stacked two-line player name (white) + injury year/side (bright yellow) */}
               <div
                 style={{
                   position: 'absolute',
-                  bottom: 22,
-                  left: 20,
-                  right: 20,
+                  bottom: 16,
+                  left: 18,
+                  right: 18,
                   display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'baseline',
-                  gap: 8,
-                  fontSize: 24,
-                  fontWeight: 800,
+                  flexDirection: 'column',
+                  gap: 2,
                 }}
               >
-                <span style={{ color: TOKENS.colors.textPrimary }}>{item.name}</span>
-                <span style={{ color: TOKENS.colors.goldMuted, opacity: 0.75 }}>|</span>
-                <span style={{ color: TOKENS.colors.goldBright }}>{item.meta}</span>
+                <div
+                  style={{
+                    fontSize: 34,
+                    fontWeight: 900,
+                    color: TOKENS.colors.textPrimary,
+                    lineHeight: 1.15,
+                    textShadow: '0 3px 12px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  {item.name}
+                </div>
+                <div
+                  style={{
+                    fontSize: 33,
+                    fontWeight: 900,
+                    color: TOKENS.colors.goldPrimary,
+                    lineHeight: 1.18,
+                    textShadow: '0 3px 12px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  {item.meta}
+                </div>
               </div>
             </div>
 
-            {/* Wikimedia CC Attribution */}
+            {/* Clean two-line Wikimedia CC Attribution directly below yellow box */}
             <div
               style={{
-                marginTop: 10,
+                marginTop: 8,
                 paddingLeft: 4,
-                fontSize: 17,
-                lineHeight: 1.38,
-                color: TOKENS.colors.textMuted,
+                fontSize: 16,
+                lineHeight: 1.32,
+                color: TOKENS.colors.textSecondary,
+                opacity: 0.88,
               }}
             >
               <div>{item.creditLine1}</div>
@@ -137,6 +184,8 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
 
 interface CaseSpotlightCardProps {
   portrait: DualPortraitItem;
+  actionVideoSrc?: string;
+  actionVideoBadge?: string;
   caseBadge: string;
   caseTitle: string;
   caseSubtitle: string;
@@ -146,6 +195,8 @@ interface CaseSpotlightCardProps {
 
 export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
   portrait,
+  actionVideoSrc,
+  actionVideoBadge,
   caseBadge,
   caseTitle,
   caseSubtitle,
@@ -158,17 +209,17 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
   const leftEnter = spring({
     frame,
     fps,
-    config: { damping: 18, stiffness: 140 },
-    durationInFrames: 22,
+    config: { damping: 18, stiffness: 150 },
+    durationInFrames: 20,
   });
   const rightEnter = spring({
-    frame: Math.max(0, frame - 6),
+    frame: Math.max(0, frame - 5),
     fps,
-    config: { damping: 18, stiffness: 140 },
-    durationInFrames: 24,
+    config: { damping: 18, stiffness: 150 },
+    durationInFrames: 22,
   });
 
-  const imgScale = interpolate(frame, [0, 270], [1.01, 1.07], {
+  const imgScale = interpolate(frame, [0, 420], [1.02, 1.08], {
     extrapolateRight: 'clamp',
   });
 
@@ -176,32 +227,36 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '1.04fr 0.96fr',
-        gap: 24,
+        gridTemplateColumns: '0.96fr 1.04fr',
+        gridTemplateRows: 'minmax(0, 1fr)',
+        gap: 20,
         width: '100%',
         height: '100%',
         fontFamily: TOKENS.font.family,
       }}
     >
-      {/* Left column: Authentic CC-licensed player portrait */}
+      {/* Left column: Authentic CC-licensed player portrait with bright yellow border */}
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
+          minHeight: 0,
+          overflow: 'hidden',
           opacity: leftEnter,
-          transform: `translateY(${interpolate(leftEnter, [0, 1], [16, 0])}px)`,
+          transform: `translateY(${interpolate(leftEnter, [0, 1], [14, 0])}px)`,
         }}
       >
         <div
           style={{
             flex: 1,
+            minHeight: 0,
             borderRadius: TOKENS.radii.card,
-            border: `2px solid ${TOKENS.colors.goldBorder}`,
+            border: `4px solid ${TOKENS.colors.goldPrimary}`,
             overflow: 'hidden',
             position: 'relative',
-            backgroundColor: '#0E203C',
-            boxShadow: '0 18px 42px rgba(0, 0, 0, 0.45)',
+            backgroundColor: '#0A1845',
+            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
           }}
         >
           <Img
@@ -219,22 +274,22 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(180deg, rgba(8,21,43,0.16) 0%, rgba(8,21,43,0) 48%, rgba(8,21,43,0.92) 100%)',
+                'linear-gradient(180deg, rgba(4,12,48,0.12) 0%, rgba(4,12,48,0) 48%, rgba(4,12,48,0.94) 100%)',
             }}
           />
           {portrait.topBadge && (
             <div
               style={{
                 position: 'absolute',
-                top: 18,
-                left: 18,
-                padding: '6px 16px',
+                top: 14,
+                left: 14,
+                padding: '5px 14px',
                 borderRadius: TOKENS.radii.pill,
-                border: `1.5px solid ${TOKENS.colors.goldBorder}`,
+                border: `2px solid ${TOKENS.colors.goldPrimary}`,
                 backgroundColor: TOKENS.colors.darkPillBg,
                 color: TOKENS.colors.goldPrimary,
-                fontSize: 20,
-                fontWeight: 700,
+                fontSize: 18,
+                fontWeight: 800,
               }}
             >
               {portrait.topBadge}
@@ -243,29 +298,32 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
           <div
             style={{
               position: 'absolute',
-              bottom: 22,
-              left: 22,
-              right: 22,
+              bottom: 16,
+              left: 18,
+              right: 18,
               display: 'flex',
               flexDirection: 'column',
-              gap: 4,
+              gap: 2,
             }}
           >
             <div
               style={{
-                fontSize: 32,
-                fontWeight: 800,
+                fontSize: 33,
+                fontWeight: 900,
                 color: TOKENS.colors.textPrimary,
                 lineHeight: 1.15,
+                textShadow: '0 3px 12px rgba(0,0,0,0.85)',
               }}
             >
               {portrait.name}
             </div>
             <div
               style={{
-                fontSize: 23,
-                fontWeight: 700,
-                color: TOKENS.colors.goldBright,
+                fontSize: 28,
+                fontWeight: 900,
+                color: TOKENS.colors.goldPrimary,
+                lineHeight: 1.2,
+                textShadow: '0 3px 12px rgba(0,0,0,0.85)',
               }}
             >
               {portrait.meta}
@@ -275,11 +333,12 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
 
         <div
           style={{
-            marginTop: 10,
+            marginTop: 8,
             paddingLeft: 4,
-            fontSize: 17,
-            lineHeight: 1.38,
-            color: TOKENS.colors.textMuted,
+            fontSize: 16,
+            lineHeight: 1.32,
+            color: TOKENS.colors.textSecondary,
+            opacity: 0.88,
           }}
         >
           <div>{portrait.creditLine1}</div>
@@ -287,80 +346,128 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
         </div>
       </div>
 
-      {/* Right column: Structured clinical injury report card */}
+      {/* Right column: Dynamic in-game basketball action + clinical summary card */}
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
+          minHeight: 0,
+          overflow: 'hidden',
           opacity: rightEnter,
-          transform: `translateY(${interpolate(rightEnter, [0, 1], [20, 0])}px)`,
+          transform: `translateY(${interpolate(rightEnter, [0, 1], [16, 0])}px)`,
         }}
       >
         <div
           style={{
             flex: 1,
+            minHeight: 0,
             borderRadius: TOKENS.radii.card,
-            border: `2px solid ${TOKENS.colors.cardDarkBorder}`,
+            border: `4px solid ${TOKENS.colors.goldPrimary}`,
             background:
-              'linear-gradient(165deg, rgba(19, 43, 82, 0.94) 0%, rgba(10, 24, 48, 0.96) 100%)',
-            padding: '28px 26px',
+              'linear-gradient(165deg, rgba(14, 34, 96, 0.94) 0%, rgba(5, 14, 48, 0.98) 100%)',
+            padding: '14px 16px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            boxShadow: '0 18px 42px rgba(0, 0, 0, 0.4)',
+            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
+            overflow: 'hidden',
           }}
         >
           <div>
             <div
               style={{
                 display: 'inline-flex',
-                padding: '6px 16px',
+                padding: '3px 12px',
                 borderRadius: TOKENS.radii.pill,
-                backgroundColor: 'rgba(224, 109, 83, 0.18)',
-                border: '1.5px solid rgba(224, 109, 83, 0.65)',
-                color: '#FF9A82',
-                fontSize: 20,
-                fontWeight: 700,
-                marginBottom: 18,
+                backgroundColor: 'rgba(255, 107, 87, 0.2)',
+                border: '1.5px solid rgba(255, 107, 87, 0.8)',
+                color: '#FF9E90',
+                fontSize: 16,
+                fontWeight: 800,
+                marginBottom: 6,
               }}
             >
               {caseBadge}
             </div>
             <div
               style={{
-                fontSize: 36,
-                fontWeight: 800,
+                fontSize: 28,
+                fontWeight: 900,
                 color: TOKENS.colors.textPrimary,
-                lineHeight: 1.28,
+                lineHeight: 1.18,
               }}
             >
               {caseTitle}
             </div>
             <div
               style={{
-                marginTop: 10,
-                fontSize: 23,
-                fontWeight: 700,
-                color: TOKENS.colors.goldBright,
-                lineHeight: 1.35,
+                marginTop: 3,
+                fontSize: 18,
+                fontWeight: 800,
+                color: TOKENS.colors.goldPrimary,
+                lineHeight: 1.2,
               }}
             >
               {caseSubtitle}
             </div>
           </div>
 
-          {/* Fact rows */}
+          {actionVideoSrc && (
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                height: 150,
+                borderRadius: 12,
+                overflow: 'hidden',
+                border: `2px solid ${TOKENS.colors.goldPrimary}`,
+                marginTop: 8,
+                backgroundColor: '#040C30',
+              }}
+            >
+              <Loop durationInFrames={236}>
+                <OffthreadVideo
+                  src={staticFile(actionVideoSrc)}
+                  muted
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                  }}
+                />
+              </Loop>
+              {actionVideoBadge && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 8,
+                    left: 8,
+                    padding: '3px 10px',
+                    borderRadius: TOKENS.radii.pill,
+                    backgroundColor: 'rgba(4, 12, 48, 0.86)',
+                    border: `1.5px solid ${TOKENS.colors.goldPrimary}`,
+                    color: TOKENS.colors.goldPrimary,
+                    fontSize: 14,
+                    fontWeight: 800,
+                  }}
+                >
+                  {actionVideoBadge}
+                </div>
+              )}
+            </div>
+          )}
+
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 14,
-              marginTop: 22,
+              gap: 8,
+              marginTop: 10,
             }}
           >
-            {facts.map((fact, idx) => {
-              const rowFade = interpolate(frame, [10 + idx * 6, 20 + idx * 6], [0, 1], {
+            {facts.slice(0, 2).map((fact, idx) => {
+              const rowFade = interpolate(frame, [8 + idx * 5, 16 + idx * 5], [0, 1], {
                 extrapolateLeft: 'clamp',
                 extrapolateRight: 'clamp',
               });
@@ -369,25 +476,25 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
                   key={fact.label}
                   style={{
                     opacity: rowFade,
-                    padding: '13px 16px',
-                    borderRadius: 16,
+                    padding: '8px 12px',
+                    borderRadius: 12,
                     backgroundColor: fact.highlight
-                      ? 'rgba(229, 185, 75, 0.14)'
-                      : 'rgba(8, 21, 43, 0.55)',
+                      ? 'rgba(247, 209, 23, 0.14)'
+                      : 'rgba(4, 12, 48, 0.65)',
                     border: `1.5px solid ${
                       fact.highlight
-                        ? TOKENS.colors.goldBorder
-                        : 'rgba(148, 163, 184, 0.22)'
+                        ? TOKENS.colors.goldPrimary
+                        : 'rgba(148, 163, 184, 0.3)'
                     }`,
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 4,
+                    gap: 2,
                   }}
                 >
                   <div
                     style={{
-                      fontSize: 18,
-                      fontWeight: 600,
+                      fontSize: 15,
+                      fontWeight: 700,
                       color: TOKENS.colors.textMuted,
                     }}
                   >
@@ -395,12 +502,12 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
                   </div>
                   <div
                     style={{
-                      fontSize: 24,
-                      fontWeight: 800,
+                      fontSize: 20,
+                      fontWeight: 900,
                       color: fact.highlight
-                        ? TOKENS.colors.goldBright
+                        ? TOKENS.colors.goldPrimary
                         : TOKENS.colors.textPrimary,
-                      lineHeight: 1.25,
+                      lineHeight: 1.2,
                     }}
                   >
                     {fact.value}
@@ -413,11 +520,12 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
 
         <div
           style={{
-            marginTop: 10,
+            marginTop: 8,
             paddingLeft: 4,
-            fontSize: 17,
-            lineHeight: 1.38,
-            color: TOKENS.colors.textMuted,
+            fontSize: 15,
+            lineHeight: 1.32,
+            color: TOKENS.colors.textSecondary,
+            opacity: 0.88,
           }}
         >
           {footerNote}
