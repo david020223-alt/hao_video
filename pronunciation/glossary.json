@@ -18,21 +18,21 @@
     },
     {
       "term": "Kawhi Leonard",
-      "displayZh": "Kawhi Leonard",
-      "ttsReplacement": "卡哇伊 雷纳德",
-      "heygenPronunciation": "kuh-why len-erd",
+      "displayZh": "雷納德",
+      "ttsReplacement": "雷纳德",
+      "heygenPronunciation": "雷纳德",
       "category": "player",
-      "observedError": "中英夾雜時英文重音易怪異",
-      "verifiedFix": "英文發音於 Brand Glossary 設 kuh-why len-erd，或改中文音譯"
+      "observedError": "英文拼讀 kuh-why 在中文 Starfish 引擎下會帶出怪腔（聽起來像苦why）",
+      "verifiedFix": "口播直接唸台灣球迷最熟悉的中文譯名「雷纳德」，畫面卡片同步顯示英文 Kawhi Leonard，零口音破綻"
     },
     {
       "term": "Joel Embiid",
-      "displayZh": "Joel Embiid",
-      "ttsReplacement": "乔尔 恩比德",
-      "heygenPronunciation": "joe-ell em-beed",
+      "displayZh": "恩比德",
+      "ttsReplacement": "恩比德",
+      "heygenPronunciation": "恩比德",
       "category": "player",
-      "observedError": "易連讀糊掉",
-      "verifiedFix": "於 Brand Glossary 設 joe-ell em-beed"
+      "observedError": "中英夾雜易語氣斷裂",
+      "verifiedFix": "口播直接唸「恩比德」，畫面卡片同步顯示英文 Joel Embiid，最自然流暢"
     },
     {
       "term": "ACL",
@@ -218,6 +218,30 @@
       "tts": "P-R-P",
       "observedError": "英文縮寫需拆音節避免連讀",
       "fixType": "acronym_hyphen"
+    },
+    {
+      "source": "軟骨",
+      "tts": "软古",
+      "observedError": "EP01 AI Studio Neon Extra High 實測「軟骨」被 Starfish 誤讀成四聲「軟固 (ruǎn gù)」",
+      "fixType": "homophone_tone_fix"
+    },
+    {
+      "source": "運動員",
+      "tts": "运动元",
+      "observedError": "EP01 AI Studio Neon Extra High 實測「羽球運動員」被 Starfish 誤讀成「羽球運動人」",
+      "fixType": "homophone_fix"
+    },
+    {
+      "source": "再拚高強度",
+      "tts": "重回高强度",
+      "observedError": "EP02 AI Studio Neon Extra High 實測「要再拚高強度切入」被 Starfish 誤斷詞成「要再拚高，強度切入」",
+      "fixType": "phrasing_segmentation_fix"
+    },
+    {
+      "source": "伸直角度",
+      "tts": "伸直的角度",
+      "observedError": "EP02 AI Studio Neon Extra High 實測「伸直角度」有短停頓切斷語氣，加「的」最連貫",
+      "fixType": "phrasing_segmentation_fix"
     }
   ],
   "charFallbacks": {
@@ -365,6 +389,36 @@
     "鬆": "松",
     "處": "处",
     "僅": "仅",
-    "願": "愿"
+    "願": "愿",
+    "裡": "里",
+    "車": "车",
+    "專": "专",
+    "門": "门",
+    "幫": "帮",
+    "還": "还",
+    "員": "员",
+    "問": "问",
+    "題": "题",
+    "幾": "几",
+    "沒": "没",
+    "長": "长",
+    "來": "来",
+    "種": "种",
+    "狀": "状",
+    "討": "讨",
+    "論": "论",
+    "盡": "尽",
+    "嗎": "吗",
+    "訴": "诉",
+    "著": "着",
+    "趕": "赶",
+    "夠": "够",
+    "拚": "拼",
+    "結": "结",
+    "驗": "验",
+    "納": "纳",
+    "掛": "挂",
+    "告": "告",
+    "嗎": "吗"
   }
 }

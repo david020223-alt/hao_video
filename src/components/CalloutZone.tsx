@@ -214,7 +214,7 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
                       color: TOKENS.colors.goldPrimary,
                     }}
                   >
-                    +
+                    {idx === callout.items.length - 1 ? '→' : '+'}
                   </span>
                 )}
                 <div

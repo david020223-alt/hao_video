@@ -30,6 +30,42 @@ export type MedicalShortProps = {
   modeOverride?: RenderMode;
 };
 
+/**
+ * Sleek 5px yellow progress bar along the bottom of the Shorts-safe column
+ * to boost viewer retention without touching YouTube's bottom player chrome.
+ */
+const RetentionProgressBar: React.FC<{ totalFrames: number }> = ({
+  totalFrames,
+}) => {
+  const frame = useCurrentFrame();
+  const pct = Math.min(100, Math.max(0, (frame / Math.max(1, totalFrames)) * 100));
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: TOKENS.layout.subtitleTop + 142,
+        left: TOKENS.layout.paddingLeft,
+        width: TOKENS.layout.contentWidth,
+        height: 5,
+        borderRadius: 999,
+        backgroundColor: 'rgba(255, 255, 255, 0.16)',
+        overflow: 'hidden',
+        zIndex: 26,
+      }}
+    >
+      <div
+        style={{
+          width: `${pct}%`,
+          height: '100%',
+          backgroundColor: TOKENS.colors.goldPrimary,
+          borderRadius: 999,
+          boxShadow: '0 0 10px rgba(247, 209, 23, 0.65)',
+        }}
+      />
+    </div>
+  );
+};
+
 const SceneContent: React.FC<{
   scene: SceneConfig;
   mode: RenderMode;
@@ -164,7 +200,7 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
         />
       )}
 
-      {/* Persistent Shorts Broadcast Hero Header + Continuous Presenter PiP (ZERO flicker!) */}
+      {/* Persistent Shorts Broadcast Hero Header + Continuous Presenter PiP + Subtle Progress Bar (ZERO flicker!) */}
       {mainBodyFrames > 0 && (
         <Sequence from={0} durationInFrames={mainBodyFrames} name="persistent-chrome">
           <SeriesHeroHeader
@@ -174,6 +210,7 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
             heroTitleGold={heroTitleGold}
           />
           <PresenterPiP presenter={episode.presenter} />
+          <RetentionProgressBar totalFrames={mainBodyFrames} />
         </Sequence>
       )}
 

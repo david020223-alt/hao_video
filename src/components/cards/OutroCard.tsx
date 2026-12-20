@@ -41,14 +41,17 @@ export const OutroCard: React.FC<OutroCardProps> = ({
         alignItems: 'center',
         justifyContent: 'center',
         fontFamily: TOKENS.font.family,
-        padding: 64,
+        paddingTop: 64,
+        paddingBottom: 220,
+        paddingLeft: 64,
+        paddingRight: 120,
         textAlign: 'center',
       }}
     >
       <div
         style={{
-          fontSize: 56,
-          fontWeight: 800,
+          fontSize: 58,
+          fontWeight: 900,
           color: TOKENS.colors.textPrimary,
           letterSpacing: '0.06em',
           opacity: titleEnter,
@@ -63,7 +66,7 @@ export const OutroCard: React.FC<OutroCardProps> = ({
         style={{
           marginTop: 28,
           marginBottom: 28,
-          height: 3,
+          height: 3.5,
           width: lineWidth,
           backgroundColor: TOKENS.colors.goldPrimary,
           borderRadius: 2,
@@ -72,8 +75,8 @@ export const OutroCard: React.FC<OutroCardProps> = ({
 
       <div
         style={{
-          fontSize: 44,
-          fontWeight: 700,
+          fontSize: 46,
+          fontWeight: 800,
           color: TOKENS.colors.goldPrimary,
           letterSpacing: '0.04em',
           opacity: urlOpacity,
@@ -82,14 +85,31 @@ export const OutroCard: React.FC<OutroCardProps> = ({
         {website}
       </div>
 
+      <div
+        style={{
+          marginTop: 30,
+          padding: '12px 32px',
+          borderRadius: TOKENS.radii.pill,
+          backgroundColor: TOKENS.colors.goldPrimary,
+          color: TOKENS.colors.textDark,
+          fontSize: 28,
+          fontWeight: 900,
+          letterSpacing: '0.04em',
+          opacity: urlOpacity,
+          boxShadow: '0 8px 24px rgba(247, 209, 23, 0.32)',
+        }}
+      >
+        按讚收藏・追蹤程皓醫師防受傷
+      </div>
+
       {tagline && (
         <div
           style={{
-            marginTop: 30,
+            marginTop: 28,
             fontSize: 24,
-            fontWeight: 500,
-            color: TOKENS.colors.textMuted,
-            opacity: urlOpacity,
+            fontWeight: 600,
+            color: TOKENS.colors.textSecondary,
+            opacity: urlOpacity * 0.85,
             letterSpacing: '0.03em',
           }}
         >

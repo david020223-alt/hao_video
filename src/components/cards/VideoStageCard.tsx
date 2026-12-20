@@ -159,10 +159,10 @@ export const VideoStageCard: React.FC<VideoStageCardProps> = ({
         style={{
           marginTop: 8,
           paddingLeft: 4,
-          fontSize: 17,
-          fontWeight: 600,
+          fontSize: 20,
+          fontWeight: 700,
           color: TOKENS.colors.textSecondary,
-          opacity: 0.85,
+          opacity: 0.9,
         }}
       >
         {disclaimer}

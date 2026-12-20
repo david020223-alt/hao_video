@@ -112,6 +112,7 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 : pin.tone === 'navy'
                   ? '#1E3A5F'
                   : TOKENS.colors.goldPrimary;
+            const pulse = 1.45 + 0.55 * Math.abs(Math.sin((frame / 18) * Math.PI));
             return (
               <g key={`line-${idx}`} opacity={pinSpring}>
                 <line
@@ -120,16 +121,28 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                   x2={pin.targetXPct}
                   y2={pin.targetYPct}
                   stroke={accent}
-                  strokeWidth={0.7}
+                  strokeWidth={0.75}
                   strokeDasharray="1.5 0.9"
                 />
-                <circle
+                {/* True geometric pulsing attention ring (compensated for ~1.82:1 stage card aspect) */}
+                <ellipse
                   cx={pin.targetXPct}
                   cy={pin.targetYPct}
-                  r={1.45}
+                  rx={(pulse + 1.2) / 1.82}
+                  ry={pulse + 1.2}
+                  fill="none"
+                  stroke={accent}
+                  strokeWidth={0.5}
+                  opacity={0.62}
+                />
+                <ellipse
+                  cx={pin.targetXPct}
+                  cy={pin.targetYPct}
+                  rx={1.55 / 1.82}
+                  ry={1.55}
                   fill={accent}
                   stroke="#FFFFFF"
-                  strokeWidth={0.5}
+                  strokeWidth={0.45}
                 />
               </g>
             );

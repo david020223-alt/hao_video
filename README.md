@@ -14,10 +14,11 @@
 2. **醫療審閱優先（Review-First Compliance Mode）**：
    - `review` 模式：在需要實拍或專科醫師把關的治療／手術段落，自動渲染「**雙線虛線金框審閱佔位卡**」（含拍攝清單與醫療安全規範，如「不由 AI 生成穿刺或縫線細節」）。
    - `final` 模式：醫師審閱核准並放上正式素材後，一鍵切換渲染正式版本。
-3. **混合式 AI 工具管線（模組化可替換）**：
-   - **虛擬主播與聲音**：標準化 PiP 槽位，主推 **HeyGen（數位分身）＋ ElevenLabs / Fish Audio（台灣中文聲音複製）**，也完全相容真實錄影片段。
-   - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加清晰向量中文標註。
-   - **情境 B-Roll 動態**：使用 **Google Flow（Veo）** 生成匿名、無商標、非血腥之 16:9 運動情境短片。
+3. **混合式 AI 工具管線（音訊先行 × 雙層 QA）**：
+   - **虛擬主播與自然嘴型**：使用 **HeyGen Creator**（`Dr. Cheng Hao Clinic` 複製聲音＋**Starfish** 亞洲語言引擎＋**Brand Glossary**），搭配 **`標準 (Avatar 6)` ＋ `更具表情的動作 = OFF` ＋ 表達 `冷靜`** 與客製克制動作提示詞，輸出 1080p 無浮水印、嘴型自然不浮誇的診間醫師畫面。
+   - **雙層發音聽審閘門**：算圖扣點前先產出純語音 → 經 **網頁版 Google AI Studio（Gemini Neon Extra High）** 逐秒審聽並更新 [`pronunciation/glossary.json`](pronunciation/glossary.json) → 零誤讀通過後才送出 HeyGen 1080p 算圖。
+   - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加正圓脈動標註點與高對比手機大字。
+   - **無版權運動 B-Roll 動態**：使用 **Google Flow（Veo 3.1）** 生成匿名、無商標之罰球、切入、羽球跨步與重返球場動態短片（附 `AI 動態示意` 標示）。
    - **版權透明標示**：內建 Wikimedia Commons CC 授權標註與 `AI 動態示意` / `示意動畫` 標章。
 
 ---
@@ -100,20 +101,21 @@ npm run render:still
 
 ## 內建範例集數
 
-### EP01：半月板傷害為什麼這麼難好？（零閃爍重製版）
-- **案例**：Kawhi Leonard（2023 右膝）、Joel Embiid（2024 左膝外側）
-- **技術修正**：背景、系列標章與右側醫師 PiP 改採根節點連續掛載架構，徹底消除轉場閃爍問題。
-- **治療二更新**：增生及再生注射項目更新為「高濃度葡萄糖注射治療」、「PRP注射治療」、「自體骨髓注射治療」。
+### EP01：半月板撕裂傷 — 為什麼這個位置這麼難好？（零閃爍高留存版，65.5 秒）
+- **案例與受眾**：NBA 球星 Kawhi Leonard（2023 右膝）、Joel Embiid（2024 左膝外側），並納入台灣高共鳴的**羽球運動員**急停跨步受傷情境。
+- **無版權動態開場**：Slide 01 改採 Google Flow 匿名罰球與切入動態影像（避開 NBA 轉播版權風險）。
+- **技術與衛教升級**：根節點連續掛載（零閃爍）、口語化開頭鉤子（「為什麼這個位置這麼難好？」）、紅白區正圓脈動定位、治療二更新為「高濃度葡萄糖注射治療」、「PRP注射治療」、「自體骨髓注射治療」，並加入互動留言 CTA。
 
-### EP02：前十字韌帶（ACL）與內側副韌帶（MCL）撕裂
+### EP02：前十字韌帶（ACL）與內側副韌帶（MCL）撕裂（75.0 秒）
 - **案例**：奧克拉荷馬雷霆隊後衛 **米契爾（Ajay Mitchell）**（2026 年 12 月 20 日確診左膝 ACL ＋ MCL 撕裂，需手術並提前報銷 2026–27 賽季）
-- **照片授權**：`Ajay Mitchell OKCThunder 2025 at the NBA Cup (cropped).jpg` — Daiei Onoguchi, **CC BY 4.0**（Wikimedia Commons）
-- **醫療合規設計**：明確標示「衛教科普參考、非個別球員檢查影像」，手術與治療段落內建審閱佔位規範，不以 AI 影片模型捏造侵入性穿刺或縫線畫面。
+- **照片與動態授權**：`Ajay Mitchell OKCThunder 2025 at the NBA Cup (cropped).jpg` — Daiei Onoguchi, **CC BY 4.0**（Wikimedia Commons）搭配 Google Flow 動態打球切入與重返球場示意片段。
+- **治療與合規升級**：第 06 頁納入保守癒合與注射輔助（高濃度葡萄糖、PRP）＋術前復健；全程清楚標示衛教免責聲明，手術與治療段落保留審閱佔位規範。
 
 ---
 
 ## 延伸閱讀與製作指南
 
+- [EP01 / EP02 實戰聽審與 18 場景觀眾視角 QA 紀錄](docs/AUDIO_VISUAL_QA_LOG.md)
 - [音訊先行 × Google AI Studio 聽審發音校正管線（必讀）](docs/PRONUNCIATION_QA_PIPELINE.md)
 - [醫學與運動發音資料庫（`pronunciation/glossary.json`）](pronunciation/glossary.json)
 - [Google AI Studio 語音逐字聽審提示詞](prompts/ai_studio_audio_qa_prompt.md)

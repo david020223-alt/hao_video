@@ -70,7 +70,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 18%',
+              objectPosition: '50% 6%',
             }}
           />
         ) : presenter.fallbackPortraitSrc ? (
@@ -80,7 +80,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 18%',
+              objectPosition: '50% 6%',
             }}
           />
         ) : (

@@ -35,7 +35,12 @@ const glossary = JSON.parse(fs.readFileSync(glossaryPath, 'utf8'));
 const episode = JSON.parse(fs.readFileSync(episodeJsonPath, 'utf8'));
 
 function stripMarkers(text) {
-  return text.replace(/[【】]/g, '').replace(/\n+/g, '，').replace(/，，+/g, '，').trim();
+  return text
+    .replace(/[【】]/g, '')
+    .replace(/\n+/g, '，')
+    .replace(/([？！。])，/g, '$1')
+    .replace(/，，+/g, '，')
+    .trim();
 }
 
 function toTtsSafe(tradText) {

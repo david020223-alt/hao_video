@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
-  "title": "半月板傷害為什麼這麼難好？從 Kawhi Leonard 與 Joel Embiid 談膝蓋的避震器",
-  "generatedAt": "2026-12-20T16:33:47.056Z",
+  "title": "半月板為什麼這個位置這麼難好？籃球與羽球族必看！",
+  "generatedAt": "2026-12-20T23:24:18.843Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -14,21 +14,21 @@
     },
     {
       "term": "Kawhi Leonard",
-      "displayZh": "Kawhi Leonard",
-      "ttsReplacement": "卡哇伊 雷纳德",
-      "heygenPronunciation": "kuh-why len-erd",
+      "displayZh": "雷納德",
+      "ttsReplacement": "雷纳德",
+      "heygenPronunciation": "雷纳德",
       "category": "player",
-      "observedError": "中英夾雜時英文重音易怪異",
-      "verifiedFix": "英文發音於 Brand Glossary 設 kuh-why len-erd，或改中文音譯"
+      "observedError": "英文拼讀 kuh-why 在中文 Starfish 引擎下會帶出怪腔（聽起來像苦why）",
+      "verifiedFix": "口播直接唸台灣球迷最熟悉的中文譯名「雷纳德」，畫面卡片同步顯示英文 Kawhi Leonard，零口音破綻"
     },
     {
       "term": "Joel Embiid",
-      "displayZh": "Joel Embiid",
-      "ttsReplacement": "乔尔 恩比德",
-      "heygenPronunciation": "joe-ell em-beed",
+      "displayZh": "恩比德",
+      "ttsReplacement": "恩比德",
+      "heygenPronunciation": "恩比德",
       "category": "player",
-      "observedError": "易連讀糊掉",
-      "verifiedFix": "於 Brand Glossary 設 joe-ell em-beed"
+      "observedError": "中英夾雜易語氣斷裂",
+      "verifiedFix": "口播直接唸「恩比德」，畫面卡片同步顯示英文 Joel Embiid，最自然流暢"
     },
     {
       "term": "ACL",
@@ -63,87 +63,95 @@
       "heygenSceneIndex": 1,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "Kawhi Leonard、Joel Embiid，都曾因為半月板受傷而高掛免戰牌。半月板撕裂，為什麼有些位置這麼難好？",
-      "ttsSafeInput": "Kawhi Leonard、Joel Embiid，都曾因为半月板受伤而高掛免战牌。半月板撕裂，为什么有些位置这么难好？",
+      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師。NBA 球星雷納德跟恩比德，都曾因為半月板受傷停賽。",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师。NBA 球星雷纳德跟恩比德，都曾因为半月板受伤停赛。",
       "appliedRules": []
     },
     {
       "heygenSceneIndex": 2,
-      "episodeSceneId": "anatomy",
-      "chapter": "02 | 半月板解剖",
-      "traditionalSubtitleRef": "內側與外側半月板，就像膝蓋的避震器。負責吸收衝擊、分散壓力，保護關節軟骨。",
-      "ttsSafeInput": "内侧与外侧半月板，就像膝盖的避震器。负责吸收冲击、分散压力，保护关节软骨。",
-      "appliedRules": [
-        "內側 -> 内侧",
-        "外側 -> 外侧"
-      ]
+      "episodeSceneId": "hook_case",
+      "chapter": "01 | 球星傷病開場",
+      "traditionalSubtitleRef": "到底為什麼這個位置這麼難好？",
+      "ttsSafeInput": "到底为什么这个位置这么难好？",
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 3,
-      "episodeSceneId": "injury_mechanism",
-      "chapter": "03 | 如何受傷？",
-      "traditionalSubtitleRef": "籃球常見的急停、變向與高速扭轉。當膝蓋承受軸向壓力又同時旋轉，就容易撕裂半月板。",
-      "ttsSafeInput": "篮球常见的急停、变向与高速扭转。当膝盖承受轴向压力又同时旋转，就容易撕裂半月板。",
+      "episodeSceneId": "anatomy",
+      "chapter": "02 | 半月板解剖",
+      "traditionalSubtitleRef": "膝蓋裡面左右各有一個半月板，就像車子的避震器。專門幫你吸收衝擊、保護關節軟骨。",
+      "ttsSafeInput": "膝盖里面左右各有一个半月板，就像车子的避震器。专门帮你吸收冲击、保护关节软古。",
       "appliedRules": [
-        "軸向壓力 -> 轴向压力"
+        "軟骨 -> 软古"
       ]
     },
     {
       "heygenSceneIndex": 4,
-      "episodeSceneId": "blood_supply",
-      "chapter": "04 | 為什麼難以癒合？",
-      "traditionalSubtitleRef": "半月板只有外緣的紅區有較多血管供應。內側的白區缺乏血流，是部分撕裂難以自癒的關鍵。",
-      "ttsSafeInput": "半月板只有外缘的红区有较多血管供应。内侧的白区缺乏血流，是部分撕裂难以自愈的关键。",
+      "episodeSceneId": "injury_mechanism",
+      "chapter": "03 | 籃球與羽球怎麼傷？",
+      "traditionalSubtitleRef": "不管打籃球還是羽球運動員，都超容易遇到半月板問題！只要急停、跨步變向加上膝蓋一扭，就很容易把半月板扯裂。",
+      "ttsSafeInput": "不管打篮球还是羽球运动元，都超容易遇到半月板问题！只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
       "appliedRules": [
-        "內側 -> 内侧"
+        "運動員 -> 运动元"
       ]
     },
     {
       "heygenSceneIndex": 5,
-      "episodeSceneId": "treatment_strength",
-      "chapter": "05 | 治療一 | 適度肌力訓練",
-      "traditionalSubtitleRef": "保守治療重視適度肌力訓練來分擔關節壓力。尤其要加強股四頭肌及臀部肌群。",
-      "ttsSafeInput": "保守治疗重视适度肌力训练來分担关节压力。尤其要加强股四头肌及臀部肌群。",
+      "episodeSceneId": "blood_supply",
+      "chapter": "04 | 為什麼這麼難好？",
+      "traditionalSubtitleRef": "它難好是因為只有外圈紅區有血流。裡面這圈白區幾乎沒血管，裂在裡面自然很難自己長回來。",
+      "ttsSafeInput": "它难好是因为只有外圈红区有血流。里面这圈白区几乎没血管，裂在里面自然很难自己长回来。",
       "appliedRules": []
     },
     {
       "heygenSceneIndex": 6,
-      "episodeSceneId": "treatment_injection",
-      "chapter": "06 | 治療二 | 增生及再生注射",
-      "traditionalSubtitleRef": "部分患者也可以考慮增生或再生注射作為輔助治療。像是高濃度葡萄糖、PRP 或自體骨髓注射治療。",
-      "ttsSafeInput": "部分患者也可以考虑增生或再生注射作为辅助治疗。像是高浓度葡萄糖、P-R-P 或自体骨髓注射治疗。",
-      "appliedRules": [
-        "PRP -> P-R-P"
-      ]
+      "episodeSceneId": "treatment_strength",
+      "chapter": "05 | 治療一 | 肌力分擔壓力",
+      "traditionalSubtitleRef": "不過受傷不一定要開刀！先把大腿前側跟臀部練穩，就能幫膝蓋分擔很多壓力。",
+      "ttsSafeInput": "不过受伤不一定要开刀！先把大腿前侧跟臀部练稳，就能帮膝盖分担很多压力。",
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 7,
       "episodeSceneId": "treatment_injection",
       "chapter": "06 | 治療二 | 增生及再生注射",
-      "traditionalSubtitleRef": "但並非所有撕裂都能靠注射癒合，仍需依個人病況評估。",
-      "ttsSafeInput": "但并非所有撕裂都能靠注射愈合，仍需依个人病况评估。",
+      "traditionalSubtitleRef": "保守治療也能搭配注射輔助修復。像是高濃度葡萄糖、PRP注射治療，或是自體骨髓注射治療。",
+      "ttsSafeInput": "保守治疗也能搭配注射辅助修复。像是高浓度葡萄糖、P-R-P注射治疗，或是自体骨髓注射治疗。",
       "appliedRules": [
-        "癒合 -> 愈合",
-        "病況 -> 病况"
+        "PRP -> P-R-P"
       ]
     },
     {
       "heygenSceneIndex": 8,
-      "episodeSceneId": "treatment_surgery",
-      "chapter": "07 | 治療三 | 必要時手術",
-      "traditionalSubtitleRef": "如果是撕裂造成膝蓋明顯卡住、活動受限。就需要與專科醫師評估手術修補。",
-      "ttsSafeInput": "如果是撕裂造成膝盖明显卡住、活动受限。就需要与專科医师评估手术修补。",
+      "episodeSceneId": "treatment_injection",
+      "chapter": "06 | 治療二 | 增生及再生注射",
+      "traditionalSubtitleRef": "但不是每種裂法都能靠打針長好，還是要讓醫師評估狀況。",
+      "ttsSafeInput": "但不是每种裂法都能靠打针长好，还是要让医师评估状况。",
       "appliedRules": []
     },
     {
       "heygenSceneIndex": 9,
+      "episodeSceneId": "treatment_surgery",
+      "chapter": "07 | 治療三 | 必要時手術",
+      "traditionalSubtitleRef": "如果膝蓋已經會卡住、伸不直。就得跟醫師討論手術，而且會盡量幫你保留半月板。",
+      "ttsSafeInput": "如果膝盖已经会卡住、伸不直。就得跟医师讨论手术，而且会尽量帮你保留半月板。",
+      "appliedRules": []
+    },
+    {
+      "heygenSceneIndex": 10,
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
-      "traditionalSubtitleRef": "半月板受傷不代表運動生涯結束！透過正確診斷、適度復健與合適的治療，依然有機會安全重返球場！",
-      "ttsSafeInput": "半月板受伤不代表运动生涯結束！透过正确诊断、适度复健与合适的治疗，依然有机会安全重返球场！",
-      "appliedRules": [
-        "正確診斷 -> 正确诊断"
-      ]
+      "traditionalSubtitleRef": "半月板受傷不代表不能再打球。找對診斷、好好復健，還是能回場上！",
+      "ttsSafeInput": "半月板受伤不代表不能再打球。找对诊断、好好复健，还是能回场上！",
+      "appliedRules": []
+    },
+    {
+      "heygenSceneIndex": 11,
+      "episodeSceneId": "summary_return",
+      "chapter": "08 | 總結 | 重返球場",
+      "traditionalSubtitleRef": "你打球膝蓋卡過嗎？留言告訴程皓醫師！",
+      "ttsSafeInput": "你打球膝盖卡过吗？留言告诉程皓医师！",
+      "appliedRules": []
     }
   ]
 }

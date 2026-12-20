@@ -5,12 +5,12 @@
   "heroTitleWhite": "前十字韌帶",
   "heroTitleGold": "撕裂傷",
   "seriesBadge": "球星傷病解密 EP02",
-  "title": "雷霆隊後衛米契爾（Ajay Mitchell）左膝 ACL + MCL 撕裂：為什麼兩條韌帶會一起斷？",
+  "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
   "mode": "review",
   "fps": 30,
   "presenter": {
     "nameBadge": "程皓醫師 | 運動醫學",
-    "videoSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_ep02_clinic.mp4",
+    "videoSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_ep02_clinic_v2.mp4",
     "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_avatar.jpg",
     "audioSrc": "",
     "audioVolume": 1
@@ -20,7 +20,7 @@
       "id": "hook_case",
       "index": "01",
       "breadcrumb": "球星傷病開場",
-      "durationSec": 15.8,
+      "durationSec": 13.3,
       "showHeader": true,
       "showPiP": true,
       "showPiPBadge": true,
@@ -55,29 +55,29 @@
       },
       "callout": {
         "type": "headline",
-        "line1": "ACL ＋ MCL 同時撕裂",
-        "line2Gold": "為什麼常常一起斷？"
+        "line1": "ACL ＋ MCL 雙斷",
+        "line2Gold": "為什麼常一起斷？"
       },
       "subtitles": [
         {
-          "startSec": 0.4,
-          "endSec": 3.6,
+          "startSec": 0.2,
+          "endSec": 2.6,
           "text": "大家好，我是運動醫學科【程皓醫師】"
         },
         {
-          "startSec": 3.6,
-          "endSec": 8.9,
-          "text": "雷霆隊後衛【米契爾】確診左膝\n【ACL 加 MCL】 同時撕裂"
+          "startSec": 2.6,
+          "endSec": 6.9,
+          "text": "雷霆隊後衛【米契爾】左膝\n【ACL 跟 MCL】 同時撕裂！"
         },
         {
-          "startSec": 8.9,
-          "endSec": 13.0,
-          "text": "確定必須接受【手術治療】\n提前報銷 【2026–27 賽季】"
+          "startSec": 6.9,
+          "endSec": 11.2,
+          "text": "確定要動手術\n【2026–27 賽季】提前報銷"
         },
         {
-          "startSec": 13.0,
-          "endSec": 15.8,
-          "text": "這兩條韌帶為什麼常常【一起斷】呢？"
+          "startSec": 11.2,
+          "endSec": 13.3,
+          "text": "為什麼這兩條韌帶常常【一起斷】？"
         }
       ]
     },
@@ -85,24 +85,24 @@
       "id": "anatomy",
       "index": "02",
       "breadcrumb": "ACL 與 MCL 解剖",
-      "durationSec": 10.0,
+      "durationSec": 9.3,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "anatomy",
         "imageSrc": "episodes/ep02_ajay_mitchell_acl/acl_mcl_anatomy.jpg",
         "topBadge": "解剖示意",
-        "disclaimer": "示意圖 | AI 生成左膝前視解剖示意，非個別球員之檢查影像",
+        "disclaimer": "示意圖 | AI 生成左膝前視解剖示意，非個別球員檢查影像",
         "pins": [
           {
             "xPct": 23,
             "yPct": 68,
-            "targetXPct": 35,
-            "targetYPct": 56,
+            "targetXPct": 38.5,
+            "targetYPct": 54,
             "label": "MCL 內側副韌帶",
             "sublabel": "防止膝蓋內凹",
             "tone": "coral",
-            "delaySec": 5.2
+            "delaySec": 5.1
           },
           {
             "xPct": 77,
@@ -110,7 +110,7 @@
             "targetXPct": 49,
             "targetYPct": 50,
             "label": "ACL 前十字韌帶",
-            "sublabel": "穩定前移與扭轉",
+            "sublabel": "穩定旋轉急停",
             "tone": "gold",
             "delaySec": 0.4
           }
@@ -124,13 +124,13 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 5.2,
-          "text": "【ACL 前十字韌帶】位在膝關節正中央\n負責拉住小腿、穩定【旋轉急停】"
+          "endSec": 5.1,
+          "text": "【ACL 前十字韌帶】在膝蓋正中央\n負責拉住【旋轉急停】"
         },
         {
-          "startSec": 5.2,
-          "endSec": 10.0,
-          "text": "【MCL 內側副韌帶】守在膝蓋內側\n防止膝蓋往內【過度外翻】"
+          "startSec": 5.1,
+          "endSec": 9.3,
+          "text": "【MCL 內側副韌帶】守在內側\n防止膝蓋往內【凹折】"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "id": "injury_mechanism",
       "index": "03",
       "breadcrumb": "如何受傷？",
-      "durationSec": 8.4,
+      "durationSec": 7.0,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -146,52 +146,52 @@
         "topBadge": "示意動畫",
         "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_injury.mp4",
         "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_drive_cut.jpg",
-        "stepTag": "1 | 切入急停・左膝內扣",
+        "stepTag": "切入急停・左膝內扣",
         "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星受傷畫面"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "切入急停", "activateAtSec": 0.4 },
-          { "label": "膝蓋內扣", "activateAtSec": 3.4 },
-          { "label": "外翻扭轉", "activateAtSec": 5.4 }
+          { "label": "切入急停", "activateAtSec": 0.5 },
+          { "label": "腳步踩死", "activateAtSec": 2.2 },
+          { "label": "膝蓋內塌", "activateAtSec": 3.5 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.2,
-          "text": "籃球後衛高速【切入禁區急停】或變向時"
+          "endSec": 2.1,
+          "text": "打球高速【切入急停】的時候"
         },
         {
-          "startSec": 3.2,
-          "endSec": 8.4,
-          "text": "如果腳步踩死、膝蓋瞬間【向內塌陷扭轉】\n巨大剪力就會在毫秒之間爆發"
+          "startSec": 2.1,
+          "endSec": 7.0,
+          "text": "如果【腳步踩死】、膝蓋突然往內塌下去又一扭\n力量瞬間就會爆掉"
         }
       ]
     },
     {
       "id": "dual_tear_mechanism",
       "index": "04",
-      "breadcrumb": "為何容易一起撕裂？",
-      "durationSec": 10.4,
+      "breadcrumb": "為何容易一起斷？",
+      "durationSec": 9.5,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "anatomy",
         "imageSrc": "episodes/ep02_ajay_mitchell_acl/acl_mcl_mechanism.jpg",
         "topBadge": "力學示意",
-        "disclaimer": "示意圖 | 膝關節外翻合併旋轉力學示意，非個別球員醫療影像",
+        "disclaimer": "示意圖 | 膝關節外翻合併旋轉力學示意，非個別醫療影像",
         "pins": [
           {
             "xPct": 24,
             "yPct": 26,
-            "targetXPct": 31,
-            "targetYPct": 47,
+            "targetXPct": 36.2,
+            "targetYPct": 50,
             "label": "內側開口拉扯",
             "sublabel": "先扯傷 MCL",
             "tone": "coral",
-            "delaySec": 0.6
+            "delaySec": 1.2
           },
           {
             "xPct": 76,
@@ -208,20 +208,20 @@
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "外翻拉扯 MCL", "activateAtSec": 0.6 },
-          { "label": "旋轉撕裂 ACL", "activateAtSec": 4.2 }
+          { "label": "先扯傷 MCL", "activateAtSec": 1.2 },
+          { "label": "再扯斷 ACL", "activateAtSec": 4.2 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 4.0,
-          "text": "膝蓋外翻瞬間，內側的 【MCL】 會先被大幅拉扯"
+          "endSec": 4.1,
+          "text": "膝蓋往內折那一瞬間\n內側 【MCL】 先被扯傷"
         },
         {
-          "startSec": 4.0,
-          "endSec": 10.4,
-          "text": "失去內側支撐後，扭轉力量全壓向中央\n連帶扯斷 【ACL】，臨床上非常常見"
+          "startSec": 4.1,
+          "endSec": 9.5,
+          "text": "少了【內側支撐】，扭轉力全衝向正中央\n【ACL】 就跟著一起斷了！"
         }
       ]
     },
@@ -229,38 +229,38 @@
       "id": "treatment_acute",
       "index": "05",
       "breadcrumb": "治療一 | 急性期保護與消腫",
-      "durationSec": 7.4,
+      "durationSec": 7.5,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "placeholder",
         "indexLabel": "05",
-        "heading": "治療一 | 急性期保護與消腫",
+        "heading": "急性期保護與消腫",
         "statusBadge": "畫面素材待補 (審閱版佔位)",
         "bullets": [
           "鉸鏈護具保護內側副韌帶（限制外翻）",
-          "冰敷加壓、消腫與恢復膝蓋完全伸直",
-          "早期股四頭肌等長收縮，預防快速萎縮"
+          "冰敷加壓、積極消腫與恢復伸直",
+          "早點喚醒股四頭肌，預防快速萎縮"
         ],
-        "complianceNote": "可使用門診護具實拍或復健示範；實際配戴角度與負重須依骨科與運醫門診評估。"
+        "complianceNote": "可使用門診護具實拍；配戴角度與負重須依專科門診評估。"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "消腫護內側", "activateAtSec": 0.4 },
-          { "label": "恢復伸直", "activateAtSec": 3.8 }
+          { "label": "消腫護內側", "activateAtSec": 0.5 },
+          { "label": "找回伸直", "activateAtSec": 5.0 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.8,
-          "text": "第一階段先以【護具保護 MCL】、積極消腫"
+          "endSec": 3.3,
+          "text": "【第一階段】先戴護具保護 MCL、趕快消腫"
         },
         {
-          "startSec": 3.8,
-          "endSec": 7.4,
-          "text": "同時儘早喚醒【股四頭肌】，找回膝蓋伸直角度"
+          "startSec": 3.3,
+          "endSec": 7.5,
+          "text": "同時早點喚醒【大腿前側肌力】\n把膝蓋伸直的角度找回來"
         }
       ]
     },
@@ -268,7 +268,7 @@
       "id": "treatment_prehab",
       "index": "06",
       "breadcrumb": "治療二 | 保守、注射與術前復健",
-      "durationSec": 8.4,
+      "durationSec": 8.7,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -277,29 +277,29 @@
         "heading": "保守、注射與術前復健",
         "statusBadge": "畫面素材待補 (審閱版佔位)",
         "bullets": [
-          "多數 MCL 血流豐富，有機會保守癒合",
+          "多數 MCL 血流夠，有機會保守癒合",
           "保守期可評估注射輔助（高濃度葡萄糖、PRP）",
-          "術前復健（Prehab）：恢復角度與股四頭肌力打底"
+          "術前復健（Prehab）：恢復角度與肌力打底"
         ],
         "complianceNote": "可使用門診復健實拍；勿生成未審核穿刺路徑或保證免開刀。"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "保守 / 注射輔助", "activateAtSec": 0.5 },
-          { "label": "術前復健", "activateAtSec": 4.4 }
+          { "label": "保守 / 注射輔助", "activateAtSec": 0.8 },
+          { "label": "術前復健", "activateAtSec": 6.3 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 4.4,
-          "text": "【MCL 血流豐富】，多數可採保守治療\n並視病況評估【增生或 PRP 注射】輔助修復"
+          "endSec": 6.3,
+          "text": "好消息是【MCL 血流夠】，多數能保守癒合\n也能搭配【高濃度葡萄糖或 PRP 注射】輔助"
         },
         {
-          "startSec": 4.4,
-          "endSec": 8.4,
-          "text": "同時把握開刀前的【術前復健】，能讓術後恢復更順利"
+          "startSec": 6.3,
+          "endSec": 8.7,
+          "text": "同時把開刀前的【術前復健】打好底！"
         }
       ]
     },
@@ -307,37 +307,37 @@
       "id": "treatment_surgery",
       "index": "07",
       "breadcrumb": "治療三 | ACL 重建手術",
-      "durationSec": 6.8,
+      "durationSec": 6.9,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "placeholder",
         "indexLabel": "07",
-        "heading": "治療三 | ACL 重建手術",
+        "heading": "ACL 重建手術",
         "statusBadge": "畫面素材待補 (審閱版佔位)",
         "bullets": [
-          "經醫師審閱之關節鏡 ACL 重建示意圖",
-          "依運動需求挑選自體肌腱移植物",
-          "若 MCL 重度不穩，評估同步修補或加強"
+          "經醫師審閱之關節鏡 ACL 重建示意",
+          "依運動強度挑選自體肌腱移植物",
+          "若 MCL 重度不穩，評估同步加強修補"
         ],
-        "complianceNote": "保持審閱靜態原圖或合法醫療教材；不由 AI 影片模型生成鑽孔、穿刺或縫線細節。"
+        "complianceNote": "保持審閱原圖；不由 AI 影片模型生成鑽孔、穿刺或縫線細節。"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "評估 ACL 重建", "activateAtSec": 0.5 }
+          { "label": "評估 ACL 重建", "activateAtSec": 0.6 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
           "endSec": 2.4,
-          "text": "但【ACL 斷裂難以自行癒合】"
+          "text": "但 【ACL 斷了很難自己長回去】"
         },
         {
           "startSec": 2.4,
-          "endSec": 6.8,
-          "text": "職業選手為了重返高強度切入\n通常需要接受【ACL 重建手術】"
+          "endSec": 6.9,
+          "text": "職業球員要重回高強度切入\n通常還是得做 【ACL 重建手術】"
         }
       ]
     },
@@ -345,7 +345,7 @@
       "id": "summary_return",
       "index": "08",
       "breadcrumb": "總結 | 重返球場",
-      "durationSec": 11.2,
+      "durationSec": 9.3,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -358,27 +358,27 @@
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "精準評估", "activateAtSec": 4.2 },
-          { "label": "階段復健", "activateAtSec": 5.5 },
-          { "label": "肌力達標", "activateAtSec": 7.0 }
+          { "label": "精準評估", "activateAtSec": 2.2 },
+          { "label": "階段復健", "activateAtSec": 3.3 },
+          { "label": "重返球場", "activateAtSec": 4.8 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 4.2,
-          "text": "ACL 加 MCL 撕裂雖然讓米契爾這季提前畫下句點"
+          "endSec": 6.2,
+          "text": "雖然這季提前結束，但只要【好好評估、按階段復健】\n把肌力練回來，還是有機會重返球場！"
         },
         {
-          "startSec": 4.2,
-          "endSec": 11.2,
-          "text": "透過【精準評估、階段復健與客觀肌力測試】\n期待米契爾穩健復出、強勢回歸球場！"
+          "startSec": 6.2,
+          "endSec": 9.3,
+          "text": "你打球【扭到過膝蓋嗎】？\n留言分享你的經驗！"
         }
       ]
     },
     {
       "id": "outro",
-      "durationSec": 4.0,
+      "durationSec": 3.5,
       "showHeader": false,
       "showPiP": false,
       "stage": {
