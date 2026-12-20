@@ -1,0 +1,391 @@
+{
+  "id": "ep02_ajay_mitchell_acl",
+  "seriesBadge": "球星傷病解密 EP02",
+  "title": "雷霆隊後衛米契爾（Ajay Mitchell）左膝 ACL + MCL 撕裂：為什麼兩條韌帶會一起斷？",
+  "mode": "review",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "",
+    "audioSrc": "",
+    "audioVolume": 1
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷病開場",
+      "durationSec": 9,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "Ajay Mitchell",
+          "meta": "雷霆隊後衛｜2026 左膝",
+          "imageSrc": "episodes/ep02_ajay_mitchell_acl/ajay_mitchell.jpg",
+          "topBadge": "最新傷情焦點",
+          "creditLine1": "照片：Daiei Onoguchi | CC BY 4.0",
+          "creditLine2": "Wikimedia Commons"
+        },
+        "caseBadge": "2026.12.20 確診",
+        "caseTitle": "左膝雙重韌帶撕裂",
+        "caseSubtitle": "ACL 前十字韌帶 ＋ MCL 內側副韌帶",
+        "facts": [
+          {
+            "label": "所屬球隊與位置",
+            "value": "奧克拉荷馬雷霆隊 後衛"
+          },
+          {
+            "label": "確診傷勢部位",
+            "value": "左膝 ACL ＋ MCL 撕裂",
+            "highlight": true
+          },
+          {
+            "label": "後續治療與賽季",
+            "value": "需接受手術｜2026–27 賽季報銷",
+            "highlight": true
+          }
+        ],
+        "footerNote": "資料來源：球隊官方傷情公告（2026 年 12 月），僅供衛教科普參考"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "ACL ＋ MCL 同時撕裂",
+        "line2Gold": "為什麼一定要動手術？"
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.4,
+          "text": "雷霆隊後衛 【Ajay Mitchell 米契爾】\n確診左膝 【ACL 加 MCL】 同時撕裂"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 6.4,
+          "text": "確定必須接受【手術治療】\n提前報銷 【2026–27 賽季】"
+        },
+        {
+          "startSec": 6.5,
+          "endSec": 8.9,
+          "text": "這兩條韌帶為什麼常常【一起斷】？"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "ACL 與 MCL 解剖",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "episodes/ep02_ajay_mitchell_acl/acl_mcl_anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖 | AI 生成左膝前視解剖示意，非個別球員之檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 62,
+            "targetXPct": 35,
+            "targetYPct": 56,
+            "label": "MCL 內側副韌帶",
+            "sublabel": "防止膝蓋向內凹折",
+            "tone": "coral",
+            "delaySec": 0.6
+          },
+          {
+            "xPct": 77,
+            "yPct": 34,
+            "targetXPct": 49,
+            "targetYPct": 50,
+            "label": "ACL 前十字韌帶",
+            "sublabel": "防止小腿前移與扭轉",
+            "tone": "gold",
+            "delaySec": 1.6
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "前十字韌帶 ＋ 內側副韌帶",
+        "line2Gold": "膝蓋的雙重安全帶"
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 4.05,
+          "text": "【ACL 前十字韌帶】位在膝關節正中央\n負責拉住小腿、穩定【旋轉急停】"
+        },
+        {
+          "startSec": 4.05,
+          "endSec": 7.85,
+          "text": "【MCL 內側副韌帶】守在膝蓋內側\n防止膝蓋往內【過度外翻】"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "如何受傷？",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "示意動畫",
+        "videoSrc": "",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_drive_cut.jpg",
+        "stepTag": "1 | 切入急停・左膝內扣",
+        "placeholderPromptHint": "Google Flow 匿名室內球場切入急停示意影片（非球星本人畫面）",
+        "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星受傷畫面"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "切入急停", "activateAtSec": 0.5 },
+          { "label": "膝蓋內扣", "activateAtSec": 2.8 },
+          { "label": "外翻扭轉", "activateAtSec": 5.0 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.8,
+          "text": "籃球後衛高速【切入禁區急停】或變向時"
+        },
+        {
+          "startSec": 3.9,
+          "endSec": 7.8,
+          "text": "若腳步踩死、膝蓋瞬間【向內塌陷扭轉】\n巨大剪力就會在毫秒間爆發"
+        }
+      ]
+    },
+    {
+      "id": "dual_tear_mechanism",
+      "index": "04",
+      "breadcrumb": "為何容易一起撕裂？",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "episodes/ep02_ajay_mitchell_acl/acl_mcl_mechanism.jpg",
+        "topBadge": "力學示意",
+        "disclaimer": "示意圖 | 膝關節外翻合併旋轉力學示意，非個別球員醫療影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 24,
+            "targetXPct": 30,
+            "targetYPct": 47,
+            "label": "內側開口拉扯",
+            "sublabel": "先扯傷 MCL",
+            "tone": "coral",
+            "delaySec": 0.7
+          },
+          {
+            "xPct": 77,
+            "yPct": 76,
+            "targetXPct": 50,
+            "targetYPct": 50,
+            "label": "中央扭轉剪力",
+            "sublabel": "連帶撕裂 ACL",
+            "tone": "gold",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          { "label": "外翻拉扯 MCL", "activateAtSec": 0.8 },
+          { "label": "旋轉撕裂 ACL", "activateAtSec": 3.2 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.8,
+          "text": "膝蓋外翻瞬間，內側的 【MCL】 會先被大幅拉扯"
+        },
+        {
+          "startSec": 3.9,
+          "endSec": 7.8,
+          "text": "失去內側支撐後，扭轉力量全壓向中央\n連帶扯斷 【ACL】，臨床上非常常見"
+        }
+      ]
+    },
+    {
+      "id": "treatment_acute",
+      "index": "05",
+      "breadcrumb": "治療一 | 急性期保護與消腫",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療一 | 急性期保護與消腫",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "鉸鏈護具保護內側副韌帶（限制外翻）",
+          "冰敷加壓、消腫與恢復膝蓋完全伸直",
+          "早期股四頭肌等長收縮，預防快速萎縮"
+        ],
+        "complianceNote": "可使用門診護具實拍或復健示範；實際配戴角度與負重須依骨科與運醫門診評估。"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "消腫護內側", "activateAtSec": 0.4 },
+          { "label": "恢復伸直", "activateAtSec": 3.4 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.5,
+          "text": "第一階段先以【護具保護 MCL】、積極消腫"
+        },
+        {
+          "startSec": 3.6,
+          "endSec": 6.8,
+          "text": "同時儘早喚醒【股四頭肌】並找回膝蓋伸直角度"
+        }
+      ]
+    },
+    {
+      "id": "treatment_prehab",
+      "index": "06",
+      "breadcrumb": "治療二 | 術前復健與 MCL 評估",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "治療二 | 術前復健與 MCL 評估",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "多數 MCL 具血液循環，有機會保守癒合",
+          "術前復健（Prehab）：角度、步態與臀腿肌力打底",
+          "門診與影像追蹤，確認最佳手術時機"
+        ],
+        "complianceNote": "可使用物理治療實拍畫面；勿承諾固定癒合天數或保證免開刀。"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "MCL 保守癒合", "activateAtSec": 0.5 },
+          { "label": "術前復健", "activateAtSec": 3.3 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.5,
+          "text": "好消息是【MCL 血流豐富】，多數能先保守癒合"
+        },
+        {
+          "startSec": 3.6,
+          "endSec": 6.8,
+          "text": "把握開刀前的【術前復健】，能讓術後恢復更順利"
+        }
+      ]
+    },
+    {
+      "id": "treatment_surgery",
+      "index": "07",
+      "breadcrumb": "治療三 | ACL 重建手術",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "07",
+        "heading": "治療三 | ACL 重建手術",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "經醫師審閱之關節鏡 ACL 重建示意圖",
+          "依運動需求挑選自體肌腱移植物",
+          "若 MCL 重度不穩，評估同步修補或加強"
+        ],
+        "complianceNote": "保持審閱靜態原圖或合法醫療教材；不由 AI 影片模型生成鑽孔、穿刺或縫線細節。"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "評估 ACL 重建", "activateAtSec": 0.5 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.5,
+          "text": "但【ACL 斷裂難以自行癒合】"
+        },
+        {
+          "startSec": 3.6,
+          "endSec": 6.8,
+          "text": "職業選手為了重返高強度切入\n通常需要接受【ACL 重建手術】"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "08",
+      "breadcrumb": "總結 | 重返球場",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "示意動畫",
+        "videoSrc": "",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "placeholderPromptHint": "Google Flow 匿名球員重返室內球場穩健練球示意影片",
+        "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星本人"
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          { "label": "精準評估", "activateAtSec": 0.6 },
+          { "label": "階段復健", "activateAtSec": 2.4 },
+          { "label": "肌力達標", "activateAtSec": 4.4 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.2,
+          "endSec": 3.8,
+          "text": "ACL 加 MCL 撕裂雖然讓這季提前畫下句點"
+        },
+        {
+          "startSec": 3.9,
+          "endSec": 7.8,
+          "text": "透過【精準評估、階段復健與客觀肌力測試】\n期待米契爾穩健復出、強勢回歸球場！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 4,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

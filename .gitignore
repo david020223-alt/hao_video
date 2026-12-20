@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+build/
+.remotion/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+
+# Optional large private presenter/raw training footage (keep public sample assets tracked)
+raw_footage/
+private_assets/

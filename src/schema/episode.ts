@@ -1,0 +1,184 @@
+export type RenderMode = 'review' | 'final';
+
+export interface SubtitleCue {
+  /** Start time relative to scene start (seconds) */
+  startSec: number;
+  /** End time relative to scene start (seconds) */
+  endSec: number;
+  /**
+   * Subtitle text. Wrap emphasized medical keywords in 【...】
+   * to render them in warm gold highlight automatically.
+   */
+  text: string;
+}
+
+export interface AnatomyPin {
+  /** Horizontal position in percent (0-100) inside the anatomy card */
+  xPct: number;
+  /** Vertical position in percent (0-100) inside the anatomy card */
+  yPct: number;
+  /** Optional target anchor point on the anatomy structure for a crisp leader line */
+  targetXPct?: number;
+  targetYPct?: number;
+  /** Short badge label, e.g. "ACL 前十字韌帶" */
+  label: string;
+  /** Secondary detail, e.g. "中央穩定・防前移扭轉" */
+  sublabel?: string;
+  /** Visual accent color variant */
+  tone?: 'gold' | 'coral' | 'navy';
+  /** Delay before pin animates in (seconds from scene start) */
+  delaySec?: number;
+}
+
+export interface DualPortraitItem {
+  name: string;
+  meta: string;
+  /** Relative path inside `public/` */
+  imageSrc: string;
+  /** Optional top-left pill badge, e.g. "AI 動態示意" */
+  topBadge?: string;
+  /** Two-line copyright attribution beneath the portrait */
+  creditLine1: string;
+  creditLine2?: string;
+}
+
+export interface CaseFactItem {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}
+
+export type StageCardConfig =
+  | {
+      type: 'dual_comparison';
+      items: [DualPortraitItem, DualPortraitItem];
+    }
+  | {
+      type: 'case_spotlight';
+      portrait: DualPortraitItem;
+      /** Right-hand structured clinical injury card */
+      caseBadge: string;
+      caseTitle: string;
+      caseSubtitle: string;
+      facts: CaseFactItem[];
+      footerNote: string;
+    }
+  | {
+      type: 'anatomy';
+      /** Relative path inside `public/` */
+      imageSrc: string;
+      topBadge: string;
+      disclaimer: string;
+      pins?: AnatomyPin[];
+    }
+  | {
+      type: 'video_stage';
+      topBadge: string;
+      /** Relative path inside `public/` to Google Flow MP4 video (optional) */
+      videoSrc?: string;
+      /** Relative path inside `public/` to fallback still image when video is not yet placed */
+      fallbackImageSrc?: string;
+      /** Optional step badge on bottom-left of video frame, e.g. "1 | 切入急停內扣" */
+      stepTag?: string;
+      /** Optional overlay hint shown only when neither videoSrc nor fallbackImageSrc exists */
+      placeholderPromptHint?: string;
+      disclaimer: string;
+    }
+  | {
+      type: 'placeholder';
+      indexLabel: string;
+      heading: string;
+      statusBadge: string;
+      bullets: string[];
+      complianceNote: string;
+      /** Optional final-mode visual replacement once filmed/approved */
+      finalMedia?: {
+        kind: 'image' | 'video';
+        src: string;
+        topBadge: string;
+        disclaimer: string;
+      };
+    }
+  | {
+      type: 'outro';
+      brandTitle: string;
+      website: string;
+      tagline?: string;
+    };
+
+export type CalloutConfig =
+  | {
+      type: 'none';
+    }
+  | {
+      type: 'headline';
+      line1: string;
+      line2Gold: string;
+      subcaption?: string;
+    }
+  | {
+      type: 'pills_sequence';
+      /** Optional bold white heading directly above the pills (e.g. "PRP") */
+      eyebrow?: string;
+      pills: {
+        label: string;
+        /** Second offset (relative to scene start) when this pill activates in solid gold */
+        activateAtSec: number;
+      }[];
+    }
+  | {
+      type: 'formula';
+      items: {
+        label: string;
+        activateAtSec: number;
+      }[];
+    };
+
+export interface SceneConfig {
+  id: string;
+  /** Two-digit section number, e.g. "01" (omitted on outro) */
+  index?: string;
+  /** Breadcrumb label shown next to index, e.g. "球星傷病開場" */
+  breadcrumb?: string;
+  /** Duration of this scene in seconds */
+  durationSec: number;
+  /** Whether to show the top series badge + breadcrumb */
+  showHeader?: boolean;
+  /** Whether to show the Dr. Cheng Hao PiP box */
+  showPiP?: boolean;
+  /** Show the "程皓醫師 | 運動醫學" pill above PiP (usually true on scene 01) */
+  showPiPBadge?: boolean;
+  stage: StageCardConfig;
+  callout: CalloutConfig;
+  subtitles: SubtitleCue[];
+}
+
+export interface PresenterConfig {
+  nameBadge: string;
+  /**
+   * Relative path inside `public/` to the continuous HeyGen / real-shot presenter MP4.
+   * When omitted or unavailable in preview, renders a clean branded presenter slot.
+   */
+  videoSrc?: string;
+  /** Optional portrait image fallback inside `public/` for preview before HeyGen render */
+  fallbackPortraitSrc?: string;
+  /** Optional continuous master narration MP3/WAV inside `public/` */
+  audioSrc?: string;
+  /** Volume 0-1 */
+  audioVolume?: number;
+}
+
+export interface EpisodeConfig {
+  id: string;
+  seriesBadge: string;
+  title: string;
+  mode: RenderMode;
+  fps: number;
+  presenter: PresenterConfig;
+  scenes: SceneConfig[];
+}
+
+export function getTotalDurationInFrames(episode: EpisodeConfig): number {
+  const totalSec = episode.scenes.reduce((sum, s) => sum + s.durationSec, 0);
+  return Math.round(totalSec * episode.fps);
+}

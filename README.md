@@ -1,0 +1,124 @@
+# `hao_video` — 可程式化醫療衛教短影音開源引擎
+
+> **Programmable Sports Medicine & Health Education Short-Video Template Engine**
+> 專為醫師衛教短影音（`9:16` Shorts / Reels / TikTok）打造的開源製作管線：結合 **Remotion 程式化簡報模板**、**HeyGen 虛擬主播畫中畫（PiP）**、**ChatGPT / Google AI Studio 醫學解剖插圖** 與 **Google Flow（Veo）情境動態素材**，並內建**「審閱版佔位（Review-First）」醫療合規流程**。
+
+---
+
+## 核心特色
+
+1. **資料驅動（JSON → 1080×1920 MP4）**：所有字卡、章節麵包屑、動態膠囊高亮、解剖標註點、字幕關鍵字金字強調（`【...】`）與免責聲明都由單一 `episode.json` 驅動，確保全系列視覺一致。
+2. **醫療審閱優先（Review-First Compliance Mode）**：
+   - `review` 模式：在需要實拍或專科醫師把關的治療／手術段落，自動渲染「**雙線虛線金框審閱佔位卡**」（含拍攝清單與醫療安全規範，如「不由 AI 生成穿刺或縫線細節」）。
+   - `final` 模式：醫師審閱核准並放上正式素材後，一鍵切換渲染正式版本。
+3. **混合式 AI 工具管線（模組化可替換）**：
+   - **虛擬主播與聲音**：標準化 PiP 槽位，主推 **HeyGen（數位分身）＋ ElevenLabs / Fish Audio（台灣中文聲音複製）**，也完全相容真實錄影片段。
+   - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加清晰向量中文標註。
+   - **情境 B-Roll 動態**：使用 **Google Flow（Veo）** 生成匿名、無商標、非血腥之 16:9 運動情境短片。
+   - **版權透明標示**：內建 Wikimedia Commons CC 授權標註與 `AI 動態示意` / `示意動畫` 標章。
+
+---
+
+## 系統架構
+
+```mermaid
+flowchart LR
+    A["episode.json<br/>(腳本 / 時間軸 / 免責聲明)"] --> E["Remotion 模板引擎<br/>1080×1920 @ 30fps"]
+    B["Wikimedia Commons<br/>CC 授權人物照片"] --> E
+    C["ChatGPT / Google AI Studio<br/>3D 醫學解剖插圖 (#F6F2EB)"] --> E
+    D["Google Flow (Veo)<br/>16:9 匿名運動 B-Roll"] --> E
+    F["HeyGen 虛擬主播 PiP<br/>+ ElevenLabs / Fish Audio 聲音"] --> E
+    E --> G["審閱版 MP4<br/>(含虛線待補佔位卡)"]
+    E --> H["正式版 MP4<br/>(YouTube Shorts / IG Reels)"]
+```
+
+---
+
+## 專案結構
+
+```text
+hao_video/
+├── src/
+│   ├── Root.tsx                        # Remotion Composition 註冊入口
+│   ├── schema/episode.ts               # 集數 JSON 型別定義
+│   ├── theme/tokens.ts                 # 醫療深藍 (#08152B) + 暖金 (#E5B94B) 視覺規範
+│   ├── compositions/MedicalShort.tsx   # 9:16 主合成器（支援 review / final 模式）
+│   └── components/
+│       ├── BackgroundCanvas.tsx        # 深藍放射漸層背景
+│       ├── TopHeader.tsx               # 系列標章 + 編號麵包屑與金底線動畫
+│       ├── PresenterPiP.tsx            # 右下金框醫師虛擬主播 PiP 槽位
+│       ├── CalloutZone.tsx             # 左下大標題 / 亮燈膠囊序列 / 公式推導
+│       ├── SubtitleBar.tsx             # 底部無框字幕（自動將【關鍵字】轉為暖金色）
+│       └── cards/
+│           ├── CaseSpotlightCard.tsx   # 球星傷情焦點卡 & 雙人對比卡
+│           ├── AnatomyCard.tsx         # 暖米白 3D 解剖圖卡 + 向量標註點
+│           ├── VideoStageCard.tsx      # 16:9 Google Flow 動態舞台卡
+│           ├── PlaceholderReviewCard.tsx # 醫療審閱版虛線佔位卡
+│           └── OutroCard.tsx           # 品牌片尾卡
+├── episodes/
+│   └── ep02_ajay_mitchell_acl/         # 示範集數 EP02：雷霆後衛米契爾左膝 ACL + MCL 撕裂
+│       ├── episode.json                # 完整分鏡與字幕設定
+│       ├── narration_script.md         # 程皓醫師口播稿（可直接貼入 HeyGen）
+│       ├── narration.srt               # 時間軸字幕檔
+│       └── prompts.md                  # 本集專屬 AI 生圖與 Google Flow 提示詞
+├── public/episodes/                    # Remotion 靜態媒體素材目錄
+├── prompts/                            # 可重用醫學插圖 / Google Flow / 合規檢核提示詞庫
+└── docs/                               # HeyGen 數位分身 SOP 與新增集數教學
+```
+
+---
+
+## 快速開始（Quick Start）
+
+### 1. 環境需求
+- **Node.js 20+**（建議 v22 LTS）
+- **FFmpeg**（用於音訊/影片前處理與合併）
+
+### 2. 安裝依賴與即時預覽
+```bash
+npm install
+npm run studio
+```
+啟動後瀏覽器會開啟 Remotion Studio，可即時逐格預覽 **`EP02-AjayMitchell-ACL-Review`**（審閱版）與 **`EP02-AjayMitchell-ACL`**（正式版）。
+
+### 3. 輸出影片（1080×1920 H.264 MP4）
+```bash
+# 輸出審閱版（供醫師確認文字、醫學正確性與實拍清單）
+npm run render:ep02:review
+
+# 輸出正式版（放入 HeyGen 主播影片與 Google Flow 片段後）
+npm run render:ep02
+
+# 輸出單張封面預覽圖
+npm run render:still
+```
+
+---
+
+## 內建範例集數
+
+### EP01：半月板傷害為什麼這麼難好？（零閃爍重製版）
+- **案例**：Kawhi Leonard（2023 右膝）、Joel Embiid（2024 左膝外側）
+- **技術修正**：背景、系列標章與右側醫師 PiP 改採根節點連續掛載架構，徹底消除轉場閃爍問題。
+- **治療二更新**：增生及再生注射項目更新為「高濃度葡萄糖注射治療」、「PRP注射治療」、「自體骨髓注射治療」。
+
+### EP02：前十字韌帶（ACL）與內側副韌帶（MCL）撕裂
+- **案例**：奧克拉荷馬雷霆隊後衛 **米契爾（Ajay Mitchell）**（2026 年 12 月 20 日確診左膝 ACL ＋ MCL 撕裂，需手術並提前報銷 2026–27 賽季）
+- **照片授權**：`Ajay Mitchell OKCThunder 2025 at the NBA Cup (cropped).jpg` — Daiei Onoguchi, **CC BY 4.0**（Wikimedia Commons）
+- **醫療合規設計**：明確標示「衛教科普參考、非個別球員檢查影像」，手術與治療段落內建審閱佔位規範，不以 AI 影片模型捏造侵入性穿刺或縫線畫面。
+
+---
+
+## 延伸閱讀與製作指南
+
+- [HeyGen 虛擬主播與聲音複製 SOP](docs/HEYGEN_AVATAR_SOP.md)
+- [如何 15 分鐘內建立新一集（EP03+）](docs/ADDING_NEW_EPISODE.md)
+- [ChatGPT / Google AI Studio 醫學插圖提示詞範本](prompts/chatgpt_ai_studio_anatomy.md)
+- [Google Flow 運動衛教 B-Roll 提示詞範本](prompts/google_flow_broll.md)
+- [醫療衛教影音合規與版權檢核表](prompts/medical_compliance_checklist.md)
+
+---
+
+## 授權條款（License）
+
+本專案程式碼以 **MIT License** 開源釋出。各集數引用之人物照片與醫療素材皆依其個別授權（如 Wikimedia Commons CC BY 4.0）標註出處。

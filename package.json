@@ -1,0 +1,30 @@
+{
+  "name": "hao-video",
+  "version": "0.1.0",
+  "description": "Open-source programmable medical education short-video template engine (Remotion + HeyGen + Google AI Studio / ChatGPT + Google Flow) built for Dr. Cheng Hao Sports Medicine.",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:ep01": "remotion render src/index.ts EP01-MeniscusTear out/ep01_meniscus_tear.mp4",
+    "render:ep01:review": "remotion render src/index.ts EP01-MeniscusTear-Review out/ep01_meniscus_tear_review.mp4",
+    "render:ep02": "remotion render src/index.ts EP02-AjayMitchell-ACL out/ep02_ajay_mitchell_acl.mp4",
+    "render:ep02:review": "remotion render src/index.ts EP02-AjayMitchell-ACL-Review out/ep02_ajay_mitchell_acl_review.mp4",
+    "render:still": "remotion still src/index.ts EP02-AjayMitchell-ACL out/preview_cover.png --frame=30",
+    "typecheck": "tsc --noEmit",
+    "build:bundle": "remotion bundle src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "@remotion/google-fonts": "^4.0.280",
+    "@remotion/media-utils": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3"
+  }
+}

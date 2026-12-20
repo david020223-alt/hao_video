@@ -1,0 +1,369 @@
+{
+  "id": "ep01_meniscus_tear",
+  "seriesBadge": "球星傷病解密 EP01",
+  "title": "半月板傷害為什麼這麼難好？從 Kawhi Leonard 與 Joel Embiid 談膝蓋的避震器",
+  "mode": "review",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "",
+    "audioSrc": "",
+    "audioVolume": 1
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷病開場",
+      "durationSec": 9,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "dual_comparison",
+        "items": [
+          {
+            "name": "Kawhi Leonard",
+            "meta": "2023 右膝",
+            "imageSrc": "episodes/ep01_meniscus_tear/kawhi_leonard.jpg",
+            "topBadge": "球星案例",
+            "creditLine1": "照片：Lance Cpl. Mhecaela J. Watts | Public Domain",
+            "creditLine2": "Wikimedia Commons"
+          },
+          {
+            "name": "Joel Embiid",
+            "meta": "2024 左膝外側",
+            "imageSrc": "episodes/ep01_meniscus_tear/joel_embiid.jpg",
+            "creditLine1": "照片：All-Pro Reels | CC BY-SA 2.0",
+            "creditLine2": "Wikimedia Commons"
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "半月板傷害",
+        "line2Gold": "為什麼這麼難好？"
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.4,
+          "text": "【Kawhi Leonard】、【Joel Embiid】\n都曾因為半月板受傷而高掛免戰牌"
+        },
+        {
+          "startSec": 3.4,
+          "endSec": 8.85,
+          "text": "半月板撕裂，為什麼有些位置【這麼難好】？"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "半月板解剖",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "episodes/ep01_meniscus_tear/meniscus_anatomy.jpg",
+        "topBadge": "示意動畫",
+        "disclaimer": "示意圖 | AI 生成半月板俯視解剖示意，非個別球員之檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 22,
+            "targetXPct": 30,
+            "targetYPct": 40,
+            "label": "內側半月板",
+            "sublabel": "C 字型緩衝墊",
+            "tone": "gold",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 78,
+            "yPct": 22,
+            "targetXPct": 70,
+            "targetYPct": 40,
+            "label": "外側半月板",
+            "sublabel": "O 字型緩衝墊",
+            "tone": "gold",
+            "delaySec": 1.1
+          },
+          {
+            "xPct": 25,
+            "yPct": 82,
+            "targetXPct": 32,
+            "targetYPct": 66,
+            "label": "撕裂處示意",
+            "sublabel": "內緣血流較少",
+            "tone": "coral",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "內側、外側半月板",
+        "line2Gold": "膝蓋的避震器"
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.6,
+          "text": "內側與外側半月板，就像膝蓋的【避震器】"
+        },
+        {
+          "startSec": 3.6,
+          "endSec": 6.85,
+          "text": "負責吸收衝擊、分散壓力，保護關節軟骨"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "如何受傷？",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "示意圖",
+        "videoSrc": "",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_drive_cut.jpg",
+        "stepTag": "1 | 向右運球・急停變向",
+        "placeholderPromptHint": "Google Flow 匿名室內籃球場切入急停示意影片",
+        "disclaimer": "示意圖 | 非球星受傷畫面"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "急停", "activateAtSec": 0.5 },
+          { "label": "變向", "activateAtSec": 2.4 },
+          { "label": "扭轉", "activateAtSec": 4.4 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 4.0,
+          "text": "籃球常見的【急停、變向】與高速【扭轉】"
+        },
+        {
+          "startSec": 4.0,
+          "endSec": 7.85,
+          "text": "當膝蓋承受軸向壓力又同時旋轉，就容易撕裂半月板"
+        }
+      ]
+    },
+    {
+      "id": "blood_supply",
+      "index": "04",
+      "breadcrumb": "為何癒合不易？",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "紅區與白區 | 血流決定癒合潛力",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "外緣「紅區」血流較豐富，修復機會較高",
+          "內緣「白區」缺乏血管供應，自行癒合困難",
+          "治療策略須依撕裂位置、型態與症狀評估"
+        ],
+        "complianceNote": "可放醫師審閱之紅白區血流分布靜態圖；僅供衛教科普，非個別診斷。"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "外緣紅區", "activateAtSec": 0.5 },
+          { "label": "內緣白區", "activateAtSec": 3.2 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.5,
+          "text": "半月板只有外緣【紅區】有較多血管供應"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 6.85,
+          "text": "內側【白區】缺乏血流，是部分撕裂難以自癒的關鍵"
+        }
+      ]
+    },
+    {
+      "id": "treatment_strength",
+      "index": "05",
+      "breadcrumb": "治療一 | 適度肌力訓練",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療一 | 適度肌力訓練",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "直膝抬腿",
+          "臀橋",
+          "彈力帶訓練"
+        ],
+        "complianceNote": "各自拍攝成短片；依傷勢選擇負荷與訓練階段"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "股四頭肌", "activateAtSec": 0.5 },
+          { "label": "臀部肌群", "activateAtSec": 3.0 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.5,
+          "text": "保守治療重視【適度肌力訓練】來分擔關節壓力"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 6.85,
+          "text": "尤其加強【股四頭肌】及【臀部肌群】"
+        }
+      ]
+    },
+    {
+      "id": "treatment_injection",
+      "index": "06",
+      "breadcrumb": "治療二 | 增生及再生注射",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "治療二 | 增生及再生注射",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "高濃度葡萄糖注射治療",
+          "PRP注射治療",
+          "自體骨髓注射治療"
+        ],
+        "complianceNote": "可使用本人實拍；勿生成未審核的穿刺路徑或保證癒合動畫"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "增生 / 再生注射",
+        "pills": [
+          { "label": "輔助治療", "activateAtSec": 0.5 },
+          { "label": "因人而異", "activateAtSec": 3.6 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 4.0,
+          "text": "部分患者可評估【高濃度葡萄糖、PRP 或自體骨髓】注射治療"
+        },
+        {
+          "startSec": 4.0,
+          "endSec": 7.85,
+          "text": "但【並非所有撕裂】都能靠注射癒合，需依病況評估"
+        }
+      ]
+    },
+    {
+      "id": "treatment_surgery",
+      "index": "07",
+      "breadcrumb": "治療三 | 必要時手術",
+      "durationSec": 7,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "07",
+        "heading": "治療三 | 必要時手術",
+        "statusBadge": "畫面素材待補 (審閱版佔位)",
+        "bullets": [
+          "經醫師審閱之半月板縫合示意",
+          "或合法手術素材"
+        ],
+        "complianceNote": "保持原圖；不由影片模型生成穿刺、縫線細節"
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "pills": [
+          { "label": "評估手術", "activateAtSec": 0.6 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.6,
+          "text": "若是撕裂造成明顯【卡住、活動受限】"
+        },
+        {
+          "startSec": 3.6,
+          "endSec": 6.85,
+          "text": "就需要與專科醫師【評估手術】修補"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "08",
+      "breadcrumb": "總結 | 重返球場",
+      "durationSec": 8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "示意動畫",
+        "videoSrc": "",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "placeholderPromptHint": "Google Flow 匿名球員重返球場練球示意動畫",
+        "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星本人"
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          { "label": "正確診斷", "activateAtSec": 0.6 },
+          { "label": "適度復健", "activateAtSec": 2.4 },
+          { "label": "合適治療", "activateAtSec": 4.4 }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0.15,
+          "endSec": 3.8,
+          "text": "半月板受傷【不代表運動生涯結束】！"
+        },
+        {
+          "startSec": 3.8,
+          "endSec": 7.85,
+          "text": "透過【正確診斷、適度復健與合適的治療】，仍有機會重返球場"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 4,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}
