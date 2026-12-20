@@ -127,9 +127,9 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
             </div>
           </div>
 
-          <ul
+          <div
             style={{
-              marginTop: 24,
+              marginTop: 20,
               paddingLeft: 4,
               listStyle: 'none',
               display: 'flex',
@@ -145,36 +145,37 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
                 { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
               );
               return (
-                <li
+                <div
                   key={`${bullet}-${idx}`}
                   style={{
                     opacity: itemFade,
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: 14,
-                    fontSize: 29,
-                    fontWeight: 800,
+                    gap: 12,
+                    fontSize: 31,
+                    fontWeight: 900,
                     color: TOKENS.colors.textPrimary,
-                    lineHeight: 1.35,
+                    lineHeight: 1.32,
                   }}
                 >
-                  <span style={{ color: TOKENS.colors.goldPrimary, fontSize: 28 }}>•</span>
+                  <span style={{ color: TOKENS.colors.goldPrimary, fontSize: 30 }}>•</span>
                   <span>{bullet}</span>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </div>
 
         <div
           style={{
-            marginTop: 14,
+            marginTop: 12,
             paddingTop: 12,
-            borderTop: '1px solid rgba(247, 209, 23, 0.25)',
-            fontSize: 19,
-            fontWeight: 600,
-            color: TOKENS.colors.textMuted,
-            lineHeight: 1.4,
+            borderTop: '1px solid rgba(247, 209, 23, 0.28)',
+            fontSize: 21,
+            fontWeight: 700,
+            color: TOKENS.colors.textSecondary,
+            opacity: 0.88,
+            lineHeight: 1.38,
           }}
         >
           {complianceNote}

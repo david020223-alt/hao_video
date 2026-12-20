@@ -114,6 +114,9 @@ npm run render:still
 
 ## 延伸閱讀與製作指南
 
+- [音訊先行 × Google AI Studio 聽審發音校正管線（必讀）](docs/PRONUNCIATION_QA_PIPELINE.md)
+- [醫學與運動發音資料庫（`pronunciation/glossary.json`）](pronunciation/glossary.json)
+- [Google AI Studio 語音逐字聽審提示詞](prompts/ai_studio_audio_qa_prompt.md)
 - [HeyGen 虛擬主播與聲音複製 SOP](docs/HEYGEN_AVATAR_SOP.md)
 - [如何 15 分鐘內建立新一集（EP03+）](docs/ADDING_NEW_EPISODE.md)
 - [ChatGPT / Google AI Studio 醫學插圖提示詞範本](prompts/chatgpt_ai_studio_anatomy.md)

@@ -28,30 +28,30 @@
         "type": "case_spotlight",
         "portrait": {
           "name": "Ajay Mitchell",
-          "meta": "雷霆隊後衛｜2026 左膝",
+          "meta": "雷霆後衛｜2026 左膝",
           "imageSrc": "episodes/ep02_ajay_mitchell_acl/ajay_mitchell.jpg",
-          "topBadge": "最新傷情焦點",
-          "creditLine1": "照片：Daiei Onoguchi | CC BY 4.0",
+          "topBadge": "最新傷情",
+          "creditLine1": "Daiei Onoguchi · CC BY 4.0",
           "creditLine2": "Wikimedia Commons"
         },
         "actionVideoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_game_action.mp4",
         "actionVideoBadge": "AI 動態打球示意",
         "caseBadge": "2026.12.20 確診",
-        "caseTitle": "左膝雙重韌帶撕裂",
-        "caseSubtitle": "ACL 前十字韌帶 ＋ MCL 內側副韌帶",
+        "caseTitle": "左膝 ACL＋MCL 撕裂",
+        "caseSubtitle": "需接受手術・賽季報銷",
         "facts": [
           {
-            "label": "確診傷勢部位",
+            "label": "確診傷勢",
             "value": "左膝 ACL ＋ MCL 撕裂",
             "highlight": true
           },
           {
-            "label": "後續治療與賽季",
-            "value": "需接受手術｜2026–27 賽季報銷",
+            "label": "賽季影響",
+            "value": "需手術｜2026–27 賽季報銷",
             "highlight": true
           }
         ],
-        "footerNote": "資料來源：球隊官方公告（2026/12）；動態畫面為匿名 AI 示意，非真實轉播"
+        "footerNote": "匿名 AI 動態示意 · 資料來源：球隊公告"
       },
       "callout": {
         "type": "headline",
@@ -95,22 +95,22 @@
         "disclaimer": "示意圖 | AI 生成左膝前視解剖示意，非個別球員之檢查影像",
         "pins": [
           {
-            "xPct": 22,
-            "yPct": 62,
+            "xPct": 23,
+            "yPct": 68,
             "targetXPct": 35,
             "targetYPct": 56,
             "label": "MCL 內側副韌帶",
-            "sublabel": "防止膝蓋向內凹折",
+            "sublabel": "防止膝蓋內凹",
             "tone": "coral",
             "delaySec": 5.2
           },
           {
             "xPct": 77,
-            "yPct": 34,
+            "yPct": 28,
             "targetXPct": 49,
             "targetYPct": 50,
             "label": "ACL 前十字韌帶",
-            "sublabel": "防止小腿前移與扭轉",
+            "sublabel": "穩定前移與扭轉",
             "tone": "gold",
             "delaySec": 0.4
           }
@@ -118,7 +118,7 @@
       },
       "callout": {
         "type": "headline",
-        "line1": "前十字韌帶 ＋ 內側副韌帶",
+        "line1": "ACL ＋ MCL 韌帶",
         "line2Gold": "膝蓋的雙重安全帶"
       },
       "subtitles": [
@@ -184,9 +184,9 @@
         "disclaimer": "示意圖 | 膝關節外翻合併旋轉力學示意，非個別球員醫療影像",
         "pins": [
           {
-            "xPct": 22,
-            "yPct": 24,
-            "targetXPct": 30,
+            "xPct": 24,
+            "yPct": 26,
+            "targetXPct": 31,
             "targetYPct": 47,
             "label": "內側開口拉扯",
             "sublabel": "先扯傷 MCL",
@@ -194,7 +194,7 @@
             "delaySec": 0.6
           },
           {
-            "xPct": 77,
+            "xPct": 76,
             "yPct": 76,
             "targetXPct": 50,
             "targetYPct": 50,
@@ -267,39 +267,39 @@
     {
       "id": "treatment_prehab",
       "index": "06",
-      "breadcrumb": "治療二 | 術前復健與 MCL 評估",
-      "durationSec": 7.4,
+      "breadcrumb": "治療二 | 保守、注射與術前復健",
+      "durationSec": 8.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "placeholder",
         "indexLabel": "06",
-        "heading": "治療二 | 術前復健與 MCL 評估",
+        "heading": "保守、注射與術前復健",
         "statusBadge": "畫面素材待補 (審閱版佔位)",
         "bullets": [
-          "多數 MCL 具血液循環，有機會保守癒合",
-          "術前復健（Prehab）：角度、步態與臀腿肌力打底",
-          "門診與影像追蹤，確認最佳手術時機"
+          "多數 MCL 血流豐富，有機會保守癒合",
+          "保守期可評估注射輔助（高濃度葡萄糖、PRP）",
+          "術前復健（Prehab）：恢復角度與股四頭肌力打底"
         ],
-        "complianceNote": "可使用物理治療實拍畫面；勿承諾固定癒合天數或保證免開刀。"
+        "complianceNote": "可使用門診復健實拍；勿生成未審核穿刺路徑或保證免開刀。"
       },
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "MCL 保守癒合", "activateAtSec": 0.5 },
-          { "label": "術前復健", "activateAtSec": 3.8 }
+          { "label": "保守 / 注射輔助", "activateAtSec": 0.5 },
+          { "label": "術前復健", "activateAtSec": 4.4 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.8,
-          "text": "好消息是【MCL 血流豐富】，多數能先保守癒合"
+          "endSec": 4.4,
+          "text": "【MCL 血流豐富】，多數可採保守治療\n並視病況評估【增生或 PRP 注射】輔助修復"
         },
         {
-          "startSec": 3.8,
-          "endSec": 7.4,
-          "text": "把握開刀前的【術前復健】，能讓術後恢復更順利"
+          "startSec": 4.4,
+          "endSec": 8.4,
+          "text": "同時把握開刀前的【術前復健】，能讓術後恢復更順利"
         }
       ]
     },

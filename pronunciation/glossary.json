@@ -1,0 +1,370 @@
+{
+  "version": "1.0.0",
+  "description": "Dr. Cheng Hao Sports Medicine Pronunciation Glossary & TTS Correction Database (繁體字幕保留、配音稿自動防誤讀轉換 + HeyGen Brand Glossary 對照表)",
+  "engineRecommendations": {
+    "heygenPrimaryEngine": "Starfish (Asian languages optimized) + Voice Doctor",
+    "heygenAvatarMotion": "Prefer Video Avatar (Digital Twin) or Photo Avatar with Low/Subtle expressiveness to avoid exaggerated jaw motion",
+    "goldenRule": "配音稿用簡體＋中文年份＋每 1–2 句拆 Scene 試聽；字幕全程維持 100% 繁體中文；算圖前必經 Google AI Studio 聽審"
+  },
+  "brandGlossary": [
+    {
+      "term": "Ajay Mitchell",
+      "displayZh": "米契爾",
+      "ttsReplacement": "米契尔",
+      "heygenPronunciation": "米契尔",
+      "category": "player",
+      "observedError": "原繁體「米契爾」被念成「米氣」或漏掉「爾」",
+      "verifiedFix": "改寫「米契尔」或於 HeyGen Brand Glossary 鎖定「米奇尔 / 米契尔」，若仍怪則用 Voice Mirroring"
+    },
+    {
+      "term": "Kawhi Leonard",
+      "displayZh": "Kawhi Leonard",
+      "ttsReplacement": "卡哇伊 雷纳德",
+      "heygenPronunciation": "kuh-why len-erd",
+      "category": "player",
+      "observedError": "中英夾雜時英文重音易怪異",
+      "verifiedFix": "英文發音於 Brand Glossary 設 kuh-why len-erd，或改中文音譯"
+    },
+    {
+      "term": "Joel Embiid",
+      "displayZh": "Joel Embiid",
+      "ttsReplacement": "乔尔 恩比德",
+      "heygenPronunciation": "joe-ell em-beed",
+      "category": "player",
+      "observedError": "易連讀糊掉",
+      "verifiedFix": "於 Brand Glossary 設 joe-ell em-beed"
+    },
+    {
+      "term": "ACL",
+      "displayZh": "ACL",
+      "ttsReplacement": "A-C-L",
+      "heygenPronunciation": "A-C-L",
+      "category": "medical_acronym",
+      "observedError": "未拆音節時語速過快",
+      "verifiedFix": "使用連字號拆音節 A-C-L（或空格 A C L）"
+    },
+    {
+      "term": "MCL",
+      "displayZh": "MCL",
+      "ttsReplacement": "M-C-L",
+      "heygenPronunciation": "M-C-L",
+      "category": "medical_acronym",
+      "observedError": "未拆音節時與前字黏連",
+      "verifiedFix": "使用連字號拆音節 M-C-L"
+    },
+    {
+      "term": "PRP",
+      "displayZh": "PRP",
+      "ttsReplacement": "P-R-P",
+      "heygenPronunciation": "P-R-P",
+      "category": "medical_acronym",
+      "observedError": "有時會被讀成單字而非字母",
+      "verifiedFix": "使用連字號拆音節 P-R-P"
+    }
+  ],
+  "phraseRules": [
+    {
+      "source": "2026–27 賽季",
+      "tts": "二零二六到二零二七赛季",
+      "observedError": "直接寫阿拉伯數字「2026 到 27」被讀成「二十二十六到二十七」",
+      "fixType": "numeral_expansion"
+    },
+    {
+      "source": "2026-27 賽季",
+      "tts": "二零二六到二零二七赛季",
+      "observedError": "年份被拆成兩位數讀成二十二十六",
+      "fixType": "numeral_expansion"
+    },
+    {
+      "source": "2026 到 27 賽季",
+      "tts": "二零二六到二零二七赛季",
+      "observedError": "年份被讀成「二十二十六到二十七菜季」",
+      "fixType": "numeral_expansion"
+    },
+    {
+      "source": "2026",
+      "tts": "二零二六",
+      "observedError": "四位數年份常被誤讀",
+      "fixType": "numeral_expansion"
+    },
+    {
+      "source": "2027",
+      "tts": "二零二七",
+      "observedError": "四位數年份常被誤讀",
+      "fixType": "numeral_expansion"
+    },
+    {
+      "source": "米契爾",
+      "tts": "米契尔",
+      "observedError": "EP02 實測被唸成「米氣」",
+      "fixType": "simplified_and_glossary"
+    },
+    {
+      "source": "韌帶",
+      "tts": "韧带",
+      "observedError": "EP02 實測「韌」被唸成「運帶」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "內側支撐",
+      "tts": "内侧支撑",
+      "observedError": "EP02 實測被唸成「內遮之倉」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "內側",
+      "tts": "内侧",
+      "observedError": "EP01/EP02 實測「側」被唸成「遮」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "外側",
+      "tts": "外侧",
+      "observedError": "EP01 實測「側」被唸成「遮」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "腳步",
+      "tts": "脚步",
+      "observedError": "EP02 實測「腳」被唸成「倔步」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "第一階段",
+      "tts": "第一阶段",
+      "observedError": "EP02 實測「階」被唸成「第一該段」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "階段復健",
+      "tts": "阶段复健",
+      "observedError": "EP02 實測被唸成「該段復健」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "階段",
+      "tts": "阶段",
+      "observedError": "繁體「階」易觸發誤讀成「該」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "消腫",
+      "tts": "消肿",
+      "observedError": "EP02 實測被唸成「消重」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "強勢回歸",
+      "tts": "强势回归",
+      "observedError": "EP02 實測被唸成「強細回歸」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "正確診斷",
+      "tts": "正确诊断",
+      "observedError": "EP01 實測「診」被唸成「陳斷」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "軸向壓力",
+      "tts": "轴向压力",
+      "observedError": "EP01 實測「軸」被唸成「住向尬力」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "癒合",
+      "tts": "愈合",
+      "observedError": "繁體「癒」偶有聲調飄移",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "儘早",
+      "tts": "尽早",
+      "observedError": "EP02 實測「儘」被唸成「俊早」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "報銷",
+      "tts": "报销",
+      "observedError": "EP02 實測「報」聲調飄成「剖消」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "賽季",
+      "tts": "赛季",
+      "observedError": "EP02 實測「賽」被唸成「菜季」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "病況",
+      "tts": "病况",
+      "observedError": "EP01 實測被唸成「病相」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "ACL",
+      "tts": "A-C-L",
+      "observedError": "英文縮寫需拆音節避免連讀",
+      "fixType": "acronym_hyphen"
+    },
+    {
+      "source": "MCL",
+      "tts": "M-C-L",
+      "observedError": "英文縮寫需拆音節避免連讀",
+      "fixType": "acronym_hyphen"
+    },
+    {
+      "source": "PRP",
+      "tts": "P-R-P",
+      "observedError": "英文縮寫需拆音節避免連讀",
+      "fixType": "acronym_hyphen"
+    }
+  ],
+  "charFallbacks": {
+    "運": "运",
+    "動": "动",
+    "醫": "医",
+    "學": "学",
+    "師": "师",
+    "隊": "队",
+    "後": "后",
+    "衛": "卫",
+    "確": "确",
+    "診": "诊",
+    "韌": "韧",
+    "帶": "带",
+    "內": "内",
+    "側": "侧",
+    "時": "时",
+    "須": "须",
+    "術": "术",
+    "療": "疗",
+    "報": "报",
+    "銷": "销",
+    "賽": "赛",
+    "這": "这",
+    "兩": "两",
+    "條": "条",
+    "為": "为",
+    "麼": "么",
+    "斷": "断",
+    "關": "关",
+    "節": "节",
+    "負": "负",
+    "責": "责",
+    "穩": "稳",
+    "旋": "旋",
+    "轉": "转",
+    "則": "则",
+    "蓋": "盖",
+    "過": "过",
+    "籃": "篮",
+    "進": "进",
+    "區": "区",
+    "變": "变",
+    "腳": "脚",
+    "間": "间",
+    "塌": "塌",
+    "龐": "庞",
+    "剪": "剪",
+    "會": "会",
+    "發": "发",
+    "當": "当",
+    "撐": "撑",
+    "壓": "压",
+    "連": "连",
+    "臨": "临",
+    "實": "实",
+    "見": "见",
+    "階": "阶",
+    "護": "护",
+    "積": "积",
+    "極": "极",
+    "腫": "肿",
+    "儘": "尽",
+    "喚": "唤",
+    "頭": "头",
+    "機": "机",
+    "伸": "伸",
+    "豐": "丰",
+    "數": "数",
+    "透": "透",
+    "癒": "愈",
+    "開": "开",
+    "復": "复",
+    "順": "顺",
+    "難": "难",
+    "職": "职",
+    "業": "业",
+    "選": "选",
+    "強": "强",
+    "經": "经",
+    "雖": "虽",
+    "讓": "让",
+    "畫": "画",
+    "點": "点",
+    "精": "精",
+    "準": "准",
+    "評": "评",
+    "與": "与",
+    "客": "客",
+    "觀": "观",
+    "測": "测",
+    "試": "试",
+    "仍": "仍",
+    "勢": "势",
+    "歸": "归",
+    "場": "场",
+    "濃": "浓",
+    "補": "补",
+    "輔": "辅",
+    "體": "体",
+    "隨": "随",
+    "傷": "伤",
+    "害": "害",
+    "衝": "冲",
+    "擊": "击",
+    "軟": "软",
+    "緣": "缘",
+    "紅": "红",
+    "較": "较",
+    "應": "应",
+    "歷": "历",
+    "鍵": "键",
+    "視": "视",
+    "訓": "训",
+    "練": "练",
+    "擔": "担",
+    "臀": "臀",
+    "群": "群",
+    "慮": "虑",
+    "況": "况",
+    "顯": "显",
+    "對": "对",
+    "個": "个",
+    "適": "适",
+    "藥": "药",
+    "針": "针",
+    "導": "导",
+    "張": "张",
+    "從": "从",
+    "萬": "万",
+    "爾": "尔",
+    "號": "号",
+    "雙": "双",
+    "錯": "错",
+    "讀": "读",
+    "語": "语",
+    "音": "音",
+    "採": "采",
+    "並": "并",
+    "戰": "战",
+    "無": "无",
+    "獨": "独",
+    "立": "立",
+    "鬆": "松",
+    "處": "处",
+    "僅": "仅",
+    "願": "愿"
+  }
+}

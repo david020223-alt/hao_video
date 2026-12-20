@@ -1,0 +1,173 @@
+{
+  "episodeId": "ep02_ajay_mitchell_acl",
+  "title": "雷霆隊後衛米契爾（Ajay Mitchell）左膝 ACL + MCL 撕裂：為什麼兩條韌帶會一起斷？",
+  "generatedAt": "2026-12-20T16:33:47.468Z",
+  "heygenBrandGlossary": [
+    {
+      "term": "Ajay Mitchell",
+      "displayZh": "米契爾",
+      "ttsReplacement": "米契尔",
+      "heygenPronunciation": "米契尔",
+      "category": "player",
+      "observedError": "原繁體「米契爾」被念成「米氣」或漏掉「爾」",
+      "verifiedFix": "改寫「米契尔」或於 HeyGen Brand Glossary 鎖定「米奇尔 / 米契尔」，若仍怪則用 Voice Mirroring"
+    },
+    {
+      "term": "Kawhi Leonard",
+      "displayZh": "Kawhi Leonard",
+      "ttsReplacement": "卡哇伊 雷纳德",
+      "heygenPronunciation": "kuh-why len-erd",
+      "category": "player",
+      "observedError": "中英夾雜時英文重音易怪異",
+      "verifiedFix": "英文發音於 Brand Glossary 設 kuh-why len-erd，或改中文音譯"
+    },
+    {
+      "term": "Joel Embiid",
+      "displayZh": "Joel Embiid",
+      "ttsReplacement": "乔尔 恩比德",
+      "heygenPronunciation": "joe-ell em-beed",
+      "category": "player",
+      "observedError": "易連讀糊掉",
+      "verifiedFix": "於 Brand Glossary 設 joe-ell em-beed"
+    },
+    {
+      "term": "ACL",
+      "displayZh": "ACL",
+      "ttsReplacement": "A-C-L",
+      "heygenPronunciation": "A-C-L",
+      "category": "medical_acronym",
+      "observedError": "未拆音節時語速過快",
+      "verifiedFix": "使用連字號拆音節 A-C-L（或空格 A C L）"
+    },
+    {
+      "term": "MCL",
+      "displayZh": "MCL",
+      "ttsReplacement": "M-C-L",
+      "heygenPronunciation": "M-C-L",
+      "category": "medical_acronym",
+      "observedError": "未拆音節時與前字黏連",
+      "verifiedFix": "使用連字號拆音節 M-C-L"
+    },
+    {
+      "term": "PRP",
+      "displayZh": "PRP",
+      "ttsReplacement": "P-R-P",
+      "heygenPronunciation": "P-R-P",
+      "category": "medical_acronym",
+      "observedError": "有時會被讀成單字而非字母",
+      "verifiedFix": "使用連字號拆音節 P-R-P"
+    }
+  ],
+  "scenes": [
+    {
+      "heygenSceneIndex": 1,
+      "episodeSceneId": "hook_case",
+      "chapter": "01 | 球星傷病開場",
+      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師。雷霆隊後衛米契爾確診左膝，ACL 加 MCL 同時撕裂。",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师。雷霆队后卫米契尔确诊左膝，A-C-L 加 M-C-L 同时撕裂。",
+      "appliedRules": [
+        "米契爾 -> 米契尔",
+        "ACL -> A-C-L",
+        "MCL -> M-C-L"
+      ]
+    },
+    {
+      "heygenSceneIndex": 2,
+      "episodeSceneId": "hook_case",
+      "chapter": "01 | 球星傷病開場",
+      "traditionalSubtitleRef": "確定必須接受手術治療，提前報銷 2026–27 賽季。這兩條韌帶為什麼常常一起斷呢？",
+      "ttsSafeInput": "确定必须接受手术治疗，提前报销 二零二六到二零二七赛季。这两条韧带为什么常常一起断呢？",
+      "appliedRules": [
+        "2026–27 賽季 -> 二零二六到二零二七赛季",
+        "韌帶 -> 韧带",
+        "報銷 -> 报销"
+      ]
+    },
+    {
+      "heygenSceneIndex": 3,
+      "episodeSceneId": "anatomy",
+      "chapter": "02 | ACL 與 MCL 解剖",
+      "traditionalSubtitleRef": "ACL 前十字韌帶位在膝關節正中央，負責拉住小腿、穩定旋轉急停。MCL 內側副韌帶守在膝蓋內側，防止膝蓋往內過度外翻。",
+      "ttsSafeInput": "A-C-L 前十字韧带位在膝关节正中央，负责拉住小腿、稳定旋转急停。M-C-L 内侧副韧带守在膝盖内侧，防止膝盖往内过度外翻。",
+      "appliedRules": [
+        "ACL -> A-C-L",
+        "MCL -> M-C-L",
+        "韌帶 -> 韧带",
+        "內側 -> 内侧"
+      ]
+    },
+    {
+      "heygenSceneIndex": 4,
+      "episodeSceneId": "injury_mechanism",
+      "chapter": "03 | 如何受傷？",
+      "traditionalSubtitleRef": "籃球後衛高速切入禁區急停或變向時。如果腳步踩死、膝蓋瞬間向內塌陷扭轉，巨大剪力就會在毫秒之間爆發。",
+      "ttsSafeInput": "篮球后卫高速切入禁区急停或变向时。如果脚步踩死、膝盖瞬间向内塌陷扭转，巨大剪力就会在毫秒之间爆发。",
+      "appliedRules": [
+        "腳步 -> 脚步"
+      ]
+    },
+    {
+      "heygenSceneIndex": 5,
+      "episodeSceneId": "dual_tear_mechanism",
+      "chapter": "04 | 為何容易一起撕裂？",
+      "traditionalSubtitleRef": "膝蓋外翻瞬間，內側的 MCL 會先被大幅拉扯。失去內側支撐後，扭轉力量全壓向中央，連帶扯斷 ACL，臨床上非常常見。",
+      "ttsSafeInput": "膝盖外翻瞬间，内侧的 M-C-L 会先被大幅拉扯。失去内侧支撑后，扭转力量全压向中央，连带扯断 A-C-L，临床上非常常见。",
+      "appliedRules": [
+        "內側支撐 -> 内侧支撑",
+        "ACL -> A-C-L",
+        "MCL -> M-C-L",
+        "內側 -> 内侧"
+      ]
+    },
+    {
+      "heygenSceneIndex": 6,
+      "episodeSceneId": "treatment_acute",
+      "chapter": "05 | 治療一 | 急性期保護與消腫",
+      "traditionalSubtitleRef": "第一階段先以護具保護 MCL、積極消腫。同時儘早喚醒股四頭肌，找回膝蓋伸直角度。",
+      "ttsSafeInput": "第一阶段先以护具保护 M-C-L、积极消肿。同时尽早唤醒股四头肌，找回膝盖伸直角度。",
+      "appliedRules": [
+        "第一階段 -> 第一阶段",
+        "MCL -> M-C-L",
+        "消腫 -> 消肿",
+        "儘早 -> 尽早"
+      ]
+    },
+    {
+      "heygenSceneIndex": 7,
+      "episodeSceneId": "treatment_prehab",
+      "chapter": "06 | 治療二 | 保守、注射與術前復健",
+      "traditionalSubtitleRef": "MCL 血流豐富，多數可採保守治療，並視病況評估增生或 PRP 注射輔助修復。同時把握開刀前的術前復健，能讓術後恢復更順利。",
+      "ttsSafeInput": "M-C-L 血流丰富，多数可采保守治疗，并视病况评估增生或 P-R-P 注射辅助修复。同时把握开刀前的术前复健，能让术后恢复更顺利。",
+      "appliedRules": [
+        "MCL -> M-C-L",
+        "PRP -> P-R-P",
+        "病況 -> 病况"
+      ]
+    },
+    {
+      "heygenSceneIndex": 8,
+      "episodeSceneId": "treatment_surgery",
+      "chapter": "07 | 治療三 | ACL 重建手術",
+      "traditionalSubtitleRef": "但ACL 斷裂難以自行癒合。職業選手為了重返高強度切入，通常需要接受ACL 重建手術。",
+      "ttsSafeInput": "但A-C-L 断裂难以自行愈合。职业选手为了重返高强度切入，通常需要接受A-C-L 重建手术。",
+      "appliedRules": [
+        "ACL -> A-C-L",
+        "癒合 -> 愈合"
+      ]
+    },
+    {
+      "heygenSceneIndex": 9,
+      "episodeSceneId": "summary_return",
+      "chapter": "08 | 總結 | 重返球場",
+      "traditionalSubtitleRef": "ACL 加 MCL 撕裂雖然讓米契爾這季提前畫下句點。透過精準評估、階段復健與客觀肌力測試，期待米契爾穩健復出、強勢回歸球場！",
+      "ttsSafeInput": "A-C-L 加 M-C-L 撕裂虽然让米契尔这季提前画下句点。透过精准评估、阶段复健与客观肌力测试，期待米契尔稳健复出、强势回归球场！",
+      "appliedRules": [
+        "階段復健 -> 阶段复健",
+        "強勢回歸 -> 强势回归",
+        "米契爾 -> 米契尔",
+        "ACL -> A-C-L",
+        "MCL -> M-C-L"
+      ]
+    }
+  ]
+}

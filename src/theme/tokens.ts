@@ -56,15 +56,15 @@ export const TOKENS = {
     contentWidth: 1080 - 48 - 176, // 856px
 
     // Vertical layout bands (1920px height)
-    headerTop: 170,
-    breadcrumbTop: 382,
-    stageTop: 432,
-    stageHeight: 518,
-    middleZoneTop: 1066,
-    middleZoneHeight: 232,
-    pipWidth: 316,
-    pipHeight: 232,
-    subtitleTop: 1336,
+    headerTop: 168,
+    breadcrumbTop: 378,
+    stageTop: 426,
+    stageHeight: 506,
+    middleZoneTop: 1044,
+    middleZoneHeight: 268,
+    pipWidth: 356,
+    pipHeight: 268,
+    subtitleTop: 1344,
     bottomSafeZone: 420,
   },
   radii: {

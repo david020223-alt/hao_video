@@ -57,7 +57,6 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
               transform: `translateY(${interpolate(enter, [0, 1], [14, 0])}px)`,
             }}
           >
-            {/* Bright yellow rounded frame matching Shorts mockup */}
             <div
               style={{
                 flex: 1,
@@ -95,7 +94,6 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
                 />
               )}
 
-              {/* Bottom dark readability scrim */}
               <div
                 style={{
                   position: 'absolute',
@@ -111,12 +109,12 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
                     position: 'absolute',
                     top: 14,
                     left: 14,
-                    padding: '5px 14px',
+                    padding: '6px 16px',
                     borderRadius: TOKENS.radii.pill,
                     border: `2px solid ${TOKENS.colors.goldPrimary}`,
                     backgroundColor: TOKENS.colors.darkPillBg,
                     color: TOKENS.colors.goldPrimary,
-                    fontSize: 18,
+                    fontSize: 21,
                     fontWeight: 800,
                   }}
                 >
@@ -124,7 +122,6 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
                 </div>
               )}
 
-              {/* Bold stacked two-line player name (white) + injury year/side (bright yellow) */}
               <div
                 style={{
                   position: 'absolute',
@@ -161,15 +158,14 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
               </div>
             </div>
 
-            {/* Clean two-line Wikimedia CC Attribution directly below yellow box */}
             <div
               style={{
                 marginTop: 8,
                 paddingLeft: 4,
-                fontSize: 16,
+                fontSize: 18,
                 lineHeight: 1.32,
                 color: TOKENS.colors.textSecondary,
-                opacity: 0.88,
+                opacity: 0.9,
               }}
             >
               <div>{item.creditLine1}</div>
@@ -193,6 +189,11 @@ interface CaseSpotlightCardProps {
   footerNote: string;
 }
 
+/**
+ * Large-type mobile-first Shorts spotlight card:
+ * Left = CC-licensed player portrait with stacked 34px/30px caption.
+ * Right = Clean full-width dynamic playing basketball video + bold high-impact 32px/28px injury summary (zero tiny sub-labels!).
+ */
 export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
   portrait,
   actionVideoSrc,
@@ -235,7 +236,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
         fontFamily: TOKENS.font.family,
       }}
     >
-      {/* Left column: Authentic CC-licensed player portrait with bright yellow border */}
+      {/* Left column: Authentic CC-licensed player portrait */}
       <div
         style={{
           display: 'flex',
@@ -274,7 +275,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(180deg, rgba(4,12,48,0.12) 0%, rgba(4,12,48,0) 48%, rgba(4,12,48,0.94) 100%)',
+                'linear-gradient(180deg, rgba(4,12,48,0.10) 0%, rgba(4,12,48,0) 48%, rgba(4,12,48,0.95) 100%)',
             }}
           />
           {portrait.topBadge && (
@@ -283,12 +284,12 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
                 position: 'absolute',
                 top: 14,
                 left: 14,
-                padding: '5px 14px',
+                padding: '6px 16px',
                 borderRadius: TOKENS.radii.pill,
                 border: `2px solid ${TOKENS.colors.goldPrimary}`,
                 backgroundColor: TOKENS.colors.darkPillBg,
                 color: TOKENS.colors.goldPrimary,
-                fontSize: 18,
+                fontSize: 21,
                 fontWeight: 800,
               }}
             >
@@ -303,15 +304,15 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
               right: 18,
               display: 'flex',
               flexDirection: 'column',
-              gap: 2,
+              gap: 3,
             }}
           >
             <div
               style={{
-                fontSize: 33,
+                fontSize: 34,
                 fontWeight: 900,
                 color: TOKENS.colors.textPrimary,
-                lineHeight: 1.15,
+                lineHeight: 1.14,
                 textShadow: '0 3px 12px rgba(0,0,0,0.85)',
               }}
             >
@@ -319,10 +320,10 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
             </div>
             <div
               style={{
-                fontSize: 28,
+                fontSize: 29,
                 fontWeight: 900,
                 color: TOKENS.colors.goldPrimary,
-                lineHeight: 1.2,
+                lineHeight: 1.18,
                 textShadow: '0 3px 12px rgba(0,0,0,0.85)',
               }}
             >
@@ -335,10 +336,10 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
           style={{
             marginTop: 8,
             paddingLeft: 4,
-            fontSize: 16,
-            lineHeight: 1.32,
+            fontSize: 18,
+            lineHeight: 1.3,
             color: TOKENS.colors.textSecondary,
-            opacity: 0.88,
+            opacity: 0.9,
           }}
         >
           <div>{portrait.creditLine1}</div>
@@ -346,7 +347,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
         </div>
       </div>
 
-      {/* Right column: Dynamic in-game basketball action + clinical summary card */}
+      {/* Right column: Full-bleed dynamic game video + large readable mobile typography */}
       <div
         style={{
           display: 'flex',
@@ -365,8 +366,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
             borderRadius: TOKENS.radii.card,
             border: `4px solid ${TOKENS.colors.goldPrimary}`,
             background:
-              'linear-gradient(165deg, rgba(14, 34, 96, 0.94) 0%, rgba(5, 14, 48, 0.98) 100%)',
-            padding: '14px 16px',
+              'linear-gradient(165deg, rgba(14, 34, 96, 0.96) 0%, rgba(5, 14, 48, 0.99) 100%)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -374,56 +374,17 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
             overflow: 'hidden',
           }}
         >
-          <div>
-            <div
-              style={{
-                display: 'inline-flex',
-                padding: '3px 12px',
-                borderRadius: TOKENS.radii.pill,
-                backgroundColor: 'rgba(255, 107, 87, 0.2)',
-                border: '1.5px solid rgba(255, 107, 87, 0.8)',
-                color: '#FF9E90',
-                fontSize: 16,
-                fontWeight: 800,
-                marginBottom: 6,
-              }}
-            >
-              {caseBadge}
-            </div>
-            <div
-              style={{
-                fontSize: 28,
-                fontWeight: 900,
-                color: TOKENS.colors.textPrimary,
-                lineHeight: 1.18,
-              }}
-            >
-              {caseTitle}
-            </div>
-            <div
-              style={{
-                marginTop: 3,
-                fontSize: 18,
-                fontWeight: 800,
-                color: TOKENS.colors.goldPrimary,
-                lineHeight: 1.2,
-              }}
-            >
-              {caseSubtitle}
-            </div>
-          </div>
-
+          {/* Upper half: Full-width live playing basketball video */}
           {actionVideoSrc && (
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 150,
-                borderRadius: 12,
+                height: 244,
                 overflow: 'hidden',
-                border: `2px solid ${TOKENS.colors.goldPrimary}`,
-                marginTop: 8,
+                borderBottom: `3px solid ${TOKENS.colors.goldPrimary}`,
                 backgroundColor: '#040C30',
+                flexShrink: 0,
               }}
             >
               <Loop durationInFrames={236}>
@@ -441,14 +402,14 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
                 <div
                   style={{
                     position: 'absolute',
-                    top: 8,
-                    left: 8,
-                    padding: '3px 10px',
+                    top: 12,
+                    left: 12,
+                    padding: '5px 14px',
                     borderRadius: TOKENS.radii.pill,
-                    backgroundColor: 'rgba(4, 12, 48, 0.86)',
-                    border: `1.5px solid ${TOKENS.colors.goldPrimary}`,
+                    backgroundColor: 'rgba(4, 12, 48, 0.88)',
+                    border: `2px solid ${TOKENS.colors.goldPrimary}`,
                     color: TOKENS.colors.goldPrimary,
-                    fontSize: 14,
+                    fontSize: 19,
                     fontWeight: 800,
                   }}
                 >
@@ -458,63 +419,73 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
             </div>
           )}
 
+          {/* Lower half: Bold, high-contrast mobile-sized clinical headline (no tiny boxes!) */}
           <div
             style={{
+              flex: 1,
+              padding: '16px 20px 18px 20px',
               display: 'flex',
               flexDirection: 'column',
-              gap: 8,
-              marginTop: 10,
+              justifyContent: 'center',
+              gap: 10,
             }}
           >
-            {facts.slice(0, 2).map((fact, idx) => {
-              const rowFade = interpolate(frame, [8 + idx * 5, 16 + idx * 5], [0, 1], {
-                extrapolateLeft: 'clamp',
-                extrapolateRight: 'clamp',
-              });
-              return (
-                <div
-                  key={fact.label}
-                  style={{
-                    opacity: rowFade,
-                    padding: '8px 12px',
-                    borderRadius: 12,
-                    backgroundColor: fact.highlight
-                      ? 'rgba(247, 209, 23, 0.14)'
-                      : 'rgba(4, 12, 48, 0.65)',
-                    border: `1.5px solid ${
-                      fact.highlight
-                        ? TOKENS.colors.goldPrimary
-                        : 'rgba(148, 163, 184, 0.3)'
-                    }`,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 2,
-                  }}
-                >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignSelf: 'flex-start',
+                padding: '5px 14px',
+                borderRadius: TOKENS.radii.pill,
+                backgroundColor: 'rgba(255, 107, 87, 0.22)',
+                border: '2px solid rgba(255, 107, 87, 0.85)',
+                color: '#FFADA0',
+                fontSize: 21,
+                fontWeight: 900,
+              }}
+            >
+              {caseBadge}
+            </div>
+
+            <div
+              style={{
+                fontSize: 34,
+                fontWeight: 900,
+                color: TOKENS.colors.textPrimary,
+                lineHeight: 1.18,
+              }}
+            >
+              {caseTitle}
+            </div>
+
+            <div
+              style={{
+                fontSize: 27,
+                fontWeight: 900,
+                color: TOKENS.colors.goldPrimary,
+                lineHeight: 1.24,
+              }}
+            >
+              {caseSubtitle}
+            </div>
+
+            {!actionVideoSrc && facts.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
+                {facts.slice(0, 2).map((fact) => (
                   <div
+                    key={fact.label}
                     style={{
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: TOKENS.colors.textMuted,
-                    }}
-                  >
-                    {fact.label}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 20,
-                      fontWeight: 900,
+                      fontSize: 26,
+                      fontWeight: 800,
                       color: fact.highlight
                         ? TOKENS.colors.goldPrimary
                         : TOKENS.colors.textPrimary,
-                      lineHeight: 1.2,
                     }}
                   >
-                    {fact.value}
+                    • {fact.value}
                   </div>
-                </div>
-              );
-            })}
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -522,10 +493,10 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
           style={{
             marginTop: 8,
             paddingLeft: 4,
-            fontSize: 15,
-            lineHeight: 1.32,
+            fontSize: 18,
+            lineHeight: 1.3,
             color: TOKENS.colors.textSecondary,
-            opacity: 0.88,
+            opacity: 0.9,
           }}
         >
           {footerNote}
