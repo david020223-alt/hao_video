@@ -19,6 +19,9 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { buildTtsScenes } from './tts-core.mjs';
+
+const requireMedia = process.argv.includes('--require-media');
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
 const episodesDir = path.join(root, 'episodes');
@@ -71,6 +74,16 @@ function validateEpisode(epId) {
   const ep = JSON.parse(fs.readFileSync(epPath, 'utf8'));
   const errors = [];
   const warnings = [];
+  let omitted = 0;
+  try {
+    const glossary = JSON.parse(fs.readFileSync(path.join(root, 'pronunciation/glossary.json'), 'utf8'));
+    buildTtsScenes(ep, glossary);
+  } catch (error) {
+    errors.push('Invalid speech or glossary: ' + error.message);
+  }
+  if (requireMedia && !ep.presenter?.videoSrc && !ep.presenter?.audioSrc) {
+    errors.push('Provide a presenter MP4 or explicit external narration for export.');
+  }
 
   const checkAsset = (rel, label) => {
     if (!rel) return;
@@ -78,7 +91,8 @@ function validateEpisode(epId) {
     if (!fs.existsSync(full)) {
       // Gitignored local presenter/B-roll MP4s are intentionally excluded from fresh open-source clones
       const base = path.basename(rel);
-      if (base.endsWith('.mp4') && (base.startsWith('dr_hao_') || base.startsWith('google_flow_'))) {
+      if (!requireMedia && base.endsWith('.mp4') && (base.startsWith('dr_hao_') || base.startsWith('google_flow_'))) {
+        omitted++;
         console.log(`  [INFO] Local gitignored video not present (${label}): public/${rel} (add local MP4 before final render)`);
         return;
       }
@@ -111,6 +125,9 @@ function validateEpisode(epId) {
       mainBodySec += sc.durationSec;
     }
 
+    if (sc.stage?.type === 'placeholder' && sc.stage.finalMedia && requireMedia) {
+      checkAsset(sc.stage.finalMedia.src, `${sc.id}.finalMedia`);
+    }
     if (sc.stage?.type === 'dual_comparison') {
       for (const item of sc.stage.items || []) {
         checkAsset(item.imageSrc, `${sc.id}.imageSrc`);
@@ -171,11 +188,11 @@ function validateEpisode(epId) {
       const cps = spokenChars / sc.durationSec;
       if (cps < 3.8) {
         warnings.push(
-          `Scene "${sc.id}" speech pace too slow (${cps.toFixed(2)} chars/sec vs Uf2xL9hfB04 golden standard ~5.15 chars/sec; risks dramatic over-enunciation — check HeyGen '！' punctuation or split/tighten scene)`,
+          `Scene "${sc.id}" planned subtitle pace low (${cps.toFixed(2)} chars/sec vs Uf2xL9hfB04 golden standard ~5.15 chars/sec; risks dramatic over-enunciation — check HeyGen '！' punctuation or split/tighten scene)`,
         );
       } else if (cps > 6.5) {
         warnings.push(
-          `Scene "${sc.id}" speech pace too rushed (${cps.toFixed(2)} chars/sec > 6.5)`,
+          `Scene "${sc.id}" planned subtitle pace high (${cps.toFixed(2)} chars/sec > 6.5)`,
         );
       }
     }
@@ -186,7 +203,9 @@ function validateEpisode(epId) {
     const vidFull = path.join(publicDir, ep.presenter.videoSrc);
     if (fs.existsSync(vidFull)) {
       const actualDur = getDurationSec(vidFull);
-      if (actualDur !== null) {
+      if (actualDur === null && requireMedia) {
+        errors.push('Could not read presenter duration. Check ffprobe and the selected video.');
+      } else if (actualDur !== null) {
         const diff = Math.abs(mainBodySec - actualDur);
         if (diff > 0.45) {
           warnings.push(
@@ -203,7 +222,9 @@ function validateEpisode(epId) {
 
   console.log(`\n=== Validation Report: ${epId} ===`);
   if (errors.length === 0 && warnings.length === 0) {
-    console.log('  [PASS] 0 errors, 0 warnings — Ready for render!');
+    console.log(omitted
+      ? `  [PASS] Static checks only. ${omitted} video files absent. Media not verified.`
+      : '  [PASS] Episode structure and referenced files checked. Confirm performance separately.');
     return 0;
   }
   for (const w of warnings) console.log(`  [WARN] ${w}`);
@@ -211,7 +232,7 @@ function validateEpisode(epId) {
   return errors.length > 0 ? 1 : 0;
 }
 
-const arg = process.argv[2] || '--all';
+const arg = process.argv.slice(2).find(a => a !== '--require-media') || '--all';
 const targets =
   arg === '--all'
     ? fs

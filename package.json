@@ -19,7 +19,14 @@
     "render:cover:ep01": "remotion still src/index.ts EP01-Cover out/ep01_cover_thumb.png --frame=0",
     "render:cover:ep02": "remotion still src/index.ts EP02-Cover out/ep02_cover_thumb.png --frame=0",
     "typecheck": "tsc --noEmit",
-    "build:bundle": "remotion bundle src/index.ts"
+    "build:bundle": "remotion bundle src/index.ts",
+    "test": "node --test scripts/prepare-tts.test.mjs scripts/avatar-run.test.mjs scripts/inspect-presenter.test.mjs scripts/episode-regression.test.mjs",
+    "avatar:plan": "node scripts/avatar-run.mjs plan",
+    "avatar:record": "node scripts/avatar-run.mjs record",
+    "avatar:verify": "node scripts/avatar-run.mjs verify",
+    "avatar:inspect": "node scripts/inspect-presenter.mjs",
+    "validate:media": "node scripts/validate-episode.mjs --require-media",
+    "build:verified": "node scripts/build-episode.mjs --verified"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.280",

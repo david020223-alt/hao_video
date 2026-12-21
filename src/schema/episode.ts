@@ -156,6 +156,8 @@ export interface SceneConfig {
   stage: StageCardConfig;
   callout: CalloutConfig;
   subtitles: SubtitleCue[];
+  /** Optional spoken groups. Use the same words as the subtitles, with independent punctuation. */
+  ttsSegments?: string[];
 }
 
 export interface PresenterConfig {
@@ -171,7 +173,7 @@ export interface PresenterConfig {
   objectPosition?: string;
   /** Subtle scale adjustment inside the PiP frame (default 1.0) */
   scale?: number;
-  /** Optional continuous master narration MP3/WAV inside `public/` */
+  /** Optional external narration in public/. Replaces the embedded audio when set. */
   audioSrc?: string;
   /** Volume 0-1 */
   audioVolume?: number;

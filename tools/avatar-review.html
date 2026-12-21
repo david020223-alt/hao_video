@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>主播口播盲評 · hao_video</title>
+<style>
+  :root {color-scheme:light;--ink:#142947;--muted:#465a71;--line:#cfdae4;--blue:#17489b;--gold:#ffdf64}
+  * {box-sizing:border-box}
+  body {font:16px/1.55 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f1f5fa;margin:0}
+  header {background:#102949;color:white;border-bottom:4px solid var(--gold)}
+  .wrap {width:min(1200px,95%);margin:auto;padding:1rem 0}
+  .row,.rating {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  .spread {justify-content:space-between}
+  .tag {color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:2px}
+  h1,h2,p {margin:0}
+  h1 {font-size:1.55rem}
+  h2 {font-size:1.08rem}
+  p,small {font-size:.9rem;color:var(--muted)}
+  button,select,textarea,input {font:inherit;color:inherit;accent-color:var(--blue)}
+  button,select,textarea,input[type=text] {background:white;border:1px solid #abbccc;border-radius:.55rem;padding:.45rem .65rem;min-height:42px}
+  textarea,input[type=text] {width:100%;min-width:0}
+  textarea {resize:vertical;display:block}
+  button {cursor:pointer;font-size:.92rem;font-weight:650}
+  button:hover {border-color:var(--blue)}
+  button:disabled {cursor:default;opacity:.6}
+  button[aria-pressed=true],.primary {color:white;background:var(--blue);border-color:var(--blue)}
+  .gold {background:var(--gold);color:#112c50;border:none}
+  :focus-visible {outline:3px solid #de7a00;outline-offset:3px}
+  .panel {background:white;border:1px solid var(--line);border-radius:1rem;padding:1rem;min-width:0}
+  .stack>*+* {margin-top:.85rem}
+  .grid {display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:1rem;align-items:start}
+  .stage {display:flex;gap:.45rem}
+  .tile {flex:1;min-width:0}
+  video {width:100%;height:clamp(235px,45vh,570px);background:#081629;border-radius:.7rem;display:block;object-fit:contain}
+  .caption {display:block;font-size:.9rem;color:var(--blue);font-weight:700;padding:.35rem 0}
+  .stamp {font-variant-numeric:tabular-nums;font-size:.95rem}
+  .fill {flex:1;min-width:60px}
+  #timeline {cursor:pointer;width:100%;margin:0;height:30px}
+  #message {color:#963611;overflow-wrap:anywhere}
+  #message:empty {display:none}
+  .rating {justify-content:space-between;border-top:1px solid #e4ebf1;padding:.5rem 0}
+  .rating select {font-size:.95rem;min-width:95px}
+  .rating label {font-size:.94rem}
+  .rating small {display:block;font-size:.8rem}
+  #marks li {display:flex;gap:.5rem;align-items:center;margin:.45rem 0;overflow-wrap:anywhere}
+  ul {list-style:none;margin:0;padding:0;overflow-wrap:anywhere}
+  #mapping {background:#fff9e3;border-radius:.6rem;padding:.8rem}
+  [hidden] {display:none !important}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.panel{padding:.8rem}video{height:clamp(210px,42vh,460px)}}
+  @media(max-width:560px){.wrap{width:96%}.stage{gap:.25rem}button,select{padding:.4rem .5rem}.stamp{font-size:.84rem}.row{gap:.4rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row spread">
+    <div><span class="tag">HAO VIDEO　/　本機模式</span><h1>主播口播盲評</h1></div>
+    <button id="choose" class="gold">選取 2–4 支影片</button>
+    <input id="files" type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
+  </div>
+</header>
+<main class="wrap stack">
+  <section class="panel stack">
+    <h2>請用同一句話、同一起點的短片比較</h2>
+    <p>選檔後會隨機編為 A 至 D。先靜音看眼神與表情，再開聲音檢查停頓和嘴型。可用同一段音檔分別測試「清空動作提示」與「更換底照」。</p>
+    <p>影片留在本機，評分只存在這一頁。請在關閉前匯出，並將結果保存在私人資料夾。</p>
+  </section>
+  <p id="message" role="status"></p>
+  <div id="workspace" class="stack" hidden>
+    <div class="grid">
+      <section class="panel stack" aria-label="播放與回看">
+        <div class="row spread">
+          <div class="row" id="choices" role="group" aria-label="主評影片"></div>
+          <div class="row">
+            <label><input type="checkbox" id="compare" checked> 並排</label>
+            <label>對照 <select id="peer"></select></label>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="tile"><div id="mainVideo"></div><span class="caption" id="mainLabel"></span></div>
+          <div class="tile" id="peerTile"><div id="peerVideo"></div><span class="caption" id="peerLabel"></span></div>
+        </div>
+        <div class="row">
+          <input aria-label="播放位置，單位秒" class="fill" id="timeline" type="range" min="0" max="1" step="0.001" value="0">
+          <output id="clock" class="stamp"></output>
+        </div>
+        <div class="row">
+          <button id="play" class="primary">播放</button>
+          <button id="back" aria-label="後退三十分之一秒">−1/30 秒</button>
+          <button id="next" aria-label="前進三十分之一秒">+1/30 秒</button>
+          <button id="repeat" aria-pressed="false">重播附近 2 秒</button>
+          <label>速度 <select id="rate"><option value="1">1×</option><option value="0.5">0.5×</option></select></label>
+          <label><input type="checkbox" id="muted" checked> 靜音</label>
+        </div>
+        <p>兩片以同一秒數起播，播放至較短片結束。音訊只取主評片。步進按時間定位，非逐幀解碼。<span id="loopRange"></span></p>
+        <div class="row">
+          <input class="fill" id="annotation" type="text" maxlength="300" aria-label="回看點備註" placeholder="暫停後記下異常，例如句尾無聲張嘴">
+          <button id="mark">記錄時間點</button>
+        </div>
+        <ul id="marks" aria-label="主評片回看點"></ul>
+      </section>
+      <aside class="panel stack">
+        <div class="row spread"><h2 id="scoreTitle">評分</h2><button id="swap">交換主評與對照</button></div>
+        <p>1 分最不自然，5 分最接近本人。未觀察到的項目可留白。</p>
+        <div id="ratings"></div>
+        <label for="notes">這支影片整體的觀察</label>
+        <textarea id="notes" rows="3" placeholder="例如語速太平，問句聽起來像陳述"></textarea>
+        <small id="progress" role="status"></small>
+      </aside>
+    </div>
+    <section class="panel stack">
+      <div class="row spread">
+        <div><h2>完成比較</h2><p>匯出包含評分、回看點與備註。預設不含原始檔名。</p></div>
+        <div class="row"><button id="reveal">揭曉檔名</button><button class="primary" id="save">匯出 JSON</button></div>
+      </div>
+      <div id="mapping" hidden>
+        <ul id="key"></ul>
+        <label><input type="checkbox" id="includeNames"> 將對照表及原始檔名加入 JSON，僅供私下比對</label>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const metrics = [
+  ['likeness', '本人相似度', '說話時神情、臉型與平常是否一致'],
+  ['gaze', '眼神與眨眼', '視線、眨眼節奏'],
+  ['mouth', '嘴型與牙齒', '張合、露齒、停語後嘴動'],
+  ['motion', '頭部與手勢', '僵硬、反覆搖頭或點頭'],
+  ['expression', '表情與語意', '笑容、眉眼與重音配合'],
+  ['joins', '接片連續性', '換句跳位、重影或重複'],
+  ['speech', '語音與同步', '停頓、語氣、音畫同步']
+];
+let clips = [], active = 0, other = 1, dirty = false, loop = null;
+let animation = 0, playback = 0;
+const main = () => clips[active].video;
+const peer = () => $('compare').checked ? clips[other].video : null;
+const visible = () => [main(), peer()].filter(Boolean);
+const limit = () => Math.min(...visible().map(v => v.duration));
+const seconds = n => n.toFixed(3) + ' 秒';
+const warn = text => { $('message').textContent = text; };
+
+function release(list) {
+  for (const {video, url} of list) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}
+function loadClip(file) {
+  const video = document.createElement('video');
+  video.preload = 'metadata';
+  video.playsInline = true;
+  video.muted = true;
+  video.disablePictureInPicture = true;
+  video.disableRemotePlayback = true;
+  const url = URL.createObjectURL(file);
+  const ready = new Promise((resolve, reject) => {
+    video.onloadedmetadata = () => Number.isFinite(video.duration) && video.duration > 0 ? resolve() : reject();
+    video.onerror = () => reject();
+    video.src = url;
+  });
+  return {video, url, ready, file, scores:{}, marks:[], notes:'', draft:''};
+}
+$('choose').onclick = () => $('files').click();
+$('files').onchange = async () => {
+  const files = Array.from($('files').files);
+  $('files').value = '';
+  if (!files.length) return;
+  if (files.length < 2 || files.length > 4) return warn('每次請選取 2 至 4 支影片。');
+  if (dirty && !confirm('本輪有尚未匯出的評分或備註。要放棄並重選嗎？')) return;
+  if (clips.length) pause();
+  $('choose').disabled = true;
+  $('workspace').hidden = true;
+  warn('正在讀取本機影片…');
+  const incoming = files.map(loadClip);
+  let timer;
+  try {
+    const timeout = new Promise((_, reject) => { timer = setTimeout(reject, 15000); });
+    await Promise.race([Promise.all(incoming.map(c => c.ready)), timeout]);
+  } catch {
+    release(incoming);
+    $('workspace').hidden = !clips.length;
+    return warn('無法讀取所選影片。請改用瀏覽器支援的 MP4 或 WebM 檔案。');
+  } finally {
+    clearTimeout(timer);
+    $('choose').disabled = false;
+  }
+  release(clips);
+  clips = incoming;
+  for (let i = clips.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [clips[i], clips[j]] = [clips[j], clips[i]];
+  }
+  $('choices').replaceChildren();
+  clips.forEach((c, i) => {
+    c.id = 'ABCD'[i];
+    c.video.onerror = () => { pause(); warn('影片解碼失敗，請更換檔案格式。'); };
+    c.video.onended = () => { if (animation && visible().includes(c.video)) ended(); };
+    const button = document.createElement('button');
+    button.textContent = '評 ' + c.id;
+    button.onclick = () => select(i, i === other ? active : other);
+    $('choices').append(button);
+  });
+  $('mapping').hidden = true;
+  $('includeNames').checked = false;
+  $('key').replaceChildren();
+  $('reveal').disabled = false;
+  $('workspace').hidden = false;
+  dirty = false;
+  warn('');
+  select(0, 1, 0);
+};
+function select(index, compareWith, time = main().currentTime) {
+  pause();
+  active = index;
+  other = compareWith;
+  Array.from($('choices').children).forEach((b,i) => b.setAttribute('aria-pressed', String(i === active)));
+  $('peer').replaceChildren();
+  clips.forEach((c, i) => {
+    c.video.muted = true;
+    if (i !== active) $('peer').add(new Option(c.id, String(i)));
+  });
+  $('peer').value = String(other);
+  $('peer').disabled = $('peerTile').hidden = !peer();
+  $('peerVideo').replaceChildren();
+  $('mainVideo').replaceChildren(main());
+  if (peer()) $('peerVideo').append(peer());
+  for (const v of visible()) { v.preload = 'auto'; v.playbackRate = Number($('rate').value); }
+  main().muted = $('muted').checked;
+  $('timeline').max = String(limit());
+  const c = clips[active];
+  $('mainLabel').textContent = c.id + ' · 主評';
+  $('peerLabel').textContent = clips[other].id + ' · 對照';
+  $('scoreTitle').textContent = '影片 ' + c.id + ' 評分';
+  $('notes').value = c.notes;
+  $('annotation').value = c.draft;
+  for (const [id] of metrics) $(id).value = c.scores[id] ?? '';
+  seek(time);
+  drawMarks();
+  progress();
+}
+function clock() {
+  const t = Math.min(main().currentTime, limit());
+  $('timeline').value = t;
+  $('clock').textContent = t.toFixed(3) + ' / ' + seconds(limit());
+}
+function pause() {
+  ++playback;
+  cancelAnimationFrame(animation);
+  animation = 0;
+  clips.forEach(c => c.video.pause());
+  $('play').textContent = '播放';
+}
+function setLoop(range) {
+  loop = range;
+  $('repeat').setAttribute('aria-pressed', String(!!loop));
+  $('repeat').textContent = loop ? '取消重播' : '重播附近 2 秒';
+  $('loopRange').textContent = loop ? ' 重播 ' + loop[0].toFixed(3) + '–' + seconds(loop[1]) : '';
+}
+function seek(t) {
+  pause();
+  setLoop(null);
+  for (const v of visible()) v.currentTime = Math.max(0, Math.min(t, limit()));
+  clock();
+}
+function ended() {
+  if (!loop) return seek(limit());
+  for (const v of visible()) v.currentTime = loop[0];
+  play();
+}
+function tick() {
+  clock();
+  const t = main().currentTime;
+  if (t >= (loop ? loop[1] : limit())) return ended();
+  const side = peer();
+  if (side && !side.seeking && Math.abs(side.currentTime - t) > 0.1) side.currentTime = t;
+  animation = requestAnimationFrame(tick);
+}
+async function play() {
+  if (!loop && main().currentTime >= limit() - .001) seek(0);
+  cancelAnimationFrame(animation);
+  const token = ++playback;
+  $('play').textContent = '暫停';
+  try {
+    await Promise.all(visible().map(v => v.play()));
+    if (playback === token) tick();
+  } catch {
+    if (playback === token) { pause(); warn('播放失敗。請檢查影片格式，或先關閉並排再試。'); }
+  }
+}
+$('play').onclick = () => main().paused ? play() : seek(main().currentTime);
+$('compare').onchange = () => select(active, other);
+$('peer').onchange = () => select(active, Number($('peer').value));
+$('swap').onclick = () => select(other, active);
+$('timeline').oninput = e => seek(Number(e.target.value));
+$('next').onclick = () => seek(main().currentTime + 1/30);
+$('back').onclick = () => seek(main().currentTime - 1/30);
+$('muted').onchange = e => { main().muted = e.target.checked; };
+$('rate').onchange = e => { for (const v of visible()) v.playbackRate = Number(e.target.value); };
+$('repeat').onclick = () => {
+  if (loop) return setLoop(null);
+  const start = Math.max(0, Math.min(main().currentTime - 1, limit() - 2));
+  seek(start);
+  setLoop([start, Math.min(limit(), start + 2)]);
+  play();
+};
+function progress() {
+  const count = clips.reduce((n,c) => n + Object.keys(c.scores).length, 0);
+  $('progress').textContent = '已評 ' + count + ' / ' + clips.length * metrics.length + ' 項';
+}
+for (const [id, label, hint] of metrics) {
+  const row = document.createElement('div');
+  row.className = 'rating';
+  const title = document.createElement('label');
+  title.htmlFor = id;
+  const small = document.createElement('small');
+  small.textContent = hint;
+  title.append(label, small);
+  const input = document.createElement('select');
+  input.id = id;
+  input.add(new Option('未評', ''));
+  for (let i = 1; i <= 5; i++) input.add(new Option(i + ' 分', String(i)));
+  input.onchange = () => {
+    if (input.value) clips[active].scores[id] = Number(input.value);
+    else delete clips[active].scores[id];
+    dirty = true;
+    progress();
+  };
+  row.append(title, input);
+  $('ratings').append(row);
+}
+$('notes').oninput = e => { clips[active].notes = e.target.value; dirty = true; };
+$('annotation').oninput = e => { clips[active].draft = e.target.value; dirty = true; };
+function drawMarks() {
+  const marks = clips[active].marks;
+  $('marks').replaceChildren();
+  marks.forEach(({timeSec, note}, i) => {
+    const item = document.createElement('li');
+    const jump = document.createElement('button');
+    jump.textContent = seconds(timeSec);
+    jump.onclick = () => {
+      if (timeSec > limit()) {
+        $('compare').checked = false;
+        select(active, other, timeSec);
+      } else seek(timeSec);
+    };
+    const text = document.createElement('span');
+    text.className = 'fill';
+    text.textContent = note;
+    const remove = document.createElement('button');
+    remove.textContent = '移除';
+    remove.onclick = () => { marks.splice(i,1); dirty = true; drawMarks(); };
+    item.append(jump, text, remove);
+    $('marks').append(item);
+  });
+}
+$('annotation').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('mark').click(); };
+$('mark').onclick = () => {
+  seek(main().currentTime);
+  const c = clips[active];
+  c.marks.push({timeSec:Number(main().currentTime.toFixed(3)), note:c.draft.trim()});
+  $('annotation').value = c.draft = '';
+  dirty = true;
+  drawMarks();
+};
+$('reveal').onclick = () => {
+  if (!confirm('揭曉後本輪將不再是盲評。確認顯示原始檔名？')) return;
+  $('mapping').hidden = false;
+  $('reveal').disabled = true;
+  for (const c of clips) {
+    const item = document.createElement('li');
+    item.textContent = c.id + ' · ' + c.file.name;
+    $('key').append(item);
+  }
+};
+$('save').onclick = () => {
+  const data = {
+    schema:'hao_video/avatar-review/v1',
+    exportedAt:new Date().toISOString(),
+    revealed:!$('mapping').hidden,
+    scale:'1 最不自然，5 最接近本人。未評項目省略。',
+    metrics:Object.fromEntries(metrics.map(([k,v]) => [k,v])),
+    clips:clips.map(({id, scores, notes, marks, draft}) => ({id, scores, notes, marks, draft}))
+  };
+  if (data.revealed && $('includeNames').checked)
+    data.filenames = Object.fromEntries(clips.map(c => [c.id, c.file.name]));
+  const link = document.createElement('a');
+  link.download = 'avatar-review-' + Date.now() + '.json';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  dirty = false;
+};
+window.addEventListener('beforeunload', e => {
+  if (dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+</script>
+</body>
+</html>

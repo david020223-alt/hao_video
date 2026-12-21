@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node scripts/build-episode.mjs ep01_meniscus_tear
- *   node scripts/build-episode.mjs ep02_ajay_mitchell_acl
+ *   node scripts/build-episode.mjs [--verified] ep02_ajay_mitchell_acl
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,8 +29,9 @@ const COMPOSITIONS = {
   },
 };
 
-const epId = process.argv[2];
-if (!epId || !COMPOSITIONS[epId]) {
+const verified = process.argv[2] === '--verified';
+const epId = process.argv[verified ? 3 : 2];
+if (!epId || !Object.hasOwn(COMPOSITIONS, epId)) {
   console.error(`Usage: node scripts/build-episode.mjs <${Object.keys(COMPOSITIONS).join('|')}>`);
   process.exit(1);
 }
@@ -49,17 +50,29 @@ const run = (cmd, args, label) => {
   }
 };
 
-run('node', ['scripts/validate-episode.mjs', epId], `Validate ${epId}`);
+run('node', ['scripts/validate-episode.mjs', epId, '--require-media'], `Validate media for ${epId}`);
 run('node', ['scripts/prepare-tts.mjs', epId], `Prepare HeyGen TTS scenes for ${epId}`);
+// Once an episode has a recorded run, don't silently reuse a changed MP4.
+const episode = JSON.parse(fs.readFileSync(path.join('episodes', epId, 'episode.json'), 'utf8'));
+const runsDir = path.join('private_assets', 'qa', epId, 'runs');
+if (verified || (fs.existsSync(runsDir) && fs.readdirSync(runsDir).some(f => f.endsWith('.json')))) {
+  run('node', ['scripts/avatar-run.mjs', 'verify', epId], 'Check selected presenter version');
+} else {
+  console.warn('[REVIEW] No local run registered. Confirm MP4 and HeyGen settings manually.');
+}
+if (episode.presenter?.videoSrc) {
+  run('node', ['scripts/inspect-presenter.mjs', epId, ...(verified ? ['--strict'] : [])], 'Check presenter media');
+}
 run('node', ['scripts/sync-srt.mjs', epId], `Sync SRT subtitles for ${epId}`);
 run(npx, ['tsc', '--noEmit'], 'TypeScript typecheck');
 run(npx, ['remotion', 'bundle', 'src/index.ts', '--out-dir=dist', '--log=error'], 'Bundle Remotion project');
+fs.mkdirSync('out', { recursive: true });
 run(npx, ['remotion', 'still', 'dist', spec.coverComp, spec.outCover, '--frame=0', '--timeout=120000', '--log=error'], `Render Cover -> ${spec.outCover}`);
 
 const rawTmp = `out/_raw_${epId}.mp4`;
 run(
   npx,
-  ['remotion', 'render', 'dist', spec.videoComp, rawTmp, '--codec=h264', '--crf=18', '--timeout=120000', '--log=error'],
+  ['remotion', 'render', 'dist', verified ? spec.videoComp.replace(/-Review$/, '') : spec.videoComp, rawTmp, '--codec=h264', '--crf=18', '--timeout=120000', '--log=error'],
   `Render 1080x1920 H.264 -> ${rawTmp}`,
 );
 run('node', ['scripts/master-shorts.mjs', rawTmp, spec.outMp4], `Master -14 LUFS -> ${spec.outMp4}`);

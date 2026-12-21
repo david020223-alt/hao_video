@@ -1,5 +1,7 @@
 # EP01 & EP02 雙層語音聽審 × 18 場景觀眾視角 QA 實戰紀錄
 
+> **歷史實驗紀錄**　此處的歪頭、微笑、語速、點數及過往段號只適用於當時版本。現行操作依 [HeyGen 口播 SOP](HEYGEN_AVATAR_SOP.md)，以實際輸入與輸出紀錄核對。
+
 本文件記錄 `hao_video` 正式導入「**音訊先行 → Google AI Studio（Gemini Neon Extra High）逐秒聽審 → 發音資料庫回寫 → HeyGen Creator 1080p 自然嘴型算圖 → 18 場景手機端觀眾視角審查**」後的實戰除錯成果，供後續 EP03+ 製作與開源社群參考。
 
 ---

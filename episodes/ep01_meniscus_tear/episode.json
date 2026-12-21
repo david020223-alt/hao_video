@@ -319,6 +319,9 @@
     },
     {
       "id": "treatment_surgery",
+      "ttsSegments": [
+        "如果膝蓋已經會卡住、伸不直，就得跟醫師討論手術，而且會盡量幫你保留半月板。"
+      ],
       "index": "07",
       "breadcrumb": "治療三 | 必要時手術",
       "durationSec": 5.6,

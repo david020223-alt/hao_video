@@ -150,6 +150,9 @@
     },
     {
       "id": "injury_mechanism",
+      "ttsSegments": [
+        "打球高速切入急停的時候，如果腳步踩死、膝蓋突然往內塌下去又一扭，力量瞬間就會爆掉。"
+      ],
       "index": "03",
       "breadcrumb": "如何受傷？",
       "durationSec": 7.0,
@@ -367,6 +370,10 @@
     },
     {
       "id": "summary_return",
+      "ttsSegments": [
+        "雖然這季提前結束，只要好好評估、按階段復健，把肌力練回來，還是有機會重返球場。",
+        "你打球扭到過膝蓋嗎？留言分享你的經驗。"
+      ],
       "index": "08",
       "breadcrumb": "總結 | 重返球場",
       "durationSec": 9.3,
