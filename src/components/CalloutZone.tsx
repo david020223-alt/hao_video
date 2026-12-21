@@ -23,7 +23,11 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
   }
 
   const maxWidth = hasPiP
-    ? TOKENS.layout.contentWidth - TOKENS.layout.pipWidth - 26
+    ? TOKENS.canvas.width -
+      TOKENS.layout.paddingLeft -
+      TOKENS.layout.pipRight -
+      TOKENS.layout.pipWidth -
+      22
     : TOKENS.layout.contentWidth;
 
   const entryProgress = instantEntry
@@ -60,46 +64,52 @@ export const CalloutZone: React.FC<CalloutZoneProps> = ({
         zIndex: 18,
       }}
     >
-      {callout.type === 'headline' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div
-            style={{
-              fontSize: 54,
-              fontWeight: 900,
-              color: TOKENS.colors.textPrimary,
-              lineHeight: 1.2,
-              letterSpacing: '0.01em',
-              textShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
-            }}
-          >
-            {callout.line1}
-          </div>
-          <div
-            style={{
-              fontSize: 56,
-              fontWeight: 900,
-              color: TOKENS.colors.goldPrimary,
-              lineHeight: 1.2,
-              letterSpacing: '0.01em',
-              textShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
-            }}
-          >
-            {callout.line2Gold}
-          </div>
-          {callout.subcaption && (
+      {callout.type === 'headline' && (() => {
+        const l1Size = callout.line1.length >= 9 ? 48 : 54;
+        const l2Size = callout.line2Gold.length >= 9 ? 48 : 56;
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div
               style={{
-                marginTop: 6,
-                fontSize: 28,
-                fontWeight: 700,
-                color: TOKENS.colors.textMuted,
+                fontSize: l1Size,
+                fontWeight: 900,
+                color: TOKENS.colors.textPrimary,
+                lineHeight: 1.2,
+                letterSpacing: '0.01em',
+                whiteSpace: 'nowrap',
+                textShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
               }}
             >
-              {callout.subcaption}
+              {callout.line1}
             </div>
-          )}
-        </div>
-      )}
+            <div
+              style={{
+                fontSize: l2Size,
+                fontWeight: 900,
+                color: TOKENS.colors.goldPrimary,
+                lineHeight: 1.2,
+                letterSpacing: '0.01em',
+                whiteSpace: 'nowrap',
+                textShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
+              }}
+            >
+              {callout.line2Gold}
+            </div>
+            {callout.subcaption && (
+              <div
+                style={{
+                  marginTop: 6,
+                  fontSize: 28,
+                  fontWeight: 700,
+                  color: TOKENS.colors.textMuted,
+                }}
+              >
+                {callout.subcaption}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {callout.type === 'pills_sequence' && (() => {
         const count = callout.pills.length;

@@ -167,6 +167,10 @@ export interface PresenterConfig {
   videoSrc?: string;
   /** Optional portrait image fallback inside `public/` for preview before HeyGen render */
   fallbackPortraitSrc?: string;
+  /** CSS object-position inside the PiP frame for precise head centering (default "50% 10%") */
+  objectPosition?: string;
+  /** Subtle scale adjustment inside the PiP frame (default 1.0) */
+  scale?: number;
   /** Optional continuous master narration MP3/WAV inside `public/` */
   audioSrc?: string;
   /** Volume 0-1 */

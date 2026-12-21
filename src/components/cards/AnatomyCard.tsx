@@ -66,14 +66,14 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
         <div
           style={{
             position: 'absolute',
-            top: 16,
-            left: 16,
-            padding: '7px 20px',
+            top: 14,
+            left: 14,
+            padding: '7px 22px',
             borderRadius: TOKENS.radii.pill,
             backgroundColor: TOKENS.colors.darkPillBg,
             border: `2.5px solid ${TOKENS.colors.goldPrimary}`,
             color: TOKENS.colors.goldPrimary,
-            fontSize: 24,
+            fontSize: 28,
             fontWeight: 900,
             letterSpacing: '0.03em',
           }}
@@ -176,32 +176,32 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 opacity: visible ? pinSpring : 0,
                 display: 'flex',
                 alignItems: 'center',
-                gap: 10,
-                padding: '11px 18px',
-                borderRadius: 16,
-                backgroundColor: 'rgba(4, 12, 48, 0.94)',
-                border: `2.5px solid ${accent}`,
-                boxShadow: '0 10px 26px rgba(4, 12, 48, 0.42)',
+                gap: 12,
+                padding: '12px 22px',
+                borderRadius: 18,
+                backgroundColor: 'rgba(4, 12, 48, 0.95)',
+                border: `3px solid ${accent}`,
+                boxShadow: '0 10px 28px rgba(4, 12, 48, 0.48)',
                 whiteSpace: 'nowrap',
                 zIndex: 10,
               }}
             >
               <div
                 style={{
-                  width: 12,
-                  height: 12,
+                  width: 14,
+                  height: 14,
                   borderRadius: '50%',
                   backgroundColor: accent,
                   flexShrink: 0,
                 }}
               />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                 <span
                   style={{
-                    fontSize: 28,
+                    fontSize: 36,
                     fontWeight: 900,
                     color: TOKENS.colors.textPrimary,
-                    lineHeight: 1.15,
+                    lineHeight: 1.12,
                   }}
                 >
                   {pin.label}
@@ -209,10 +209,10 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 {pin.sublabel && (
                   <span
                     style={{
-                      fontSize: 21,
+                      fontSize: 26,
                       fontWeight: 800,
                       color: TOKENS.colors.goldPrimary,
-                      lineHeight: 1.2,
+                      lineHeight: 1.18,
                     }}
                   >
                     {pin.sublabel}

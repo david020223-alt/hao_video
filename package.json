@@ -7,6 +7,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "prepare:tts": "node scripts/prepare-tts.mjs",
+    "sync:srt": "node scripts/sync-srt.mjs",
+    "validate": "node scripts/validate-episode.mjs --all",
+    "build:ep": "node scripts/build-episode.mjs",
     "master:shorts": "node scripts/master-shorts.mjs",
     "render:ep01": "remotion render src/index.ts EP01-MeniscusTear out/ep01_meniscus_tear.mp4",
     "render:ep01:review": "remotion render src/index.ts EP01-MeniscusTear-Review out/ep01_meniscus_tear_review.mp4",

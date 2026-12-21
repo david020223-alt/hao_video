@@ -20,7 +20,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
     <div
       style={{
         position: 'absolute',
-        right: TOKENS.layout.paddingRight,
+        right: TOKENS.layout.pipRight,
         top: TOKENS.layout.middleZoneTop,
         width: TOKENS.layout.pipWidth,
         display: 'flex',
@@ -70,7 +70,9 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 0%',
+              objectPosition: presenter.objectPosition ?? '50% 10%',
+              transform: presenter.scale ? `scale(${presenter.scale})` : undefined,
+              transformOrigin: '50% 20%',
             }}
           />
         ) : presenter.fallbackPortraitSrc ? (
@@ -80,7 +82,9 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 0%',
+              objectPosition: presenter.objectPosition ?? '50% 10%',
+              transform: presenter.scale ? `scale(${presenter.scale})` : undefined,
+              transformOrigin: '50% 20%',
             }}
           />
         ) : (

@@ -246,7 +246,7 @@ export const EpisodeCover: React.FC<EpisodeCoverProps> = ({ episode }) => {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: '50% 2%',
+                objectPosition: '50% 18%',
               }}
             />
             <div

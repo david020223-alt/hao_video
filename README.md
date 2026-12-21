@@ -9,16 +9,15 @@
 
 1. **YouTube Shorts / IG Reels 安全區零閃爍架構（JSON → 1080×1920 MP4 ＋ 高點擊封面）**：
    - 全版面自動避開右側按讚／留言／分享欄（`176px`）與上下平台 UI 安全區，採用高衝擊力皇家藍底＋亮黃粗框（`#F7D117`）＋兩行超大雙色標題，並支援 **第 0 幀瞬時痛點開場**（自動封面零空窗）。
-   - 右側採 **半身直式醫師畫框（`276×358`）** 完整呈現白袍與領夾麥、左側採 **直向大字堆疊輔助欄（`40–56px`）** 與去除多餘數字編號的俐落章節標題；背景、主標題與右側醫師 PiP 全程根節點連續掛載，徹底消除切頁閃爍。
-   - 內建 **`EpisodeCover` 高點擊封面生成器**（IG 1:1 個人主頁網格安全框居中）、**100% 原創免版權輕柔背景音（`-22 至 -24 dB`）** 與 **`-14 LUFS` 廣播響度母帶腳本**。
-2. **醫療審閱優先（Review-First Compliance Mode）**：
-   - `review` 模式：在需要實拍或專科醫師把關的治療／手術段落，自動渲染「**雙線虛線金框審閱佔位卡**」（含拍攝清單與醫療安全規範，如「不由 AI 生成穿刺或縫線細節」）。
-   - `final` 模式：醫師審閱核准並放上正式素材後，一鍵切換渲染正式版本。
-3. **混合式 AI 工具管線（音訊先行 × 雙層 QA）**：
-   - **虛擬主播與自然嘴型**：使用 **HeyGen Creator**（`Dr. Cheng Hao Clinic` 複製聲音＋**Starfish** 亞洲語言引擎＋**Brand Glossary**），搭配 **`標準 (Avatar 6)` ＋ `更具表情的動作 = OFF` ＋ 表達 `冷靜`** 與客製克制動作提示詞，輸出 1080p 無浮水印、嘴型自然不浮誇的診間醫師畫面。
-   - **雙層發音聽審閘門**：算圖扣點前先產出純語音 → 經 **網頁版 Google AI Studio（Gemini Neon Extra High）** 逐秒審聽並更新 [`pronunciation/glossary.json`](pronunciation/glossary.json) → 零誤讀通過後才送出 HeyGen 1080p 算圖。
-   - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加正圓脈動標註點與高對比手機大字。
-   - **無版權運動 B-Roll 動態**：使用 **Google Flow（Veo 3.1）** 生成匿名、無商標之罰球、切入、羽球跨步與重返球場動態短片（附 `AI 動態示意` 標示）。
+   - 右側採 **居中半身直式醫師畫框（`276×368`，`pipRight: 228`）** 完整呈現自然微笑、白袍與 RØDE 領夾麥、左側採 **直向大字堆疊輔助欄（`40–56px`）** 與去除多餘數字編號的俐落章節標題；背景、主標題與右側醫師 PiP 全程根節點連續掛載，徹底消除切頁閃爍。
+   - 內建 **`EpisodeCover` 高點擊封面生成器**（IG 1:1 個人主頁網格安全框居中）、**100% 原創免版權輕柔背景音（`-22 至 -24 dB`）**、**一鍵自動化建置管線（`npm run build:ep` + `npm run validate`）** 與 **`-14 LUFS` 廣播響度母帶腳本**。
+2. **純淨發表級治療卡與醫療合規規範**：
+   - 預設輸出即為乾淨、無「待補／審閱佔位／AI 生成動態」等內部註記字樣之發表級皇家金框治療要點卡（大字清晰呈現保守／注射／手術重點）；同時內建 `npm run validate` 自動檢查媒體路徑、時間軸連續性、字幕行數與敏感字詞。
+3. **混合式 AI 工具管線（音訊先行 × 親切微表情 × 5 輪流程優化）**：
+   - **虛擬主播與親切自然微表情**：使用 **HeyGen Creator**（`Dr. Cheng Hao Clinic` 複製聲音＋**Starfish** 亞洲語言引擎＋**Brand Glossary**），搭配 **`標準 (Avatar 6)` ＋ `更具表情的動作 = OFF`**、自然微笑半身底圖與仿 `Uf2xL9hfB04` 分段微表情提示詞，輸出 1080p 無浮水印、親切不嚴肅且嘴型自然克制的診間醫師畫面。
+   - **雙層發音聽審閘門**：算圖扣點前先免費試聽語音 → 經 **網頁版 Google AI Studio（Gemini Neon Extra High）** 審聽並更新 [`pronunciation/glossary.json`](pronunciation/glossary.json) → 零誤讀通過後才送出 HeyGen 1080p 算圖。
+   - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加正圓脈動標註點與手機端超大標註字體（`36px`/`26px`）。
+   - **無版權運動 B-Roll 動態**：使用 **Google Flow（Omni 1.2 Flash / Veo）** 生成匿名、無商標之切入、羽球跨步與標準 45° 側拍跳投重返球場動態短片。
    - **版權透明標示**：內建 Wikimedia Commons CC 授權標註與 `AI 動態示意` / `示意動畫` 標章。
 
 ---
@@ -85,43 +84,39 @@ npm run studio
 ```
 啟動後瀏覽器會開啟 Remotion Studio，可即時逐格預覽 **`EP02-AjayMitchell-ACL-Review`**（審閱版）與 **`EP02-AjayMitchell-ACL`**（正式版）。
 
-### 3. 輸出影片（1080×1920 H.264 MP4）
+### 3. 一鍵驗證、合成封面與輸出 `-14 LUFS` 廣播成片
 ```bash
-# 輸出審閱版（供醫師確認文字、醫學正確性與實拍清單）
-npm run render:ep02:review
+# 靜態全檢（驗證素材路徑、時間軸、字幕行數與合規字詞）
+npm run validate
 
-# 輸出正式版（放入 HeyGen 主播影片與 Google Flow 片段後）
-npm run render:ep02
-
-# 輸出單張封面預覽圖（第 0 幀即為完整視覺封面）
-npm run render:still
-
-# 套用 YouTube Shorts / IG Reels 標準 -14 LUFS 廣播響度母帶（無損直拷影像）
-npm run master:shorts -- out/ep02_ajay_mitchell_acl_review.mp4 out/ep02_mastered.mp4
+# 一鍵全自動建置（validate → prepare:tts → sync:srt → tsc → bundle → IG 1:1 封面 → 1080×1920 合成 → -14 LUFS 母帶）
+npm run build:ep -- ep01_meniscus_tear
+npm run build:ep -- ep02_ajay_mitchell_acl
 ```
 
 ---
 
 ## 內建範例集數
 
-### EP01：半月板撕裂傷 — 為什麼這個位置這麼難好？（零閃爍高留存版，66.8 秒）
-- **案例與受眾**：真實 CC 授權球星罰球照（Kawhi Leonard / Joel Embiid），並涵蓋**籃球、羽球、網球、匹克球**四大高風險球類運動員。
-- **技術與衛教升級**：根節點連續掛載（零閃爍）、第 0 幀痛點大標、半身醫師框＋直向大字輔助欄、紅白區正圓脈動定位、自然側拍跳投結尾、輕柔無版權背景音＋`-14 LUFS` 廣播母帶，治療二明確列出「高濃度葡萄糖注射治療」、「PRP注射治療」、「自體骨髓注射治療」。
+### EP01：打球膝蓋又卡又痛？半月板為何那麼難好？（雷納德時事開場 × 微笑半身版，75.8 秒）
+- **黃金 2 秒時事鉤子與四大球類受眾**：以 Kawhi Leonard 再度因膝傷休戰切入、對比真實 CC 授權球星罰球照（Kawhi Leonard / Joel Embiid），涵蓋**籃球、羽球、網球、匹克球**四大高風險球類運動員。
+- **視覺與衛教升級**：根節點連續掛載（零閃爍）、親切微笑半身置中醫師框＋直向大字輔助欄、紅白區放大解剖標註（`36px`/`26px`）、標準 45° 側拍跳投重返球場結尾、輕柔免版權背景音＋`-14.0 LUFS` 廣播母帶，治療二明確列出「高濃度葡萄糖注射治療」、「PRP注射治療」、「自體骨髓注射治療」。
 
-### EP02：前十字韌帶與內側副韌帶撕裂（全中文順口版，76.8 秒）
+### EP02：前十字韌帶與內側副韌帶撕裂（全中文順口 × 微笑半身版，75.1 秒）
 - **案例**：奧克拉荷馬雷霆隊後衛 **米契爾（Ajay Mitchell）**（2026 年 12 月 20 日確診左膝前十字與內側副韌帶同時撕裂，需手術並提前報銷 2026–27 賽季）
-- **全中文順口口播**：全片將生硬英文縮寫改為自然台灣中文口播（「前十字韌帶」、「內側副韌帶」），開頭語氣與 EP01 一致平順自然，並搭配輕柔無版權背景音與 `-14 LUFS` 母帶。
-- **照片與合規標示**：`Ajay Mitchell OKCThunder 2025 at the NBA Cup (cropped).jpg` — Daiei Onoguchi, **CC BY 4.0**（Wikimedia Commons）；手術與治療段落保留審閱佔位規範，並附專屬 IG 1:1 封面圖與完整上片封包（`publish_pack.md`）。
+- **全中文順口口播與親切微表情**：全片採道地台灣中文口播（「前十字韌帶」、「內側副韌帶」），親切微笑半身與自然 5° 歪頭微表情比照 `Uf2xL9hfB04` 範本，搭配標準 45° 側拍跳投結尾、輕柔免版權背景音與 `-14.0 LUFS` 母帶。
+- **照片與合規標示**：`Ajay Mitchell OKCThunder 2025 at the NBA Cup (cropped).jpg` — Daiei Onoguchi, **CC BY 4.0**（Wikimedia Commons）；附專屬 IG 1:1 封面圖與完整上片封包（`publish_pack.md`）。
 
 ---
 
 ## 延伸閱讀與製作指南
 
+- [五輪工作流程深度循環優化審查報告（必看）](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
+- [HeyGen 虛擬主播、親切微表情與語氣調校 SOP](docs/HEYGEN_AVATAR_SOP.md)
 - [EP01 / EP02 實戰聽審與 18 場景觀眾視角 QA 紀錄](docs/AUDIO_VISUAL_QA_LOG.md)
-- [音訊先行 × Google AI Studio 聽審發音校正管線（必讀）](docs/PRONUNCIATION_QA_PIPELINE.md)
+- [音訊先行 × Google AI Studio 聽審發音校正管線](docs/PRONUNCIATION_QA_PIPELINE.md)
 - [醫學與運動發音資料庫（`pronunciation/glossary.json`）](pronunciation/glossary.json)
 - [Google AI Studio 語音逐字聽審提示詞](prompts/ai_studio_audio_qa_prompt.md)
-- [HeyGen 虛擬主播與聲音複製 SOP](docs/HEYGEN_AVATAR_SOP.md)
 - [如何 15 分鐘內建立新一集（EP03+）](docs/ADDING_NEW_EPISODE.md)
 - [ChatGPT / Google AI Studio 醫學插圖提示詞範本](prompts/chatgpt_ai_studio_anatomy.md)
 - [Google Flow 運動衛教 B-Roll 提示詞範本](prompts/google_flow_broll.md)

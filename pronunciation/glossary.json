@@ -36,21 +36,21 @@
     },
     {
       "term": "ACL",
-      "displayZh": "ACL",
-      "ttsReplacement": "A-C-L",
-      "heygenPronunciation": "A-C-L",
+      "displayZh": "前十字韌帶",
+      "ttsReplacement": "前十字韧带",
+      "heygenPronunciation": "前十字韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時語速過快",
-      "verifiedFix": "使用連字號拆音節 A-C-L（或空格 A C L）"
+      "observedError": "台灣國語口播中夾雜英文 ACL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「前十字韧带」，流暢親切且零英文字母黏連"
     },
     {
       "term": "MCL",
-      "displayZh": "MCL",
-      "ttsReplacement": "M-C-L",
-      "heygenPronunciation": "M-C-L",
+      "displayZh": "內側副韌帶",
+      "ttsReplacement": "内侧副韧带",
+      "heygenPronunciation": "内侧副韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時與前字黏連",
-      "verifiedFix": "使用連字號拆音節 M-C-L"
+      "observedError": "台灣國語口播中夾雜英文 MCL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「内侧副韧带」，最貼近診間真實衛教口吻"
     },
     {
       "term": "PRP",
@@ -203,15 +203,15 @@
     },
     {
       "source": "ACL",
-      "tts": "A-C-L",
-      "observedError": "英文縮寫需拆音節避免連讀",
-      "fixType": "acronym_hyphen"
+      "tts": "前十字韧带",
+      "observedError": "中文口播唸英文字母 ACL 較生硬，改為全中文「前十字韧带」最自然",
+      "fixType": "chinese_medical_naturalness"
     },
     {
       "source": "MCL",
-      "tts": "M-C-L",
-      "observedError": "英文縮寫需拆音節避免連讀",
-      "fixType": "acronym_hyphen"
+      "tts": "内侧副韧带",
+      "observedError": "中文口播唸英文字母 MCL 較生硬，改為全中文「内侧副韧带」最自然",
+      "fixType": "chinese_medical_naturalness"
     },
     {
       "source": "PRP",

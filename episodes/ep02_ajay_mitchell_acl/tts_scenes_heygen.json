@@ -1,7 +1,7 @@
 {
   "episodeId": "ep02_ajay_mitchell_acl",
   "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
-  "generatedAt": "2026-12-21T01:41:17.492Z",
+  "generatedAt": "2026-12-21T07:04:41.632Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -32,21 +32,21 @@
     },
     {
       "term": "ACL",
-      "displayZh": "ACL",
-      "ttsReplacement": "A-C-L",
-      "heygenPronunciation": "A-C-L",
+      "displayZh": "前十字韌帶",
+      "ttsReplacement": "前十字韧带",
+      "heygenPronunciation": "前十字韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時語速過快",
-      "verifiedFix": "使用連字號拆音節 A-C-L（或空格 A C L）"
+      "observedError": "台灣國語口播中夾雜英文 ACL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「前十字韧带」，流暢親切且零英文字母黏連"
     },
     {
       "term": "MCL",
-      "displayZh": "MCL",
-      "ttsReplacement": "M-C-L",
-      "heygenPronunciation": "M-C-L",
+      "displayZh": "內側副韌帶",
+      "ttsReplacement": "内侧副韧带",
+      "heygenPronunciation": "内侧副韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時與前字黏連",
-      "verifiedFix": "使用連字號拆音節 M-C-L"
+      "observedError": "台灣國語口播中夾雜英文 MCL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「内侧副韧带」，最貼近診間真實衛教口吻"
     },
     {
       "term": "PRP",
@@ -63,8 +63,8 @@
       "heygenSceneIndex": 1,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師。雷霆隊後衛米契爾左膝，前十字韌帶跟內側副韌帶同時撕裂！",
-      "ttsSafeInput": "大家好，我是运动医学科程皓医师。雷霆队后卫米契尔左膝，前十字韧带跟内侧副韧带同时撕裂！",
+      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師！雷霆隊後衛米契爾左膝，前十字韌帶跟內側副韌帶同時撕裂！",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师！雷霆队后卫米契尔左膝，前十字韧带跟内侧副韧带同时撕裂！",
       "appliedRules": [
         "米契爾 -> 米契尔",
         "韌帶 -> 韧带",

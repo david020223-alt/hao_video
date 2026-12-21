@@ -3,15 +3,16 @@
   "seriesTitle": "球星傷病解密",
   "episodeTag": "EP01",
   "heroTitleWhite": "半月板",
-  "heroTitleGold": "撕裂傷",
+  "heroTitleGold": "為何那麼難好？",
   "seriesBadge": "球星傷病解密 EP01",
-  "title": "半月板為什麼這個位置這麼難好？籃球、羽球、網球、匹克球族必看！",
+  "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
   "mode": "review",
   "fps": 30,
   "presenter": {
     "nameBadge": "程皓醫師 | 運動醫學",
-    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_clinic_v3_4sports.mp4",
-    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_avatar.jpg",
+    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_warm_v4.mp4",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 18%",
     "audioSrc": "",
     "audioVolume": 1
   },
@@ -21,8 +22,8 @@
     "fadeOutSec": 2.2
   },
   "cover": {
-    "hookLine1": "膝蓋卡卡超難好？",
-    "hookLine2Gold": "半月板沒血管真相",
+    "hookLine1": "打球膝蓋又卡又痛？",
+    "hookLine2Gold": "半月板為何那麼難好？",
     "subBadge": "籃球・羽球・網球・匹克球必看",
     "athleteImageSrc": "episodes/ep01_meniscus_tear/kawhi_leonard.jpg",
     "anatomyImageSrc": "episodes/ep01_meniscus_tear/meniscus_blood_supply.jpg",
@@ -33,7 +34,7 @@
       "id": "hook_case",
       "index": "01",
       "breadcrumb": "球星傷病開場",
-      "durationSec": 9.3,
+      "durationSec": 13.0,
       "showHeader": true,
       "showPiP": true,
       "showPiPBadge": true,
@@ -42,7 +43,7 @@
         "items": [
           {
             "name": "Kawhi Leonard",
-            "meta": "2023 右膝半月板",
+            "meta": "再度膝傷休戰",
             "imageSrc": "episodes/ep01_meniscus_tear/kawhi_leonard.jpg",
             "creditLine1": "Chensiyuan · CC BY-SA 4.0",
             "creditLine2": "Wikimedia Commons"
@@ -58,24 +59,29 @@
       },
       "callout": {
         "type": "headline",
-        "line1": "打球膝蓋卡卡痛？",
-        "line2Gold": "沒血管超難好！"
+        "line1": "打球膝蓋又卡又痛？",
+        "line2Gold": "半月板為何那麼難好"
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.1,
-          "text": "大家好，我是運動醫學科【程皓醫師】"
+          "endSec": 2.5,
+          "text": "最近【雷納德】又因為膝傷休戰了！"
         },
         {
-          "startSec": 3.1,
-          "endSec": 7.5,
-          "text": "NBA 球星【雷納德】跟【恩比德】\n都曾因為半月板受傷停賽"
+          "startSec": 2.5,
+          "endSec": 6.7,
+          "text": "其實他跟【恩比德】都曾栽在\n同一個麻煩的部位——【半月板】！"
         },
         {
-          "startSec": 7.5,
-          "endSec": 9.3,
-          "text": "到底【為什麼這個位置這麼難好】？"
+          "startSec": 6.7,
+          "endSec": 9.5,
+          "text": "大家好，我是運動醫學科【程皓醫師】！"
+        },
+        {
+          "startSec": 9.5,
+          "endSec": 13.0,
+          "text": "到底【為什麼半月板這個位置】\n這麼難好？"
         }
       ]
     },
@@ -83,7 +89,7 @@
       "id": "anatomy",
       "index": "02",
       "breadcrumb": "半月板解剖",
-      "durationSec": 5.5,
+      "durationSec": 7.0,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -93,8 +99,8 @@
         "disclaimer": "示意圖｜半月板俯視解剖示意，非個別球員檢查影像",
         "pins": [
           {
-            "xPct": 26,
-            "yPct": 27,
+            "xPct": 24,
+            "yPct": 28,
             "targetXPct": 30,
             "targetYPct": 42,
             "label": "內側半月板",
@@ -103,8 +109,8 @@
             "delaySec": 0.3
           },
           {
-            "xPct": 76,
-            "yPct": 22,
+            "xPct": 77,
+            "yPct": 24,
             "targetXPct": 70,
             "targetYPct": 42,
             "label": "外側半月板",
@@ -113,8 +119,8 @@
             "delaySec": 0.9
           },
           {
-            "xPct": 26,
-            "yPct": 82,
+            "xPct": 24,
+            "yPct": 83,
             "targetXPct": 32,
             "targetYPct": 66,
             "label": "常見撕裂處",
@@ -132,12 +138,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.2,
+          "endSec": 3.8,
           "text": "膝蓋裡面左右各有一個半月板\n就像車子的【避震器】"
         },
         {
-          "startSec": 3.2,
-          "endSec": 5.5,
+          "startSec": 3.8,
+          "endSec": 7.0,
           "text": "專門幫你【吸收衝擊】、保護關節軟骨"
         }
       ]
@@ -146,7 +152,7 @@
       "id": "injury_mechanism",
       "index": "03",
       "breadcrumb": "籃球・羽球・網球・匹克球怎麼傷？",
-      "durationSec": 9.4,
+      "durationSec": 9.1,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -161,9 +167,9 @@
         "type": "pills_sequence",
         "eyebrow": "籃球・羽球・網球・匹克球",
         "pills": [
-          { "label": "急停", "activateAtSec": 5.0 },
+          { "label": "急停", "activateAtSec": 5.1 },
           { "label": "跨步變向", "activateAtSec": 5.9 },
-          { "label": "膝蓋一扭", "activateAtSec": 7.0 }
+          { "label": "膝蓋一扭", "activateAtSec": 7.1 }
         ]
       },
       "subtitles": [
@@ -174,7 +180,7 @@
         },
         {
           "startSec": 4.9,
-          "endSec": 9.4,
+          "endSec": 9.1,
           "text": "只要【急停、跨步變向】加上膝蓋一扭\n就很容易把半月板扯裂"
         }
       ]
@@ -183,7 +189,7 @@
       "id": "blood_supply",
       "index": "04",
       "breadcrumb": "為什麼這麼難好？",
-      "durationSec": 6.7,
+      "durationSec": 7.1,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -193,8 +199,8 @@
         "disclaimer": "示意圖 | 半月板紅白區血流分布示意，非個別檢查影像",
         "pins": [
           {
-            "xPct": 20,
-            "yPct": 76,
+            "xPct": 21,
+            "yPct": 78,
             "targetXPct": 33,
             "targetYPct": 62,
             "label": "外緣紅區",
@@ -203,8 +209,8 @@
             "delaySec": 0.4
           },
           {
-            "xPct": 77,
-            "yPct": 64,
+            "xPct": 75,
+            "yPct": 62,
             "targetXPct": 40,
             "targetYPct": 55,
             "label": "內圈白區",
@@ -222,12 +228,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.6,
+          "endSec": 3.2,
           "text": "它難好是因為只有外圈【紅區】有血流"
         },
         {
-          "startSec": 2.6,
-          "endSec": 6.7,
+          "startSec": 3.2,
+          "endSec": 7.1,
           "text": "裡面這圈【白區】幾乎沒血管\n裂在裡面自然很難自己長回來"
         }
       ]
@@ -236,7 +242,7 @@
       "id": "treatment_strength",
       "index": "05",
       "breadcrumb": "治療一 | 肌力分擔壓力",
-      "durationSec": 5.3,
+      "durationSec": 5.7,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -254,19 +260,19 @@
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "股四頭肌", "activateAtSec": 1.7 },
-          { "label": "臀部練穩", "activateAtSec": 2.7 }
+          { "label": "股四頭肌", "activateAtSec": 1.9 },
+          { "label": "臀部練穩", "activateAtSec": 3.1 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 1.7,
+          "endSec": 1.9,
           "text": "不過受傷【不一定要開刀】！"
         },
         {
-          "startSec": 1.7,
-          "endSec": 5.3,
+          "startSec": 1.9,
+          "endSec": 5.7,
           "text": "先把【大腿前側跟臀部】練穩\n就能幫膝蓋分擔很多壓力"
         }
       ]
@@ -275,7 +281,7 @@
       "id": "treatment_injection",
       "index": "06",
       "breadcrumb": "治療二 | 增生及再生注射",
-      "durationSec": 12.9,
+      "durationSec": 12.3,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -295,23 +301,23 @@
         "eyebrow": "注射輔助修復",
         "pills": [
           { "label": "輔助治療", "activateAtSec": 0.6 },
-          { "label": "因人而異", "activateAtSec": 8.1 }
+          { "label": "因人而異", "activateAtSec": 8.0 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.9,
+          "endSec": 2.5,
           "text": "保守治療也能搭配【注射輔助】修復"
         },
         {
-          "startSec": 2.9,
-          "endSec": 8.1,
+          "startSec": 2.5,
+          "endSec": 8.0,
           "text": "像是【高濃度葡萄糖、PRP】注射治療\n或是【自體骨髓注射治療】"
         },
         {
-          "startSec": 8.1,
-          "endSec": 12.9,
+          "startSec": 8.0,
+          "endSec": 12.3,
           "text": "但【不是每種裂法】都能靠打針長好\n還是要讓醫師評估狀況"
         }
       ]
@@ -320,7 +326,7 @@
       "id": "treatment_surgery",
       "index": "07",
       "breadcrumb": "治療三 | 必要時手術",
-      "durationSec": 5.6,
+      "durationSec": 6.1,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -329,8 +335,9 @@
         "heading": "治療三 | 必要時手術",
         "statusBadge": "畫面素材待補 (審閱版佔位)",
         "bullets": [
-          "經醫師審閱之半月板縫合示意",
-          "目標盡量保留原生半月板組織"
+          "關節鏡微創半月板修補／縫合",
+          "目標盡量保留原生半月板組織",
+          "膝蓋反覆卡住、伸不直須評估"
         ],
         "complianceNote": "保持審閱原圖；不由動畫模型生成穿刺或縫線細節。"
       },
@@ -342,12 +349,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.1,
+          "endSec": 2.4,
           "text": "如果膝蓋已經會【卡住、伸不直】"
         },
         {
-          "startSec": 2.1,
-          "endSec": 5.6,
+          "startSec": 2.4,
+          "endSec": 6.1,
           "text": "就得跟醫師討論【手術】\n而且會盡量幫你保留半月板"
         }
       ]
@@ -356,7 +363,7 @@
       "id": "summary_return",
       "index": "08",
       "breadcrumb": "總結 | 重返球場",
-      "durationSec": 8.6,
+      "durationSec": 12.0,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -369,25 +376,25 @@
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "找對診斷", "activateAtSec": 2.4 },
-          { "label": "好好復健", "activateAtSec": 3.3 },
-          { "label": "重返球場", "activateAtSec": 4.1 }
+          { "label": "找對診斷", "activateAtSec": 3.3 },
+          { "label": "好好復健", "activateAtSec": 4.5 },
+          { "label": "重返球場", "activateAtSec": 5.9 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.4,
+          "endSec": 3.2,
           "text": "半月板受傷【不代表不能再打球】"
         },
         {
-          "startSec": 2.4,
-          "endSec": 5.1,
+          "startSec": 3.2,
+          "endSec": 7.4,
           "text": "【找對診斷、好好復健】，還是能回場上！"
         },
         {
-          "startSec": 5.1,
-          "endSec": 8.6,
+          "startSec": 7.4,
+          "endSec": 12.0,
           "text": "你打球【膝蓋卡過嗎】？\n留言告訴程皓醫師！"
         }
       ]

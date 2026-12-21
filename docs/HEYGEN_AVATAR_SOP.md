@@ -1,60 +1,62 @@
-# HeyGen 虛擬主播與台灣口音聲音複製 SOP
+# HeyGen 虛擬主播與親切自然表情調校 SOP（`hao_video` v2 標準）
 
-本指南說明如何利用既有的醫師實拍衛教影片素材，建立高品質的 **數位分身（Digital Twin）虛擬主播** 與 **自然台灣口音聲音模型**，並無縫匯入 `hao_video` 的右下角 PiP（畫中畫）槽位。
-
----
-
-## 一、 訓練素材準備（以程皓醫師實拍影片為例）
-
-建議從清晰的正面棚拍、佩戴領夾麥克風（如 RODE 無線麥）的白袍衛教片中，挑選 **2～3 分鐘** 最穩定的片段：
-
-1. **影像條件**：
-   - 正面半身構圖、光線均勻、白袍領口與背景乾淨不晃動。
-   - 裁切掉過場 B-roll 與全螢幕字卡，只保留連續講話的畫面，並保留 2–3 秒自然微笑與閉嘴停頓（供 HeyGen 學習靜止姿態）。
-   - 解析度建議 1080p、25/30fps、H.264 MP4。
-2. **純人聲訓練音檔（給聲音複製用）**：
-   - 使用 FFmpeg 擷取高音質單聲道人聲（無背景音樂）：
-     ```bash
-     ffmpeg -i raw_doctor_clip.mp4 -vn -ac 1 -ar 48000 -c:a pcm_s16le doctor_voice_clean.wav
-     ```
-   - 若原始影片含背景音樂，先以人聲分離工具去背景音樂後再上傳訓練。
+本文件整合實戰驗證成果，教你如何在 **HeyGen Creator（Avatar 6 + Starfish）** 產出「**自然微笑、親切不嚴肅、半身小臉置中、嘴型克制自然、零發音誤讀**」的程皓醫師診間主播影片，並同時附帶**不續訂 HeyGen 的零月費替代方案**。
 
 ---
 
-## 二、 推薦工具組合（品質 × 台灣口音最佳化）
+## 一、基準照片構圖黃金標準（參照 `Uf2xL9hfB04` 半身比例）
 
-| 階段 | 推薦工具 | 說明 |
-| :--- | :--- | :--- |
-| **1. 聲音複製與配音** | **ElevenLabs**（最高擬真度）或 **Fish Audio**（台灣中文腔調極自然、性價比高） | 匯入 `episodes/<ep>/narration_script.md` 的口播稿產出 `narration.mp3`。若想一站式省事，也可直接使用 HeyGen 內建聲音複製。 |
-| **2. 虛擬主播對嘴生成** | **HeyGen（Avatar IV / Custom Digital Twin）** | 建立「程皓醫師白袍專屬分身」，上傳上述配音檔（Audio-driven 模式）或直接貼上繁體中文腳本，輸出 `1080p` 乾淨主播影片 `dr_hao_presenter.mp4`。 |
-| **3. 醫療專有名詞發音校正** | 腳本前處理 | 英文縮寫與球星姓名建議加空格或音譯微調（例如：`A C L`、`M C L`、`A-J 米契爾`），避免連讀糊掉。 |
-
----
-
-## 三、 一鍵整合進 `hao_video`（Remotion）
-
-1. 將 HeyGen 產出的主播影片放到對應集數的靜態素材資料夾：
-   ```text
-   public/episodes/ep02_ajay_mitchell_acl/dr_hao_presenter.mp4
-   ```
-2. 打開 `episodes/ep02_ajay_mitchell_acl/episode.json`，更新 `presenter` 欄位：
-   ```json
-   "presenter": {
-     "nameBadge": "程皓醫師 | 運動醫學",
-     "videoSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_presenter.mp4",
-     "audioSrc": "",
-     "audioVolume": 1
-   }
-   ```
-   > **提示**：若 `dr_hao_presenter.mp4` 本身已包含最終語音，將 `audioSrc` 留空即可（Remotion 的 `<OffthreadVideo>` 會自動播放主播音軌）；若希望獨立混音或加背景輕音樂，則把獨立旁白路徑填在 `audioSrc`。
-3. 依據實際配音的段落秒數，微調 `episode.json` 中各 `scenes[i].durationSec` 與 `subtitles` 時間戳，即可執行：
-   ```bash
-   npm run render:ep02
-   ```
+要讓生成結果親切自然、臉不會太大也不會偏邊，**底圖決定了 70% 的成敗**：
+1. **比例**：直式 **`3:4`**（如 `1024×1365`），完美對應 `PresenterPiP`（`276×358`）。
+2. **臉部大小與置中**：
+   - 頭頂保留 **12–14%** 乾淨淺色診間牆面留白（避免切髮）。
+   - 臉部水平絕對置中（`x = 50%`），臉部高度佔整張圖約 **26–32%**（不要過近大頭貼）。
+   - 完整露出**雙肩、白袍領口、條紋襯衫 2–3 顆鈕扣與黑色 RØDE 無線領夾麥**，呈現專業穩重的醫師半身感。
+3. **表情基線**：底圖本身須帶有**溫和自然微笑與明亮柔和眼神**（切勿拿嚴肅面無表情的證件照當底圖，否則 AI 很難憑空笑得自然）。
 
 ---
 
-## 四、 替代方案與開源擴充
+## 二、HeyGen AI Studio 親切語氣與自然微笑設定（核心秘訣）
 
-- **實拍混合模式**：若醫師有時間親自口播，直接把手機/相機直錄的 60 秒口播放進 `presenter.videoSrc`，無須任何改動即可套用整套專業簡報動畫與字幕。
-- **其他雲端對嘴備案**：Kling AI Avatar、OmniHuman、Hedra 產出的 MP4 皆可直接透過同一個 `presenter.videoSrc` 欄位接入。
+### 1. 語氣親切調校（實測 3 組 HeyGen 引擎 A/B 聽審結論）
+我們於 EP01 實測了 3 種免費試聽路徑（0 算圖點數），實聽結論如下：
+- **首選冠軍：`Dr. Cheng Hao Clinic` ＋ `Starfish`（`Chinese` / `原始口音` / `1.0x`）**：100% 保留程皓醫師道地台灣口音、自然節奏與高發音準確度；**開場打招呼請使用驚嘆號 `！`（如 `大家好，我是運動醫學科程皓醫師！`）**，實測能徹底消除句點 `。` 偶發的尾音怪異上揚，讓語氣平順親切。
+- **避坑 1（`Taiwanese Mandarin` 口音）**：HeyGen 切換 `Taiwanese Mandarin` 時會強制從 `Starfish` 跳成 `Mockingbird` 引擎，實測語速變慢（6.0s → 7.8s）且句間換氣聲過重，**不建議切換**。
+- **避坑 2（`遞送 → 直接語音 Voice Director`）**：會強制切離 `Starfish` 改用 `HeyGen Voice` 並限定預設情緒晶片（如 `Warm`），雖語氣較輕快，但會微幅改變程皓醫師原聲線與台灣腔。
+- **短句防降速原則**：單一 Scene 控制在 **1–2 句（35 字以內）**，避免 Starfish 長段降速斷續。
+
+### 2. 臉部微表情設定（仿 `Uf2xL9hfB04` 親切自然微動作，絕不張大嘴！）
+> **關鍵平衡**：過去選 `冷靜 (Calm)` 讓臉偏嚴肅；開啟 `更具表情的動作` 又會讓嘴巴開合太誇張。實測最像 `Uf2xL9hfB04` 的黃金配方如下：
+
+- **動作引擎**：**`標準 (Avatar 6)`**（`快速 Beta = OFF`）
+- **`更具表情的動作`（Expressive Motion）**：維持 **`OFF`**（鎖定自然克制的嘴型開合幅度）
+- **分段客製動作提示詞（`進階設定 → 套用自訂動作`）**：
+  - **Scene 1（開場打招呼／時事鉤子 — 最親切吸睛）**：
+    > `Warm, genuinely smiling friendly doctor greeting the viewer with kind smiling eyes, gently lifted cheeks, natural welcoming 5-degree head tilts, soft reassuring nod, relaxed shoulders, and restrained realistic mouth opening.`
+  - **Scene 2–end（專業醫學解說 — 仿 `Uf2xL9hfB04` 自然微表情）**：
+    > `Approachable warm doctor maintaining a subtle gentle smile and friendly eye contact, lively natural 5-degree head tilts, subtle expressive eyebrow raises on key points, relaxed posture, natural blinks, and restrained realistic mouth opening.`
+
+---
+
+## 三、在 `hao_video` 中的置中與微調參數
+
+在 `episodes/<ep>/episode.json` 的 `presenter` 區塊即可一鍵微調頭像居中與臉部縮放，無須修改 React 元件：
+```json
+"presenter": {
+  "nameBadge": "程皓醫師 | 運動醫學",
+  "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_warm.mp4",
+  "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+  "objectPosition": "50% 15%",
+  "scale": 1.0
+}
+```
+- `tokens.ts` 已將 `pipRight` 設為 `228px`、`pipWidth × pipHeight` 設為 `276×368`（3:4 半身比例，避開 YouTube Shorts 右側互動欄同時更靠近畫面中心），搭配 `objectPosition: "50% 18%"`。
+
+---
+
+## 四、音訊先行零浪費原則與免月費替代方案
+
+1. **零點數開場接軌工法**：若某集僅開場「大家好，我是運動醫學科程皓醫師」語氣上揚，可直接用 FFmpeg `xfade` + `acrossfade`（`0.12s`）把驗證過最順暢的開場 3 秒接軌至該集影片，**花費 0 點數**！
+2. **未來不續訂 HeyGen 替代矩陣**：
+   - **0 元最自然**：手機架桌上＋RØDE 領夾麥 60 秒直接實拍，丟進 `hao_video` 一鍵自動合成。
+   - **免月費按次計費（約 NT\$10–20／支）**：Fish Audio / ElevenLabs（中文配音）＋ fal.ai / Replicate（LivePortrait / MuseTalk / Sync.so 純對嘴）。

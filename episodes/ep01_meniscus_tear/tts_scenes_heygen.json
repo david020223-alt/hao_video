@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
-  "title": "半月板為什麼這個位置這麼難好？籃球、羽球、網球、匹克球族必看！",
-  "generatedAt": "2026-12-21T01:41:16.069Z",
+  "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
+  "generatedAt": "2026-12-21T06:58:09.250Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -32,21 +32,21 @@
     },
     {
       "term": "ACL",
-      "displayZh": "ACL",
-      "ttsReplacement": "A-C-L",
-      "heygenPronunciation": "A-C-L",
+      "displayZh": "前十字韌帶",
+      "ttsReplacement": "前十字韧带",
+      "heygenPronunciation": "前十字韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時語速過快",
-      "verifiedFix": "使用連字號拆音節 A-C-L（或空格 A C L）"
+      "observedError": "台灣國語口播中夾雜英文 ACL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「前十字韧带」，流暢親切且零英文字母黏連"
     },
     {
       "term": "MCL",
-      "displayZh": "MCL",
-      "ttsReplacement": "M-C-L",
-      "heygenPronunciation": "M-C-L",
+      "displayZh": "內側副韌帶",
+      "ttsReplacement": "内侧副韧带",
+      "heygenPronunciation": "内侧副韧带",
       "category": "medical_acronym",
-      "observedError": "未拆音節時與前字黏連",
-      "verifiedFix": "使用連字號拆音節 M-C-L"
+      "observedError": "台灣國語口播中夾雜英文 MCL 容易顯得生硬不自然",
+      "verifiedFix": "口播全面改用自然台灣中文「内侧副韧带」，最貼近診間真實衛教口吻"
     },
     {
       "term": "PRP",
@@ -63,16 +63,16 @@
       "heygenSceneIndex": 1,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師。NBA 球星雷納德跟恩比德，都曾因為半月板受傷停賽。",
-      "ttsSafeInput": "大家好，我是运动医学科程皓医师。NBA 球星雷纳德跟恩比德，都曾因为半月板受伤停赛。",
+      "traditionalSubtitleRef": "最近雷納德又因為膝傷休戰了！其實他跟恩比德都曾栽在，同一個麻煩的部位——半月板！",
+      "ttsSafeInput": "最近雷纳德又因为膝伤休战了！其实他跟恩比德都曾栽在，同一个麻煩的部位——半月板！",
       "appliedRules": []
     },
     {
       "heygenSceneIndex": 2,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "到底為什麼這個位置這麼難好？",
-      "ttsSafeInput": "到底为什么这个位置这么难好？",
+      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師！到底為什麼半月板這個位置，這麼難好？",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师！到底为什么半月板这个位置，这么难好？",
       "appliedRules": []
     },
     {
