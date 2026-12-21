@@ -14,9 +14,13 @@ import { TOKENS } from '../../theme/tokens';
 
 interface DualComparisonProps {
   items: [DualPortraitItem, DualPortraitItem];
+  instantEntry?: boolean;
 }
 
-export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => {
+export const DualComparisonCard: React.FC<DualComparisonProps> = ({
+  items,
+  instantEntry = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -34,12 +38,14 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({ items }) => 
     >
       {items.map((item, idx) => {
         const delay = idx * 5;
-        const enter = spring({
-          frame: Math.max(0, frame - delay),
-          fps,
-          config: { damping: 18, stiffness: 150 },
-          durationInFrames: 20,
-        });
+        const enter = instantEntry
+          ? 1
+          : spring({
+              frame: Math.max(0, frame - delay),
+              fps,
+              config: { damping: 18, stiffness: 150 },
+              durationInFrames: 20,
+            });
         const imgScale = interpolate(frame, [0, 260], [1.02, 1.08], {
           extrapolateRight: 'clamp',
         });
@@ -187,6 +193,7 @@ interface CaseSpotlightCardProps {
   caseSubtitle: string;
   facts: CaseFactItem[];
   footerNote: string;
+  instantEntry?: boolean;
 }
 
 /**
@@ -203,22 +210,27 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
   caseSubtitle,
   facts,
   footerNote,
+  instantEntry = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const leftEnter = spring({
-    frame,
-    fps,
-    config: { damping: 18, stiffness: 150 },
-    durationInFrames: 20,
-  });
-  const rightEnter = spring({
-    frame: Math.max(0, frame - 5),
-    fps,
-    config: { damping: 18, stiffness: 150 },
-    durationInFrames: 22,
-  });
+  const leftEnter = instantEntry
+    ? 1
+    : spring({
+        frame,
+        fps,
+        config: { damping: 18, stiffness: 150 },
+        durationInFrames: 20,
+      });
+  const rightEnter = instantEntry
+    ? 1
+    : spring({
+        frame: Math.max(0, frame - 5),
+        fps,
+        config: { damping: 18, stiffness: 150 },
+        durationInFrames: 22,
+      });
 
   const imgScale = interpolate(frame, [0, 420], [1.02, 1.08], {
     extrapolateRight: 'clamp',

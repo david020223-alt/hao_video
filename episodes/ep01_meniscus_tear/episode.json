@@ -5,15 +5,28 @@
   "heroTitleWhite": "半月板",
   "heroTitleGold": "撕裂傷",
   "seriesBadge": "球星傷病解密 EP01",
-  "title": "半月板為什麼這個位置這麼難好？籃球與羽球族必看！",
+  "title": "半月板為什麼這個位置這麼難好？籃球、羽球、網球、匹克球族必看！",
   "mode": "review",
   "fps": 30,
   "presenter": {
     "nameBadge": "程皓醫師 | 運動醫學",
-    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_clinic_v2.mp4",
+    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_clinic_v3_4sports.mp4",
     "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_avatar.jpg",
     "audioSrc": "",
     "audioVolume": 1
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.085,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "膝蓋卡卡超難好？",
+    "hookLine2Gold": "半月板沒血管真相",
+    "subBadge": "籃球・羽球・網球・匹克球必看",
+    "athleteImageSrc": "episodes/ep01_meniscus_tear/kawhi_leonard.jpg",
+    "anatomyImageSrc": "episodes/ep01_meniscus_tear/meniscus_blood_supply.jpg",
+    "athleteObjectPosition": "50% 14%"
   },
   "scenes": [
     {
@@ -31,30 +44,26 @@
             "name": "Kawhi Leonard",
             "meta": "2023 右膝半月板",
             "imageSrc": "episodes/ep01_meniscus_tear/kawhi_leonard.jpg",
-            "videoSrc": "episodes/ep01_meniscus_tear/google_flow_freethrow.mp4",
-            "topBadge": "AI 罰球動態示意",
-            "creditLine1": "AI 動態示意 · 匿名球員",
-            "creditLine2": "非球星本人或轉播畫面"
+            "creditLine1": "Chensiyuan · CC BY-SA 4.0",
+            "creditLine2": "Wikimedia Commons"
           },
           {
             "name": "Joel Embiid",
             "meta": "2024 左膝外側",
             "imageSrc": "episodes/ep01_meniscus_tear/joel_embiid.jpg",
-            "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_game_action.mp4",
-            "topBadge": "AI 切入動態示意",
-            "creditLine1": "AI 動態示意 · 匿名球員",
-            "creditLine2": "非球星本人或轉播畫面"
+            "creditLine1": "All-Pro Reels · CC BY-SA 2.0",
+            "creditLine2": "Wikimedia Commons"
           }
         ]
       },
       "callout": {
         "type": "headline",
-        "line1": "半月板撕裂",
-        "line2Gold": "為什麼這位置難好？"
+        "line1": "打球膝蓋卡卡痛？",
+        "line2Gold": "沒血管超難好！"
       },
       "subtitles": [
         {
-          "startSec": 0.2,
+          "startSec": 0.0,
           "endSec": 3.1,
           "text": "大家好，我是運動醫學科【程皓醫師】"
         },
@@ -81,7 +90,7 @@
         "type": "anatomy",
         "imageSrc": "episodes/ep01_meniscus_tear/meniscus_anatomy.jpg",
         "topBadge": "解剖示意",
-        "disclaimer": "示意圖 | AI 生成半月板俯視解剖示意，非個別球員檢查影像",
+        "disclaimer": "示意圖｜半月板俯視解剖示意，非個別球員檢查影像",
         "pins": [
           {
             "xPct": 26,
@@ -136,36 +145,36 @@
     {
       "id": "injury_mechanism",
       "index": "03",
-      "breadcrumb": "籃球與羽球怎麼傷？",
-      "durationSec": 8.1,
+      "breadcrumb": "籃球・羽球・網球・匹克球怎麼傷？",
+      "durationSec": 9.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
         "type": "video_stage",
-        "topBadge": "羽球＋籃球示意",
+        "topBadge": "球類急停動作示意",
         "videoSrc": "episodes/ep01_meniscus_tear/google_flow_badminton.mp4",
         "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_drive_cut.jpg",
         "stepTag": "急停跨步・膝蓋扭轉",
-        "disclaimer": "示意動畫 | AI 生成動態，匿名運動員，非真實受傷畫面"
+        "disclaimer": "動作示意｜籃球、羽球、網球、匹克球急停扭轉機制"
       },
       "callout": {
         "type": "pills_sequence",
-        "eyebrow": "籃球・羽球高風險",
+        "eyebrow": "籃球・羽球・網球・匹克球",
         "pills": [
-          { "label": "急停", "activateAtSec": 3.8 },
-          { "label": "跨步變向", "activateAtSec": 4.6 },
-          { "label": "膝蓋一扭", "activateAtSec": 5.8 }
+          { "label": "急停", "activateAtSec": 5.0 },
+          { "label": "跨步變向", "activateAtSec": 5.9 },
+          { "label": "膝蓋一扭", "activateAtSec": 7.0 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.8,
-          "text": "不管打籃球還是【羽球運動員】\n都超容易遇到半月板問題！"
+          "endSec": 4.9,
+          "text": "不管打籃球，還是【羽球、網球、匹克球】\n都超容易遇到半月板問題！"
         },
         {
-          "startSec": 3.8,
-          "endSec": 8.1,
+          "startSec": 4.9,
+          "endSec": 9.4,
           "text": "只要【急停、跨步變向】加上膝蓋一扭\n就很容易把半月板扯裂"
         }
       ]
@@ -323,7 +332,7 @@
           "經醫師審閱之半月板縫合示意",
           "目標盡量保留原生半月板組織"
         ],
-        "complianceNote": "保持審閱原圖；不由 AI 影片模型生成穿刺或縫線細節。"
+        "complianceNote": "保持審閱原圖；不由動畫模型生成穿刺或縫線細節。"
       },
       "callout": {
         "type": "headline",
@@ -352,10 +361,10 @@
       "showPiP": true,
       "stage": {
         "type": "video_stage",
-        "topBadge": "示意動畫",
+        "topBadge": "重返球場",
         "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_return.mp4",
         "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
-        "disclaimer": "示意動畫 | AI 生成動態，匿名球員，非球星本人"
+        "disclaimer": "復健示意｜正確診斷與階段復健目標"
       },
       "callout": {
         "type": "formula",

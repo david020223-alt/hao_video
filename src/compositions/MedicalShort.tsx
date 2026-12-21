@@ -43,7 +43,7 @@ const RetentionProgressBar: React.FC<{ totalFrames: number }> = ({
     <div
       style={{
         position: 'absolute',
-        top: TOKENS.layout.subtitleTop + 142,
+        top: TOKENS.layout.subtitleTop + 136,
         left: TOKENS.layout.paddingLeft,
         width: TOKENS.layout.contentWidth,
         height: 5,
@@ -72,11 +72,16 @@ const SceneContent: React.FC<{
 }> = ({ scene, mode }) => {
   const frame = useCurrentFrame();
 
-  // Gentle incoming fade ONLY (no dark dips between scenes -> ZERO flicker!)
-  const enterOpacity = interpolate(frame, [0, 6], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const isHookScene = scene.index === '01';
+
+  // Scene 01 opens at full opacity on Frame 0 so auto-picked Shorts/Reels thumbnails are never blank;
+  // Scenes 02+ use a crisp gentle incoming fade with zero dark dips.
+  const enterOpacity = isHookScene
+    ? 1
+    : interpolate(frame, [0, 5], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   if (scene.stage.type === 'outro') {
     return (
@@ -113,7 +118,7 @@ const SceneContent: React.FC<{
         }}
       >
         {scene.stage.type === 'dual_comparison' && (
-          <DualComparisonCard items={scene.stage.items} />
+          <DualComparisonCard items={scene.stage.items} instantEntry={isHookScene} />
         )}
         {scene.stage.type === 'case_spotlight' && (
           <CaseSpotlightCard
@@ -125,6 +130,7 @@ const SceneContent: React.FC<{
             caseSubtitle={scene.stage.caseSubtitle}
             facts={scene.stage.facts}
             footerNote={scene.stage.footerNote}
+            instantEntry={isHookScene}
           />
         )}
         {scene.stage.type === 'anatomy' && (
@@ -158,7 +164,7 @@ const SceneContent: React.FC<{
         )}
       </div>
 
-      <CalloutZone callout={scene.callout} hasPiP={showPiP} />
+      <CalloutZone callout={scene.callout} hasPiP={showPiP} instantEntry={isHookScene} />
 
       <SubtitleBar subtitles={scene.subtitles} />
     </AbsoluteFill>
@@ -189,9 +195,37 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
   const heroTitleWhite = episode.heroTitleWhite ?? episode.title.slice(0, 4);
   const heroTitleGold = episode.heroTitleGold ?? '解析';
 
+  const totalFrames = cursorFrame;
+  const bedConfig = episode.audioBed;
+  const bedEnabled = !bedConfig?.disabled;
+  const bedSrc = bedConfig?.src || 'audio/hao_clinical_calm_bed.mp3';
+  const bedBaseVolume = bedConfig?.volume ?? 0.08;
+  const bedFadeOutFrames = Math.round((bedConfig?.fadeOutSec ?? 2.2) * episode.fps);
+
   return (
     <AbsoluteFill style={{ fontFamily }}>
       <BackgroundCanvas />
+
+      {/* Standard subtle royalty-free clinical ambient bed (-22 to -24 dB under voice) */}
+      {bedEnabled && (
+        <Audio
+          src={staticFile(bedSrc)}
+          loop
+          volume={(f) => {
+            const fadeIn = interpolate(f, [0, 15], [0.4, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            const fadeOut = interpolate(
+              f,
+              [Math.max(0, totalFrames - bedFadeOutFrames), totalFrames],
+              [1, 0],
+              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+            );
+            return bedBaseVolume * fadeIn * fadeOut;
+          }}
+        />
+      )}
 
       {episode.presenter.audioSrc && (
         <Audio

@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
-  "title": "半月板為什麼這個位置這麼難好？籃球與羽球族必看！",
-  "generatedAt": "2026-12-20T23:24:18.843Z",
+  "title": "半月板為什麼這個位置這麼難好？籃球、羽球、網球、匹克球族必看！",
+  "generatedAt": "2026-12-21T01:41:16.069Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -88,12 +88,10 @@
     {
       "heygenSceneIndex": 4,
       "episodeSceneId": "injury_mechanism",
-      "chapter": "03 | 籃球與羽球怎麼傷？",
-      "traditionalSubtitleRef": "不管打籃球還是羽球運動員，都超容易遇到半月板問題！只要急停、跨步變向加上膝蓋一扭，就很容易把半月板扯裂。",
-      "ttsSafeInput": "不管打篮球还是羽球运动元，都超容易遇到半月板问题！只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
-      "appliedRules": [
-        "運動員 -> 运动元"
-      ]
+      "chapter": "03 | 籃球・羽球・網球・匹克球怎麼傷？",
+      "traditionalSubtitleRef": "不管打籃球，還是羽球、網球、匹克球，都超容易遇到半月板問題！只要急停、跨步變向加上膝蓋一扭，就很容易把半月板扯裂。",
+      "ttsSafeInput": "不管打篮球，还是羽球、網球、匹克球，都超容易遇到半月板问题！只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 5,

@@ -57,14 +57,14 @@ export const TOKENS = {
 
     // Vertical layout bands (1920px height)
     headerTop: 168,
-    breadcrumbTop: 378,
-    stageTop: 426,
-    stageHeight: 506,
-    middleZoneTop: 1044,
-    middleZoneHeight: 268,
-    pipWidth: 356,
-    pipHeight: 268,
-    subtitleTop: 1344,
+    breadcrumbTop: 374,
+    stageTop: 420,
+    stageHeight: 492,
+    middleZoneTop: 974,
+    middleZoneHeight: 358,
+    pipWidth: 276,
+    pipHeight: 358,
+    subtitleTop: 1354,
     bottomSafeZone: 420,
   },
   radii: {

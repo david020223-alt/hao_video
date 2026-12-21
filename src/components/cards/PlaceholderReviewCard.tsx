@@ -79,57 +79,57 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
           flex: 1,
           borderRadius: TOKENS.radii.innerCard,
           border: `2px dashed ${TOKENS.colors.cardDashedBorder}`,
-          padding: '26px 34px',
+          padding: '22px 30px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
         }}
       >
         <div>
-          {/* Top row: Big yellow index + heading side-by-side so it fits 544px stage cleanly */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <div
-              style={{
-                fontSize: 72,
-                fontWeight: 900,
-                color: TOKENS.colors.goldPrimary,
-                lineHeight: 1.0,
-              }}
-            >
-              {indexLabel}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {/* Clean large title + review status pill (no redundant 05/06/07 index number) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div
                 style={{
-                  fontSize: 34,
+                  width: 8,
+                  height: 44,
+                  borderRadius: 999,
+                  backgroundColor: TOKENS.colors.goldPrimary,
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  fontSize: 42,
                   fontWeight: 900,
-                  color: TOKENS.colors.textPrimary,
-                  lineHeight: 1.2,
+                  color: TOKENS.colors.goldPrimary,
+                  lineHeight: 1.16,
                 }}
               >
                 {heading}
               </div>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignSelf: 'flex-start',
-                  padding: '5px 18px',
-                  borderRadius: TOKENS.radii.pill,
-                  backgroundColor: TOKENS.colors.olivePillBg,
-                  border: `1.5px solid ${TOKENS.colors.olivePillBorder}`,
-                  color: TOKENS.colors.goldPrimary,
-                  fontSize: 20,
-                  fontWeight: 800,
-                }}
-              >
-                {statusBadge}
-              </div>
+            </div>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignSelf: 'flex-start',
+                marginLeft: 22,
+                padding: '4px 16px',
+                borderRadius: TOKENS.radii.pill,
+                backgroundColor: TOKENS.colors.olivePillBg,
+                border: `1.5px solid ${TOKENS.colors.olivePillBorder}`,
+                color: TOKENS.colors.goldPrimary,
+                fontSize: 20,
+                fontWeight: 800,
+              }}
+            >
+              {statusBadge}
             </div>
           </div>
 
           <div
             style={{
-              marginTop: 20,
+              marginTop: 22,
               paddingLeft: 4,
               listStyle: 'none',
               display: 'flex',
@@ -151,14 +151,14 @@ export const PlaceholderReviewCard: React.FC<PlaceholderReviewCardProps> = ({
                     opacity: itemFade,
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: 12,
-                    fontSize: 31,
+                    gap: 14,
+                    fontSize: 36,
                     fontWeight: 900,
                     color: TOKENS.colors.textPrimary,
-                    lineHeight: 1.32,
+                    lineHeight: 1.3,
                   }}
                 >
-                  <span style={{ color: TOKENS.colors.goldPrimary, fontSize: 30 }}>•</span>
+                  <span style={{ color: TOKENS.colors.goldPrimary, fontSize: 36 }}>•</span>
                   <span>{bullet}</span>
                 </div>
               );

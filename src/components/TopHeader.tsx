@@ -106,20 +106,20 @@ interface SectionBreadcrumbProps {
 }
 
 /**
- * Compact per-scene chapter indicator tucked cleanly between the hero title and main stage.
+ * Compact per-scene chapter indicator tucked cleanly between the hero title and main stage
+ * (clean bright-yellow accent bar + title, without redundant 02..08 numbering).
  */
 export const SectionBreadcrumb: React.FC<SectionBreadcrumbProps> = ({
-  index,
   breadcrumb,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  if (!index || !breadcrumb) {
+  if (!breadcrumb) {
     return null;
   }
 
-  const underlineProgress = spring({
+  const barScale = spring({
     frame,
     fps,
     config: { damping: 18, stiffness: 180 },
@@ -138,12 +138,12 @@ export const SectionBreadcrumb: React.FC<SectionBreadcrumbProps> = ({
         left: TOKENS.layout.paddingLeft,
         width: TOKENS.layout.contentWidth,
         display: 'flex',
-        alignItems: 'baseline',
-        gap: 12,
+        alignItems: 'center',
+        gap: 14,
         opacity: textOpacity,
-        fontSize: 27,
-        fontWeight: 700,
-        color: TOKENS.colors.textSecondary,
+        fontSize: 30,
+        fontWeight: 800,
+        color: TOKENS.colors.textPrimary,
         letterSpacing: '0.03em',
         fontFamily: TOKENS.font.family,
         zIndex: 22,
@@ -151,30 +151,16 @@ export const SectionBreadcrumb: React.FC<SectionBreadcrumbProps> = ({
     >
       <div
         style={{
-          position: 'relative',
-          display: 'inline-flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          color: TOKENS.colors.goldPrimary,
-          fontWeight: 900,
-          paddingBottom: 5,
+          width: 6,
+          height: 28,
+          borderRadius: 999,
+          backgroundColor: TOKENS.colors.goldPrimary,
+          transform: `scaleY(${barScale})`,
+          boxShadow: '0 0 10px rgba(247, 209, 23, 0.55)',
+          flexShrink: 0,
         }}
-      >
-        <span>{index}</span>
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            height: 3,
-            width: `${Math.round(underlineProgress * 100)}%`,
-            backgroundColor: TOKENS.colors.goldPrimary,
-            borderRadius: 2,
-          }}
-        />
-      </div>
-      <span style={{ color: TOKENS.colors.goldPrimary, opacity: 0.7 }}>|</span>
-      <span style={{ color: TOKENS.colors.textPrimary }}>{breadcrumb}</span>
+      />
+      <span>{breadcrumb}</span>
     </div>
   );
 };

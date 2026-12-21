@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition } from 'remotion';
 import ep01Data from '../episodes/ep01_meniscus_tear/episode.json';
 import ep02Data from '../episodes/ep02_ajay_mitchell_acl/episode.json';
+import { EpisodeCover } from './compositions/EpisodeCover';
 import { MedicalShort } from './compositions/MedicalShort';
 import { EpisodeConfig, getTotalDurationInFrames } from './schema/episode';
 import { TOKENS } from './theme/tokens';
@@ -39,6 +40,18 @@ export const RemotionRoot: React.FC = () => {
         }}
       />
 
+      <Composition
+        id="EP01-Cover"
+        component={EpisodeCover}
+        durationInFrames={1}
+        fps={ep01.fps}
+        width={TOKENS.canvas.width}
+        height={TOKENS.canvas.height}
+        defaultProps={{
+          episode: ep01,
+        }}
+      />
+
       {/* EP02: Ajay Mitchell Left Knee ACL + MCL Tear */}
       <Composition
         id="EP02-AjayMitchell-ACL"
@@ -63,6 +76,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episode: ep02,
           modeOverride: 'review' as const,
+        }}
+      />
+
+      <Composition
+        id="EP02-Cover"
+        component={EpisodeCover}
+        durationInFrames={1}
+        fps={ep02.fps}
+        width={TOKENS.canvas.width}
+        height={TOKENS.canvas.height}
+        defaultProps={{
+          episode: ep02,
         }}
       />
     </>

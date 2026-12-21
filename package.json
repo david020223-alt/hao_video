@@ -7,11 +7,14 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "prepare:tts": "node scripts/prepare-tts.mjs",
+    "master:shorts": "node scripts/master-shorts.mjs",
     "render:ep01": "remotion render src/index.ts EP01-MeniscusTear out/ep01_meniscus_tear.mp4",
     "render:ep01:review": "remotion render src/index.ts EP01-MeniscusTear-Review out/ep01_meniscus_tear_review.mp4",
     "render:ep02": "remotion render src/index.ts EP02-AjayMitchell-ACL out/ep02_ajay_mitchell_acl.mp4",
     "render:ep02:review": "remotion render src/index.ts EP02-AjayMitchell-ACL-Review out/ep02_ajay_mitchell_acl_review.mp4",
-    "render:still": "remotion still src/index.ts EP02-AjayMitchell-ACL out/preview_cover.png --frame=30",
+    "render:still": "remotion still src/index.ts EP02-Cover out/ep02_cover_thumb.png --frame=0",
+    "render:cover:ep01": "remotion still src/index.ts EP01-Cover out/ep01_cover_thumb.png --frame=0",
+    "render:cover:ep02": "remotion still src/index.ts EP02-Cover out/ep02_cover_thumb.png --frame=0",
     "typecheck": "tsc --noEmit",
     "build:bundle": "remotion bundle src/index.ts"
   },

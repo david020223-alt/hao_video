@@ -173,6 +173,32 @@ export interface PresenterConfig {
   audioVolume?: number;
 }
 
+export interface AudioBedConfig {
+  /** Relative path inside `public/`, defaults to "audio/hao_clinical_calm_bed.mp3" */
+  src: string;
+  /** Linear gain (0-1), recommended 0.07-0.09 (~-22 to -24 dB below voice) */
+  volume?: number;
+  /** Smooth fade-out duration at the end of the Short (seconds) */
+  fadeOutSec?: number;
+  /** Set true to explicitly disable background music on an episode */
+  disabled?: boolean;
+}
+
+export interface CoverConfig {
+  /** Giant punchy 1st line inside the 1:1 IG Grid center safe zone (6-9 chars) */
+  hookLine1: string;
+  /** Giant bright-yellow 2nd line inside the 1:1 IG Grid center safe zone (6-10 chars) */
+  hookLine2Gold: string;
+  /** Short pill subtitle below headline (e.g. "籃球・羽球・網球・匹克球必看") */
+  subBadge: string;
+  /** Left visual card inside cover (real athlete photo) */
+  athleteImageSrc: string;
+  /** Right visual card inside cover (3D anatomy illustration) */
+  anatomyImageSrc: string;
+  /** Optional portrait crop focus for athlete photo */
+  athleteObjectPosition?: string;
+}
+
 export interface EpisodeConfig {
   id: string;
   /** Series title rendered in bright yellow on row 1, e.g. "球星傷病解密" */
@@ -189,6 +215,10 @@ export interface EpisodeConfig {
   mode: RenderMode;
   fps: number;
   presenter: PresenterConfig;
+  /** Soft royalty-free ambient BGM bed (-22 to -24 dB under voice); enabled by default */
+  audioBed?: AudioBedConfig;
+  /** High-CTR IG Reels / YT Shorts cover generator metadata (centered inside 1:1 grid safe box) */
+  cover?: CoverConfig;
   scenes: SceneConfig[];
 }
 

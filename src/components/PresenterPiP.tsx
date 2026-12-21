@@ -34,14 +34,14 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
       <div
         style={{
           position: 'absolute',
-          top: -48,
+          top: -44,
           whiteSpace: 'nowrap',
-          padding: '5px 20px',
+          padding: '4px 18px',
           borderRadius: TOKENS.radii.pill,
           border: `2px solid ${TOKENS.colors.goldPrimary}`,
           backgroundColor: TOKENS.colors.darkPillBg,
           color: TOKENS.colors.goldPrimary,
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: 800,
           letterSpacing: '0.04em',
           boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
@@ -50,7 +50,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
         {presenter.nameBadge}
       </div>
 
-      {/* Bright yellow-bordered rounded PiP frame (316x232) */}
+      {/* Bright yellow-bordered upright upper-body PiP frame (276x358: smaller face + full white lab coat & RØDE mic torso) */}
       <div
         style={{
           width: TOKENS.layout.pipWidth,
@@ -70,7 +70,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 6%',
+              objectPosition: '50% 0%',
             }}
           />
         ) : presenter.fallbackPortraitSrc ? (
@@ -80,7 +80,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '50% 6%',
+              objectPosition: '50% 0%',
             }}
           />
         ) : (

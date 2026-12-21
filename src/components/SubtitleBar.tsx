@@ -52,18 +52,24 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
 
   const cueLocalFrames = (currentSec - activeCue.startSec) * fps;
   const cueRemainingFrames = (activeCue.endSec - currentSec) * fps;
-  const fadeIn = interpolate(cueLocalFrames, [0, 5], [0, 1], {
+  const fadeIn =
+    activeCue.startSec === 0
+      ? 1
+      : interpolate(cueLocalFrames, [0, 2], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+  const fadeOut = interpolate(cueRemainingFrames, [0, 2], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const fadeOut = interpolate(cueRemainingFrames, [0, 4], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const translateY = interpolate(cueLocalFrames, [0, 6], [6, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const translateY =
+    activeCue.startSec === 0
+      ? 0
+      : interpolate(cueLocalFrames, [0, 3], [4, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
 
   const segments = parseHighlightedText(activeCue.text);
 
@@ -87,9 +93,9 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
     >
       <div
         style={{
-          fontSize: 40,
+          fontSize: 42,
           fontWeight: 800,
-          lineHeight: 1.38,
+          lineHeight: 1.34,
           letterSpacing: '0.02em',
           color: TOKENS.colors.textPrimary,
           textShadow: '0 4px 18px rgba(0, 0, 0, 0.85)',
