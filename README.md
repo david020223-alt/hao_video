@@ -137,5 +137,5 @@ npm run build:ep -- ep02_ajay_mitchell_acl
 ## 授權條款與肖像權聲明（License & Likeness Notice）
 
 - **程式碼授權（MIT License）**：本專案所有原始碼、Remotion 模板元件、自動化腳本與可重用提示詞範本皆以 **MIT License**（詳見 [LICENSE](LICENSE)）開源釋出。
-- **肖像權、聲音與品牌保留聲明**：專案內為展示效果而保留之**程皓醫師本人人像照片、診間參考截圖、姓名、聲音與 `drhaohao.com` 品牌標示**皆屬權利人所有，**不包含於 MIT 授權範圍內**，禁止任何未經書面同意之商業重製、AI 換臉、深偽（Deepfake）、聲音複製或醫師代言冒用。
+- **肖像權、聲音與品牌保留聲明（詳見 [NOTICE.md](NOTICE.md)）**：專案內為展示效果而保留之**程皓醫師本人人像照片、診間參考截圖、姓名、聲音與 `drhaohao.com` 品牌標示**皆屬權利人所有，**不包含於 MIT 授權範圍內**，禁止任何未經書面同意之商業重製、AI 換臉、深偽（Deepfake）、聲音複製或醫師代言冒用。
 - **第三方球星照片授權**：各集數引用之人物照片皆依 Wikimedia Commons 個別授權條款（如 CC BY 4.0 / CC BY-SA 2.0 / CC BY-SA 4.0）標註出處。
