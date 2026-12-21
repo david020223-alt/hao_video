@@ -9,6 +9,7 @@
  *   3. Leftover internal draft/AI labels ("AI 生成", "畫面素材待補", "經醫師審閱之")
  *   4. Missing Hook / Cover / Calm BGM configuration required by series standards
  *   5. Scene timeline duration vs actual presenter MP4 duration mismatch (> 0.45s)
+ *   6. Golden Standard speech-rate guard (Uf2xL9hfB04 benchmark: ~5.15 chars/sec; warns if < 3.8 chars/sec over-slow/over-enunciated)
  *
  * Usage:
  *   node scripts/validate-episode.mjs ep01_meniscus_tear
@@ -152,6 +153,23 @@ function validateEpisode(epId) {
       if (cue.endSec > sc.durationSec + 0.15) {
         warnings.push(
           `Scene "${sc.id}" subtitle ends at ${cue.endSec}s > durationSec ${sc.durationSec}s`,
+        );
+      }
+    }
+
+    // Golden Standard (Uf2xL9hfB04 ~5.15 chars/sec) speech-rate check per speaking scene
+    if (sc.stage?.type !== 'outro' && (sc.subtitles || []).length > 0 && sc.durationSec >= 4.0) {
+      const spokenChars = (sc.subtitles || [])
+        .map((c) => c.text.replace(/[【】\s，。？！、—…\-·|()（）]/g, ''))
+        .join('').length;
+      const cps = spokenChars / sc.durationSec;
+      if (cps < 3.8) {
+        warnings.push(
+          `Scene "${sc.id}" speech pace too slow (${cps.toFixed(2)} chars/sec vs Uf2xL9hfB04 golden standard ~5.15 chars/sec; risks dramatic over-enunciation — check HeyGen '！' punctuation or split/tighten scene)`,
+        );
+      } else if (cps > 6.5) {
+        warnings.push(
+          `Scene "${sc.id}" speech pace too rushed (${cps.toFixed(2)} chars/sec > 6.5)`,
         );
       }
     }

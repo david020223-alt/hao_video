@@ -64,6 +64,16 @@ function toTtsSafe(tradText) {
     simplified += glossary.charFallbacks[ch] ?? ch;
   }
 
+  // 3. Golden Standard (Uf2xL9hfB04) calm punctuation:
+  //    Replace emphatic '！' with calm '。' in HeyGen TTS input so Starfish maintains
+  //    a steady ~5.1 chars/sec professional physician cadence without over-enunciating endings.
+  //    (On-screen Traditional Chinese subtitles in episode.json keep their natural punctuation.)
+  const hadExclamation = /[！!]/.test(simplified);
+  if (hadExclamation) {
+    simplified = simplified.replace(/[！!]/g, '。').replace(/。。+/g, '。');
+    appliedRules.push('！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)');
+  }
+
   // Clean spacing around acronyms
   simplified = simplified.replace(/\s+/g, ' ').trim();
   return { ttsText: simplified, appliedRules };
@@ -116,10 +126,10 @@ fs.writeFileSync(
 const mdLines = [
   `# ${episode.seriesBadge} — HeyGen 分段配音與 AI Studio 聽審包`,
   '',
-  '> **製作鐵則（零白燒點數）**：',
-  '> 1. **先做純聲音、再聽審、最後才算醫師影片**。',
-  '> 2. **配音稿用下方簡體校正版、Remotion 字幕保持 100% 繁體**。',
-  '> 3. **每 1–2 句拆成獨立 Scene**，先在 HeyGen 免費試聽，並將導出的試聽音檔交給網頁版 **Google AI Studio（Gemini 高階多模態模型）** 逐字聽審確認零誤讀後，才按下正式算圖！',
+  '> **製作鐵則（零白燒點數 × `Uf2xL9hfB04` 黃金標準）**：',
+  '> 1. **先做純聲音、量語速（目標 `4.6–5.5 字/秒`）、再聽審、最後才算醫師影片**。',
+  '> 2. **配音稿用下方簡體平順標點版（已自動去除 `！` 防過度咬字）、Remotion 字幕保持 100% 繁體**。',
+  '> 3. **表情與儀態鎖定 `docs/GOLDEN_STANDARD_AVATAR_VOICE.md`**：專業微微笑即可、頭部保持平穩絕不晃動，優先採 Video Avatar / `對嘴同步` 模式！',
   '',
   '## 一、 HeyGen Brand Glossary（全域發音辭典設定）',
   '',

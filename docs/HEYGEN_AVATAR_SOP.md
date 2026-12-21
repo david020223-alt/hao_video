@@ -1,40 +1,38 @@
-# HeyGen 虛擬主播與親切自然表情調校 SOP（`hao_video` v2 標準）
+# HeyGen 虛擬主播與黃金標準調校 SOP（對標 `Uf2xL9hfB04`）
 
-本文件整合實戰驗證成果，教你如何在 **HeyGen Creator（Avatar 6 + Starfish）** 產出「**自然微笑、親切不嚴肅、半身小臉置中、嘴型克制自然、零發音誤讀**」的程皓醫師診間主播影片，並同時附帶**不續訂 HeyGen 的零月費替代方案**。
-
----
-
-## 一、基準照片構圖黃金標準（參照 `Uf2xL9hfB04` 半身比例）
-
-要讓生成結果親切自然、臉不會太大也不會偏邊，**底圖決定了 70% 的成敗**：
-1. **比例**：直式 **`3:4`**（如 `1024×1365`），完美對應 `PresenterPiP`（`276×358`）。
-2. **臉部大小與置中**：
-   - 頭頂保留 **12–14%** 乾淨淺色診間牆面留白（避免切髮）。
-   - 臉部水平絕對置中（`x = 50%`），臉部高度佔整張圖約 **26–32%**（不要過近大頭貼）。
-   - 完整露出**雙肩、白袍領口、條紋襯衫 2–3 顆鈕扣與黑色 RØDE 無線領夾麥**，呈現專業穩重的醫師半身感。
-3. **表情基線**：底圖本身須帶有**溫和自然微笑與明亮柔和眼神**（切勿拿嚴肅面無表情的證件照當底圖，否則 AI 很難憑空笑得自然）。
+> **最高指導原則**：請同步詳閱 [黃金標準規範（`GOLDEN_STANDARD_AVATAR_VOICE.md`）](GOLDEN_STANDARD_AVATAR_VOICE.md)。
+> 目標為「**專業、沉穩、自然輕微笑、頭部平穩不扭動、語速穩定 ~5.15 字／秒、零過度咬字、零發音誤讀**」，並嚴格控管點數不重複浪費。
 
 ---
 
-## 二、HeyGen AI Studio 親切語氣與自然微笑設定（核心秘訣）
+## 一、主播來源優先順序與基準構圖（參照 `Uf2xL9hfB04` 截圖）
 
-### 1. 語氣親切調校（實測 3 組 HeyGen 引擎 A/B 聽審結論）
-我們於 EP01 實測了 3 種免費試聽路徑（0 算圖點數），實聽結論如下：
-- **首選冠軍：`Dr. Cheng Hao Clinic` ＋ `Starfish`（`Chinese` / `原始口音` / `1.0x`）**：100% 保留程皓醫師道地台灣口音、自然節奏與高發音準確度；**開場打招呼請使用驚嘆號 `！`（如 `大家好，我是運動醫學科程皓醫師！`）**，實測能徹底消除句點 `。` 偶發的尾音怪異上揚，讓語氣平順親切。
-- **避坑 1（`Taiwanese Mandarin` 口音）**：HeyGen 切換 `Taiwanese Mandarin` 時會強制從 `Starfish` 跳成 `Mockingbird` 引擎，實測語速變慢（6.0s → 7.8s）且句間換氣聲過重，**不建議切換**。
-- **避坑 2（`遞送 → 直接語音 Voice Director`）**：會強制切離 `Starfish` 改用 `HeyGen Voice` 並限定預設情緒晶片（如 `Warm`），雖語氣較輕快，但會微幅改變程皓醫師原聲線與台灣腔。
-- **短句防降速原則**：單一 Scene 控制在 **1–2 句（35 字以內）**，避免 Starfish 長段降速斷續。
+1. **首選（最穩、零搖頭）：Video Avatar / `對嘴同步（Lip-Sync Only）`**：
+   - 使用程皓醫師診間 30 秒實拍影片（`raw_footage/dr_hao_clinic_clean_30s.mp4`）作為 Instant Video Avatar 或 `對嘴同步` 模式，直接繼承醫師本人最自然的穩重微微笑與頭部穩定度，**完全杜絕 AI 過度搖頭與浮誇表情**。
+2. **次選（靜態照 Photo Avatar）黃金底圖條件**：
+   - **比例與半身感**：直式 `3:4`（如 `1056×1370`），頭頂保留 10–12% 留白、臉部水平居中不偏邊、完整露出**雙肩、白袍領口、條紋襯衫 3 顆鈕扣與黑色 RØDE 無線領夾麥**。
+   - **表情基線**：底圖應為**專業自然、閉口或極輕微的柔和微笑**（切勿使用露齒大笑底圖，避免 Avatar 6 放大成誇張表情）。
 
-### 2. 臉部微表情設定（仿 `Uf2xL9hfB04` 親切自然微動作，絕不張大嘴！）
-> **關鍵平衡**：過去選 `冷靜 (Calm)` 讓臉偏嚴肅；開啟 `更具表情的動作` 又會讓嘴巴開合太誇張。實測最像 `Uf2xL9hfB04` 的黃金配方如下：
+---
 
-- **動作引擎**：**`標準 (Avatar 6)`**（`快速 Beta = OFF`）
-- **`更具表情的動作`（Expressive Motion）**：維持 **`OFF`**（鎖定自然克制的嘴型開合幅度）
-- **分段客製動作提示詞（`進階設定 → 套用自訂動作`）**：
-  - **Scene 1（開場打招呼／時事鉤子 — 最親切吸睛）**：
-    > `Warm, genuinely smiling friendly doctor greeting the viewer with kind smiling eyes, gently lifted cheeks, natural welcoming 5-degree head tilts, soft reassuring nod, relaxed shoulders, and restrained realistic mouth opening.`
-  - **Scene 2–end（專業醫學解說 — 仿 `Uf2xL9hfB04` 自然微表情）**：
-    > `Approachable warm doctor maintaining a subtle gentle smile and friendly eye contact, lively natural 5-degree head tilts, subtle expressive eyebrow raises on key points, relaxed posture, natural blinks, and restrained realistic mouth opening.`
+## 二、HeyGen AI Studio 語速、語氣與穩重表情設定（防踩坑鐵則）
+
+### 1. 語速與語氣黃金標準（`5.15 字／秒`，徹底防過度咬字）
+- **唯一首選引擎**：`Dr. Cheng Hao Clinic` ＋ **`Starfish`**（`Chinese` / `原始口音` / `1.0x`）。實測比對 `Mockingbird`（過慢、換氣聲重）與 `HeyGen Voice + Warm`（改變原聲線與台灣腔），`Starfish` 最能還原道地台灣醫師口吻。
+- **防過度強調與降速鐵則（關鍵！）**：
+  - 貼進 HeyGen 的配音稿**嚴禁堆疊驚嘆號 `！`**（`scripts/prepare-tts.mjs` 已自動將 `！` 轉為平順 `。`）。實測在結尾連放多個 `！` 會讓 Starfish 降速至 `3.4 字／秒` 並逐字誇張重讀！
+  - 免費試聽每幕音檔時，確認語速落在 **`4.6 – 5.5 字／秒`**（與 `Uf2xL9hfB04` 一致），**零異常慢讀或咬字誇張才准扣點算圖**。
+
+### 2. 臉部表情與頭部穩定設定（禁止豐富表情與頭晃動！）
+- **優先選項**：`動作引擎` 選擇 **`對嘴同步`**（若用 Video Avatar 實拍底片），讓身體與頭部 100% 維持醫師真實自然穩重儀態。
+- **若使用 Photo Avatar `標準 (Avatar 6)`**：
+  - **`快速 Beta`**：`OFF`
+  - **`更具表情的動作`（Expressive Motion）**：**`OFF`**
+  - **表達（Expression）**：**`冷靜`** 或 **`真誠`**（切勿選熱忱／開心）
+  - **唯一允許之 `套用自訂動作` 提示詞**（嚴格禁止加入 `head tilts`、`eyebrow raises`、`lively`、`expressive`、`nods` 等任何誘導搖頭與誇張表情字眼！）：
+    ```text
+    Composed, professional Taiwanese doctor speaking calmly with a very subtle relaxed closed-lip smile, steady stable head posture with minimal movement, natural blinks, and restrained realistic mouth opening.
+    ```
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
   "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
-  "generatedAt": "2026-12-21T06:58:09.250Z",
+  "generatedAt": "2026-12-21T07:23:24.152Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -64,16 +64,20 @@
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
       "traditionalSubtitleRef": "最近雷納德又因為膝傷休戰了！其實他跟恩比德都曾栽在，同一個麻煩的部位——半月板！",
-      "ttsSafeInput": "最近雷纳德又因为膝伤休战了！其实他跟恩比德都曾栽在，同一个麻煩的部位——半月板！",
-      "appliedRules": []
+      "ttsSafeInput": "最近雷纳德又因为膝伤休战了。其实他跟恩比德都曾栽在，同一个麻煩的部位——半月板。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 2,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
       "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師！到底為什麼半月板這個位置，這麼難好？",
-      "ttsSafeInput": "大家好，我是运动医学科程皓医师！到底为什么半月板这个位置，这么难好？",
-      "appliedRules": []
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师。到底为什么半月板这个位置，这么难好？",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 3,
@@ -90,8 +94,10 @@
       "episodeSceneId": "injury_mechanism",
       "chapter": "03 | 籃球・羽球・網球・匹克球怎麼傷？",
       "traditionalSubtitleRef": "不管打籃球，還是羽球、網球、匹克球，都超容易遇到半月板問題！只要急停、跨步變向加上膝蓋一扭，就很容易把半月板扯裂。",
-      "ttsSafeInput": "不管打篮球，还是羽球、網球、匹克球，都超容易遇到半月板问题！只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
-      "appliedRules": []
+      "ttsSafeInput": "不管打篮球，还是羽球、網球、匹克球，都超容易遇到半月板问题。只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 5,
@@ -106,8 +112,10 @@
       "episodeSceneId": "treatment_strength",
       "chapter": "05 | 治療一 | 肌力分擔壓力",
       "traditionalSubtitleRef": "不過受傷不一定要開刀！先把大腿前側跟臀部練穩，就能幫膝蓋分擔很多壓力。",
-      "ttsSafeInput": "不过受伤不一定要开刀！先把大腿前侧跟臀部练稳，就能帮膝盖分担很多压力。",
-      "appliedRules": []
+      "ttsSafeInput": "不过受伤不一定要开刀。先把大腿前侧跟臀部练稳，就能帮膝盖分担很多压力。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 7,
@@ -140,16 +148,20 @@
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
       "traditionalSubtitleRef": "半月板受傷不代表不能再打球。找對診斷、好好復健，還是能回場上！",
-      "ttsSafeInput": "半月板受伤不代表不能再打球。找对诊断、好好复健，还是能回场上！",
-      "appliedRules": []
+      "ttsSafeInput": "半月板受伤不代表不能再打球。找对诊断、好好复健，还是能回场上。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 11,
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
       "traditionalSubtitleRef": "你打球膝蓋卡過嗎？留言告訴程皓醫師！",
-      "ttsSafeInput": "你打球膝盖卡过吗？留言告诉程皓医师！",
-      "appliedRules": []
+      "ttsSafeInput": "你打球膝盖卡过吗？留言告诉程皓医师。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     }
   ]
 }

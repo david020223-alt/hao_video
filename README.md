@@ -111,8 +111,9 @@ npm run build:ep -- ep02_ajay_mitchell_acl
 
 ## 延伸閱讀與製作指南
 
-- [五輪工作流程深度循環優化審查報告（必看）](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
-- [HeyGen 虛擬主播、親切微表情與語氣調校 SOP](docs/HEYGEN_AVATAR_SOP.md)
+- [**人像表情、頭部穩定度與語速黃金標準（Anchor：`Uf2xL9hfB04`，必讀）**](docs/GOLDEN_STANDARD_AVATAR_VOICE.md)
+- [五輪工作流程深度循環優化審查報告](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
+- [HeyGen 虛擬主播與黃金標準調校 SOP](docs/HEYGEN_AVATAR_SOP.md)
 - [EP01 / EP02 實戰聽審與 18 場景觀眾視角 QA 紀錄](docs/AUDIO_VISUAL_QA_LOG.md)
 - [音訊先行 × Google AI Studio 聽審發音校正管線](docs/PRONUNCIATION_QA_PIPELINE.md)
 - [醫學與運動發音資料庫（`pronunciation/glossary.json`）](pronunciation/glossary.json)

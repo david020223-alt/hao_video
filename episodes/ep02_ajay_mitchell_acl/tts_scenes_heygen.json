@@ -1,7 +1,7 @@
 {
   "episodeId": "ep02_ajay_mitchell_acl",
   "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
-  "generatedAt": "2026-12-21T07:04:41.632Z",
+  "generatedAt": "2026-12-21T07:23:24.656Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -64,11 +64,12 @@
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
       "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師！雷霆隊後衛米契爾左膝，前十字韌帶跟內側副韌帶同時撕裂！",
-      "ttsSafeInput": "大家好，我是运动医学科程皓医师！雷霆队后卫米契尔左膝，前十字韧带跟内侧副韧带同时撕裂！",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师。雷霆队后卫米契尔左膝，前十字韧带跟内侧副韧带同时撕裂。",
       "appliedRules": [
         "米契爾 -> 米契尔",
         "韌帶 -> 韧带",
-        "內側 -> 内侧"
+        "內側 -> 内侧",
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
       ]
     },
     {
@@ -109,19 +110,22 @@
       "episodeSceneId": "injury_mechanism",
       "chapter": "03 | 如何受傷？",
       "traditionalSubtitleRef": "力量瞬間就會爆掉！",
-      "ttsSafeInput": "力量瞬间就会爆掉！",
-      "appliedRules": []
+      "ttsSafeInput": "力量瞬间就会爆掉。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 6,
       "episodeSceneId": "dual_tear_mechanism",
       "chapter": "04 | 為何容易一起斷？",
       "traditionalSubtitleRef": "膝蓋往內折那一瞬間，內側副韌帶先被扯傷。少了內側支撐，扭轉力全衝向正中央，前十字韌帶就跟著一起斷了！",
-      "ttsSafeInput": "膝盖往内折那一瞬间，内侧副韧带先被扯伤。少了内侧支撑，扭转力全冲向正中央，前十字韧带就跟着一起断了！",
+      "ttsSafeInput": "膝盖往内折那一瞬间，内侧副韧带先被扯伤。少了内侧支撑，扭转力全冲向正中央，前十字韧带就跟着一起断了。",
       "appliedRules": [
         "內側支撐 -> 内侧支撑",
         "韌帶 -> 韧带",
-        "內側 -> 内侧"
+        "內側 -> 内侧",
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
       ]
     },
     {
@@ -155,8 +159,10 @@
       "episodeSceneId": "treatment_prehab",
       "chapter": "06 | 治療二 | 保守、注射與術前復健",
       "traditionalSubtitleRef": "同時把開刀前的術前復健打好底！",
-      "ttsSafeInput": "同时把开刀前的术前复健打好底！",
-      "appliedRules": []
+      "ttsSafeInput": "同时把开刀前的术前复健打好底。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     },
     {
       "heygenSceneIndex": 10,
@@ -173,9 +179,10 @@
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
       "traditionalSubtitleRef": "雖然這季提前結束，只要好好評估、按階段復健。把肌力練回來，還是有機會重返球場！",
-      "ttsSafeInput": "虽然这季提前结束，只要好好评估、按阶段复健。把肌力练回来，还是有机会重返球场！",
+      "ttsSafeInput": "虽然这季提前结束，只要好好评估、按阶段复健。把肌力练回来，还是有机会重返球场。",
       "appliedRules": [
-        "階段復健 -> 阶段复健"
+        "階段復健 -> 阶段复健",
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
       ]
     },
     {
@@ -183,8 +190,10 @@
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
       "traditionalSubtitleRef": "你打球扭到過膝蓋嗎？留言分享你的經驗！",
-      "ttsSafeInput": "你打球扭到过膝盖吗？留言分享你的经验！",
-      "appliedRules": []
+      "ttsSafeInput": "你打球扭到过膝盖吗？留言分享你的经验。",
+      "appliedRules": [
+        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+      ]
     }
   ]
 }
