@@ -10,9 +10,9 @@
   "fps": 30,
   "presenter": {
     "nameBadge": "程皓醫師 | 運動醫學",
-    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_warm_v4.mp4",
+    "videoSrc": "episodes/ep01_meniscus_tear/dr_hao_ep01_clinic_v3_4sports.mp4",
     "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
-    "objectPosition": "50% 18%",
+    "objectPosition": "50% 0%",
     "audioSrc": "",
     "audioVolume": 1
   },
@@ -34,7 +34,7 @@
       "id": "hook_case",
       "index": "01",
       "breadcrumb": "球星傷病開場",
-      "durationSec": 13.0,
+      "durationSec": 9.3,
       "showHeader": true,
       "showPiP": true,
       "showPiPBadge": true,
@@ -65,23 +65,18 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.5,
-          "text": "最近【雷納德】又因為膝傷休戰了！"
+          "endSec": 3.1,
+          "text": "大家好，我是運動醫學科【程皓醫師】"
         },
         {
-          "startSec": 2.5,
-          "endSec": 6.7,
-          "text": "其實他跟【恩比德】都曾栽在\n同一個麻煩的部位——【半月板】！"
+          "startSec": 3.1,
+          "endSec": 7.5,
+          "text": "NBA 球星【雷納德】跟【恩比德】\n都曾因為半月板受傷停賽"
         },
         {
-          "startSec": 6.7,
-          "endSec": 9.5,
-          "text": "大家好，我是運動醫學科【程皓醫師】！"
-        },
-        {
-          "startSec": 9.5,
-          "endSec": 13.0,
-          "text": "到底【為什麼半月板這個位置】\n這麼難好？"
+          "startSec": 7.5,
+          "endSec": 9.3,
+          "text": "到底【為什麼這個位置這麼難好】？"
         }
       ]
     },
@@ -89,7 +84,7 @@
       "id": "anatomy",
       "index": "02",
       "breadcrumb": "半月板解剖",
-      "durationSec": 7.0,
+      "durationSec": 5.5,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -138,12 +133,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.8,
+          "endSec": 3.2,
           "text": "膝蓋裡面左右各有一個半月板\n就像車子的【避震器】"
         },
         {
-          "startSec": 3.8,
-          "endSec": 7.0,
+          "startSec": 3.2,
+          "endSec": 5.5,
           "text": "專門幫你【吸收衝擊】、保護關節軟骨"
         }
       ]
@@ -152,7 +147,7 @@
       "id": "injury_mechanism",
       "index": "03",
       "breadcrumb": "籃球・羽球・網球・匹克球怎麼傷？",
-      "durationSec": 9.1,
+      "durationSec": 9.4,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -167,9 +162,9 @@
         "type": "pills_sequence",
         "eyebrow": "籃球・羽球・網球・匹克球",
         "pills": [
-          { "label": "急停", "activateAtSec": 5.1 },
+          { "label": "急停", "activateAtSec": 5.0 },
           { "label": "跨步變向", "activateAtSec": 5.9 },
-          { "label": "膝蓋一扭", "activateAtSec": 7.1 }
+          { "label": "膝蓋一扭", "activateAtSec": 7.0 }
         ]
       },
       "subtitles": [
@@ -180,7 +175,7 @@
         },
         {
           "startSec": 4.9,
-          "endSec": 9.1,
+          "endSec": 9.4,
           "text": "只要【急停、跨步變向】加上膝蓋一扭\n就很容易把半月板扯裂"
         }
       ]
@@ -189,7 +184,7 @@
       "id": "blood_supply",
       "index": "04",
       "breadcrumb": "為什麼這麼難好？",
-      "durationSec": 7.1,
+      "durationSec": 6.7,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -228,12 +223,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.2,
+          "endSec": 2.6,
           "text": "它難好是因為只有外圈【紅區】有血流"
         },
         {
-          "startSec": 3.2,
-          "endSec": 7.1,
+          "startSec": 2.6,
+          "endSec": 6.7,
           "text": "裡面這圈【白區】幾乎沒血管\n裂在裡面自然很難自己長回來"
         }
       ]
@@ -242,7 +237,7 @@
       "id": "treatment_strength",
       "index": "05",
       "breadcrumb": "治療一 | 肌力分擔壓力",
-      "durationSec": 5.7,
+      "durationSec": 5.3,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -260,19 +255,19 @@
       "callout": {
         "type": "pills_sequence",
         "pills": [
-          { "label": "股四頭肌", "activateAtSec": 1.9 },
-          { "label": "臀部練穩", "activateAtSec": 3.1 }
+          { "label": "股四頭肌", "activateAtSec": 1.7 },
+          { "label": "臀部練穩", "activateAtSec": 2.7 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 1.9,
+          "endSec": 1.7,
           "text": "不過受傷【不一定要開刀】！"
         },
         {
-          "startSec": 1.9,
-          "endSec": 5.7,
+          "startSec": 1.7,
+          "endSec": 5.3,
           "text": "先把【大腿前側跟臀部】練穩\n就能幫膝蓋分擔很多壓力"
         }
       ]
@@ -281,7 +276,7 @@
       "id": "treatment_injection",
       "index": "06",
       "breadcrumb": "治療二 | 增生及再生注射",
-      "durationSec": 12.3,
+      "durationSec": 12.9,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -301,23 +296,23 @@
         "eyebrow": "注射輔助修復",
         "pills": [
           { "label": "輔助治療", "activateAtSec": 0.6 },
-          { "label": "因人而異", "activateAtSec": 8.0 }
+          { "label": "因人而異", "activateAtSec": 8.1 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.5,
+          "endSec": 2.9,
           "text": "保守治療也能搭配【注射輔助】修復"
         },
         {
-          "startSec": 2.5,
-          "endSec": 8.0,
+          "startSec": 2.9,
+          "endSec": 8.1,
           "text": "像是【高濃度葡萄糖、PRP】注射治療\n或是【自體骨髓注射治療】"
         },
         {
-          "startSec": 8.0,
-          "endSec": 12.3,
+          "startSec": 8.1,
+          "endSec": 12.9,
           "text": "但【不是每種裂法】都能靠打針長好\n還是要讓醫師評估狀況"
         }
       ]
@@ -326,7 +321,7 @@
       "id": "treatment_surgery",
       "index": "07",
       "breadcrumb": "治療三 | 必要時手術",
-      "durationSec": 6.1,
+      "durationSec": 5.6,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -349,12 +344,12 @@
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 2.4,
+          "endSec": 2.1,
           "text": "如果膝蓋已經會【卡住、伸不直】"
         },
         {
-          "startSec": 2.4,
-          "endSec": 6.1,
+          "startSec": 2.1,
+          "endSec": 5.6,
           "text": "就得跟醫師討論【手術】\n而且會盡量幫你保留半月板"
         }
       ]
@@ -363,7 +358,7 @@
       "id": "summary_return",
       "index": "08",
       "breadcrumb": "總結 | 重返球場",
-      "durationSec": 12.0,
+      "durationSec": 8.6,
       "showHeader": true,
       "showPiP": true,
       "stage": {
@@ -376,25 +371,25 @@
       "callout": {
         "type": "formula",
         "items": [
-          { "label": "找對診斷", "activateAtSec": 3.3 },
-          { "label": "好好復健", "activateAtSec": 4.5 },
-          { "label": "重返球場", "activateAtSec": 5.9 }
+          { "label": "找對診斷", "activateAtSec": 2.4 },
+          { "label": "好好復健", "activateAtSec": 3.3 },
+          { "label": "重返球場", "activateAtSec": 4.1 }
         ]
       },
       "subtitles": [
         {
           "startSec": 0.0,
-          "endSec": 3.2,
+          "endSec": 2.4,
           "text": "半月板受傷【不代表不能再打球】"
         },
         {
-          "startSec": 3.2,
-          "endSec": 7.4,
+          "startSec": 2.4,
+          "endSec": 5.1,
           "text": "【找對診斷、好好復健】，還是能回場上！"
         },
         {
-          "startSec": 7.4,
-          "endSec": 12.0,
+          "startSec": 5.1,
+          "endSec": 8.6,
           "text": "你打球【膝蓋卡過嗎】？\n留言告訴程皓醫師！"
         }
       ]

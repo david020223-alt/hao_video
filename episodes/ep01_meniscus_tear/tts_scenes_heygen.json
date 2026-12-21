@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
   "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
-  "generatedAt": "2026-12-21T07:23:24.152Z",
+  "generatedAt": "2026-12-21T07:46:20.424Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -63,21 +63,17 @@
       "heygenSceneIndex": 1,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "最近雷納德又因為膝傷休戰了！其實他跟恩比德都曾栽在，同一個麻煩的部位——半月板！",
-      "ttsSafeInput": "最近雷纳德又因为膝伤休战了。其实他跟恩比德都曾栽在，同一个麻煩的部位——半月板。",
-      "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
+      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師。NBA 球星雷納德跟恩比德，都曾因為半月板受傷停賽。",
+      "ttsSafeInput": "大家好，我是运动医学科程皓医师。NBA 球星雷纳德跟恩比德，都曾因为半月板受伤停赛。",
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 2,
       "episodeSceneId": "hook_case",
       "chapter": "01 | 球星傷病開場",
-      "traditionalSubtitleRef": "大家好，我是運動醫學科程皓醫師！到底為什麼半月板這個位置，這麼難好？",
-      "ttsSafeInput": "大家好，我是运动医学科程皓医师。到底为什么半月板这个位置，这么难好？",
-      "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
+      "traditionalSubtitleRef": "到底為什麼這個位置這麼難好？",
+      "ttsSafeInput": "到底为什么这个位置这么难好？",
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 3,

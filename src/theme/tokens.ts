@@ -60,12 +60,13 @@ export const TOKENS = {
     breadcrumbTop: 374,
     stageTop: 420,
     stageHeight: 492,
-    middleZoneTop: 966,
-    middleZoneHeight: 368,
-    pipWidth: 276,
-    pipHeight: 368,
+    middleZoneTop: 988,
+    middleZoneHeight: 332,
+    // Sleek Uf2xL9hfB04 golden-standard PiP dimensions (smaller head, relaxed half-body clinic scale)
+    pipWidth: 228,
+    pipHeight: 312,
     // Pull PiP cleanly toward horizontal center while clearing Shorts right buttons
-    pipRight: 228,
+    pipRight: 220,
     subtitleTop: 1354,
     bottomSafeZone: 420,
   },
