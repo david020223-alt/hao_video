@@ -26,9 +26,9 @@ for (const id of [ep1, ep2]) {
       assert.match(at('treatment_surgery')[0], /伸不直，就得/);
     } else {
       assert.equal(at('injury_mechanism').length, 1);
-      assert.match(at('injury_mechanism')[0], /的时候，如果.+一扭，力量/);
-      assert.match(at('treatment_prehab')[0], /高浓度葡萄糖或P-R-P/);
-      assert.match(at('summary_return')[0], /按阶段复健，把肌力/);
+      assert.match(at('injury_mechanism')[0], /的时候，如果.+一扭，韧带瞬间就会超过负荷/);
+      assert.match(at('treatment_prehab')[0], /血流充足.+高浓度葡萄糖或P-R-P/);
+      assert.match(at('summary_return')[0], /精准评估、按阶段复健，把肌力/);
     }
   });
 }
