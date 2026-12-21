@@ -20,10 +20,14 @@ for (const id of [ep1, ep2]) {
     assert.deepEqual(committed.heygenBrandGlossary, glossary.brandGlossary);
     const at = key => segments.filter(x => x.episodeSceneId === key).map(x => x.ttsSafeInput);
     if (id === ep1) {
+      assert.match(at('anatomy')[0], /避震器，专门/);
+      assert.match(at('injury_mechanism')[0], /羽球、网球、匹克球/);
+      assert.match(at('treatment_injection')[0], /修复，像是/);
       assert.match(at('treatment_surgery')[0], /伸不直，就得/);
     } else {
       assert.equal(at('injury_mechanism').length, 1);
       assert.match(at('injury_mechanism')[0], /的时候，如果.+一扭，力量/);
+      assert.match(at('treatment_prehab')[0], /高浓度葡萄糖或P-R-P/);
       assert.match(at('summary_return')[0], /按阶段复健，把肌力/);
     }
   });

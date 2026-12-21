@@ -1,7 +1,7 @@
 {
   "episodeId": "ep02_ajay_mitchell_acl",
   "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
-  "generatedAt": "2026-12-21T09:22:01.679Z",
+  "generatedAt": "2026-12-21T10:50:38.312Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -135,8 +135,8 @@
       "heygenSceneIndex": 7,
       "episodeSceneId": "treatment_prehab",
       "chapter": "06 | 治療二 | 保守、注射與術前復健",
-      "traditionalSubtitleRef": "好消息是內側副韌帶血流夠，多數能保守癒合。也能搭配高濃度葡萄糖，或PRP 注射輔助。",
-      "ttsSafeInput": "好消息是内侧副韧带血流够，多数能保守愈合。也能搭配高浓度葡萄糖，或P-R-P 注射辅助。",
+      "traditionalSubtitleRef": "好消息是內側副韌帶血流夠，多數能保守癒合，也能搭配高濃度葡萄糖或PRP 注射輔助。",
+      "ttsSafeInput": "好消息是内侧副韧带血流够，多数能保守愈合，也能搭配高浓度葡萄糖或P-R-P 注射辅助。",
       "appliedRules": [
         "PRP -> P-R-P",
         "韌帶 -> 韧带",
@@ -148,11 +148,9 @@
       "heygenSceneIndex": 8,
       "episodeSceneId": "treatment_prehab",
       "chapter": "06 | 治療二 | 保守、注射與術前復健",
-      "traditionalSubtitleRef": "同時把開刀前的術前復健打好底！",
+      "traditionalSubtitleRef": "同時把開刀前的術前復健打好底。",
       "ttsSafeInput": "同时把开刀前的术前复健打好底。",
-      "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
+      "appliedRules": []
     },
     {
       "heygenSceneIndex": 9,

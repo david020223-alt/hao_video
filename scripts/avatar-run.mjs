@@ -55,7 +55,7 @@ function checkId(id) {
   }
 }
 
-const read = path => JSON.parse(readFileSync(localPath(path), 'utf8'));
+const read = path => JSON.parse(readFileSync(localPath(path), 'utf8').replace(/^\uFEFF/, ''));
 function save(path, data, exclusive = true) {
   writeFileSync(localPath(path), JSON.stringify(data, null, 2) + '\n',
     { flag: exclusive ? 'wx' : 'w', mode: 0o600 });

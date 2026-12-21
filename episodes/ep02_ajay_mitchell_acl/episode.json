@@ -288,6 +288,10 @@
     },
     {
       "id": "treatment_prehab",
+      "ttsSegments": [
+        "好消息是內側副韌帶血流夠，多數能保守癒合，也能搭配高濃度葡萄糖或PRP 注射輔助。",
+        "同時把開刀前的術前復健打好底。"
+      ],
       "index": "06",
       "breadcrumb": "治療二 | 保守、注射與術前復健",
       "durationSec": 9.9,

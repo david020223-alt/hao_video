@@ -11,8 +11,30 @@ const round = n => Math.round(n * 1000) / 1000;
 const number = s => Number.isFinite(parseFloat(s)) ? parseFloat(s) : null;
 const chars = text => text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
 
+function resolveMediaBin(bin) {
+  if (process.platform === 'win32' && spawnSync(bin, ['-version'], { windowsHide: true }).status !== 0) {
+    const localAppData = process.env.LOCALAPPDATA;
+    if (localAppData) {
+      const pkgRoot = path.join(localAppData, 'Microsoft', 'WinGet', 'Packages');
+      if (fs.existsSync(pkgRoot)) {
+        for (const entry of fs.readdirSync(pkgRoot)) {
+          if (entry.startsWith('Gyan.FFmpeg')) {
+            const base = path.join(pkgRoot, entry);
+            for (const sub of fs.readdirSync(base)) {
+              const candidate = path.join(base, sub, 'bin', `${bin}.exe`);
+              if (fs.existsSync(candidate)) return candidate;
+            }
+          }
+        }
+      }
+    }
+  }
+  return bin;
+}
+
 function run(bin, args) {
-  const r = spawnSync(bin, args, { maxBuffer: 32 * 1024 * 1024, windowsHide: true });
+  const resolved = resolveMediaBin(bin);
+  const r = spawnSync(resolved, args, { maxBuffer: 32 * 1024 * 1024, windowsHide: true });
   if (r.error) throw r.error;
   if (r.status !== 0) throw new Error(`${bin} failed: ${r.stderr.toString().trim().slice(-800)}`);
   return r;

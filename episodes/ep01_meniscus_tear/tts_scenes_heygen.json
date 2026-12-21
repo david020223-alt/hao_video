@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
   "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
-  "generatedAt": "2026-12-21T09:22:01.573Z",
+  "generatedAt": "2026-12-21T10:50:35.548Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -79,8 +79,8 @@
       "heygenSceneIndex": 3,
       "episodeSceneId": "anatomy",
       "chapter": "02 | 半月板解剖",
-      "traditionalSubtitleRef": "膝蓋裡面左右各有一個半月板，就像車子的避震器。專門幫你吸收衝擊、保護關節軟骨。",
-      "ttsSafeInput": "膝盖里面左右各有一个半月板，就像车子的避震器。专门帮你吸收冲击、保护关节软古。",
+      "traditionalSubtitleRef": "膝蓋裡面左右各有一個半月板，就像車子的避震器，專門幫你吸收衝擊、保護關節軟骨。",
+      "ttsSafeInput": "膝盖里面左右各有一个半月板，就像车子的避震器，专门帮你吸收冲击、保护关节软古。",
       "appliedRules": [
         "軟骨 -> 软古"
       ]
@@ -90,7 +90,7 @@
       "episodeSceneId": "injury_mechanism",
       "chapter": "03 | 籃球・羽球・網球・匹克球怎麼傷？",
       "traditionalSubtitleRef": "不管打籃球，還是羽球、網球、匹克球，都超容易遇到半月板問題！只要急停、跨步變向加上膝蓋一扭，就很容易把半月板扯裂。",
-      "ttsSafeInput": "不管打篮球，还是羽球、網球、匹克球，都超容易遇到半月板问题。只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
+      "ttsSafeInput": "不管打篮球，还是羽球、网球、匹克球，都超容易遇到半月板问题。只要急停、跨步变向加上膝盖一扭，就很容易把半月板扯裂。",
       "appliedRules": [
         "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
       ]
@@ -117,8 +117,8 @@
       "heygenSceneIndex": 7,
       "episodeSceneId": "treatment_injection",
       "chapter": "06 | 治療二 | 增生及再生注射",
-      "traditionalSubtitleRef": "保守治療也能搭配注射輔助修復。像是高濃度葡萄糖、PRP注射治療，或是自體骨髓注射治療。",
-      "ttsSafeInput": "保守治疗也能搭配注射辅助修复。像是高浓度葡萄糖、P-R-P注射治疗，或是自体骨髓注射治疗。",
+      "traditionalSubtitleRef": "保守治療也能搭配注射輔助修復，像是高濃度葡萄糖、PRP注射治療，或是自體骨髓注射治療。",
+      "ttsSafeInput": "保守治疗也能搭配注射辅助修复，像是高浓度葡萄糖、P-R-P注射治疗，或是自体骨髓注射治疗。",
       "appliedRules": [
         "PRP -> P-R-P"
       ]
