@@ -76,6 +76,12 @@ function validateEpisode(epId) {
     if (!rel) return;
     const full = path.join(publicDir, rel);
     if (!fs.existsSync(full)) {
+      // Gitignored local presenter/B-roll MP4s are intentionally excluded from fresh open-source clones
+      const base = path.basename(rel);
+      if (base.endsWith('.mp4') && (base.startsWith('dr_hao_') || base.startsWith('google_flow_'))) {
+        console.log(`  [INFO] Local gitignored video not present (${label}): public/${rel} (add local MP4 before final render)`);
+        return;
+      }
       errors.push(`Missing asset (${label}): public/${rel}`);
     }
   };

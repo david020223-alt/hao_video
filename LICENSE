@@ -19,3 +19,24 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+NOTICE — NON-CODE ASSETS, PERSONAL LIKENESS & BRAND EXCLUSION
+
+The MIT License above applies strictly to the software source code, Remotion
+templates, build scripts, configuration schemas, and reusable prompt templates
+in this repository.
+
+1. Personal Likeness, Voice & Brand Rights Reserved:
+   All personal photographs, clinic portraits, reference crops, name, voice,
+   and brand identifiers of Dr. Cheng Hao (程皓醫師 / drhaohao.com) included in
+   this repository for demonstration purposes remain the exclusive property of
+   their respective rights holder. They are NOT licensed for commercial use,
+   redistribution, AI model training, face-swapping, deepfake generation, voice
+   cloning, medical endorsement, or impersonation without prior written consent.
+
+2. Third-Party Media:
+   Athlete photographs sourced from Wikimedia Commons remain governed by their
+   respective Creative Commons licenses (e.g. CC BY 4.0 / CC BY-SA 2.0 /
+   CC BY-SA 4.0) as credited in each episode configuration and publishing pack.

@@ -111,6 +111,7 @@ npm run build:ep -- ep02_ajay_mitchell_acl
 
 ## 延伸閱讀與製作指南
 
+- [參與協作與更新指南（`CONTRIBUTING.md`）](CONTRIBUTING.md)
 - [**人像表情、頭部穩定度與語速黃金標準（Anchor：`Uf2xL9hfB04`，必讀）**](docs/GOLDEN_STANDARD_AVATAR_VOICE.md)
 - [五輪工作流程深度循環優化審查報告](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
 - [HeyGen 虛擬主播與黃金標準調校 SOP](docs/HEYGEN_AVATAR_SOP.md)
@@ -125,6 +126,16 @@ npm run build:ep -- ep02_ajay_mitchell_acl
 
 ---
 
-## 授權條款（License）
+## 參與協作與更新（Contributing）
 
-本專案程式碼以 **MIT License** 開源釋出。各集數引用之人物照片與醫療素材皆依其個別授權（如 Wikimedia Commons CC BY 4.0）標註出處。
+歡迎直接透過 GitHub Fork ＋ Pull Request 一起更新模板、發音辭典或新增集數，詳細環境步驟與協作規範請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)：
+- **開源倉庫**：https://github.com/david020223-alt/hao_video
+- **Clone 指令**：`git clone https://github.com/david020223-alt/hao_video.git`
+
+---
+
+## 授權條款與肖像權聲明（License & Likeness Notice）
+
+- **程式碼授權（MIT License）**：本專案所有原始碼、Remotion 模板元件、自動化腳本與可重用提示詞範本皆以 **MIT License**（詳見 [LICENSE](LICENSE)）開源釋出。
+- **肖像權、聲音與品牌保留聲明**：專案內為展示效果而保留之**程皓醫師本人人像照片、診間參考截圖、姓名、聲音與 `drhaohao.com` 品牌標示**皆屬權利人所有，**不包含於 MIT 授權範圍內**，禁止任何未經書面同意之商業重製、AI 換臉、深偽（Deepfake）、聲音複製或醫師代言冒用。
+- **第三方球星照片授權**：各集數引用之人物照片皆依 Wikimedia Commons 個別授權條款（如 CC BY 4.0 / CC BY-SA 2.0 / CC BY-SA 4.0）標註出處。
