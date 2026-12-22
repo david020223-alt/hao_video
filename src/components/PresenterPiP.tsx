@@ -45,7 +45,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
     : 1;
 
   const isSplit = hook?.layout !== 'full_bleed';
-  const splitTopHeight = 840;
+  const splitTopHeight = 680;
 
   // Target settled PiP rectangle in absolute canvas coordinates
   const pipLeft = TOKENS.canvas.width - TOKENS.layout.pipRight - TOKENS.layout.pipWidth;

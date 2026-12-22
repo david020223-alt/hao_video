@@ -82,9 +82,9 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({
     <div
       style={{
         position: 'absolute',
-        top: TOKENS.layout.subtitleTop,
-        left: TOKENS.layout.paddingLeft,
-        width: TOKENS.layout.contentWidth,
+        top: overVideo ? 1448 : TOKENS.layout.subtitleTop,
+        left: overVideo ? 40 : TOKENS.layout.paddingLeft,
+        width: overVideo ? TOKENS.canvas.width - 80 : TOKENS.layout.contentWidth,
         minHeight: 128,
         display: 'flex',
         alignItems: 'center',
