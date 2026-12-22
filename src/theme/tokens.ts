@@ -50,24 +50,24 @@ export const TOKENS = {
     clinicalCoral: '#FF6B57',
   },
   layout: {
-    // Asymmetric horizontal safe margins to completely clear Shorts right-side buttons
-    paddingLeft: 48,
-    paddingRight: 176,
-    contentWidth: 1080 - 48 - 176, // 856px
+    // Tighter Shorts-safe margins to maximize 3D anatomy & visual real estate (+32% larger stage)
+    paddingLeft: 32,
+    paddingRight: 132,
+    contentWidth: 1080 - 32 - 132, // 916px
 
-    // Vertical layout bands (1920px height)
-    headerTop: 168,
-    breadcrumbTop: 374,
-    stageTop: 420,
-    stageHeight: 492,
-    middleZoneTop: 988,
-    middleZoneHeight: 332,
-    // Sleek Uf2xL9hfB04 golden-standard PiP dimensions (smaller head, relaxed half-body clinic scale)
-    pipWidth: 228,
-    pipHeight: 312,
+    // Vertical layout bands (1920px height, minimal dark-blue dead space while clearing Shorts UI)
+    headerTop: 112,
+    breadcrumbTop: 292,
+    stageTop: 338,
+    stageHeight: 610,
+    middleZoneTop: 1006,
+    middleZoneHeight: 326,
+    // Sleek Uf2xL9hfB04 golden-standard PiP dimensions
+    pipWidth: 236,
+    pipHeight: 318,
     // Pull PiP cleanly toward horizontal center while clearing Shorts right buttons
-    pipRight: 220,
-    subtitleTop: 1354,
+    pipRight: 164,
+    subtitleTop: 1360,
     bottomSafeZone: 420,
   },
   radii: {

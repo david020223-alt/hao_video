@@ -69,10 +69,12 @@ const RetentionProgressBar: React.FC<{ totalFrames: number }> = ({
 const SceneContent: React.FC<{
   scene: SceneConfig;
   mode: RenderMode;
-}> = ({ scene, mode }) => {
+  hookIntroDurationSec?: number;
+}> = ({ scene, mode, hookIntroDurationSec = 0 }) => {
   const frame = useCurrentFrame();
 
   const isHookScene = scene.index === '01';
+  const hookActive = isHookScene && hookIntroDurationSec > 0 && frame < Math.round(hookIntroDurationSec * 30) + 6;
 
   // Scene 01 opens at full opacity on Frame 0 so auto-picked Shorts/Reels thumbnails are never blank;
   // Scenes 02+ use a crisp gentle incoming fade with zero dark dips.
@@ -90,6 +92,7 @@ const SceneContent: React.FC<{
           brandTitle={scene.stage.brandTitle}
           website={scene.stage.website}
           tagline={scene.stage.tagline}
+          ctaQuestion={scene.stage.ctaQuestion}
         />
       </AbsoluteFill>
     );
@@ -167,7 +170,7 @@ const SceneContent: React.FC<{
 
       <CalloutZone callout={scene.callout} hasPiP={showPiP} instantEntry={isHookScene} />
 
-      <SubtitleBar subtitles={scene.subtitles} />
+      <SubtitleBar subtitles={scene.subtitles} overVideo={hookActive} />
     </AbsoluteFill>
   );
 };
@@ -256,7 +259,11 @@ export const MedicalShort: React.FC<MedicalShortProps> = ({
           durationInFrames={durationInFrames}
           name={`${scene.index ?? 'end'}-${scene.id}`}
         >
-          <SceneContent scene={scene} mode={effectiveMode} />
+          <SceneContent
+            scene={scene}
+            mode={effectiveMode}
+            hookIntroDurationSec={episode.presenter.hookIntro?.durationSec ?? 0}
+          />
         </Sequence>
       ))}
     </AbsoluteFill>

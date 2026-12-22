@@ -111,6 +111,8 @@ export type StageCardConfig =
       brandTitle: string;
       website: string;
       tagline?: string;
+      /** Optional lightweight interactive comment prompt shown on the outro card */
+      ctaQuestion?: string;
     };
 
 export type CalloutConfig =
@@ -162,6 +164,23 @@ export interface SceneConfig {
   ttsSegments?: string[];
 }
 
+export interface PresenterHookIntroConfig {
+  /** Duration in seconds for full-screen / split-screen presenter opening before morphing into PiP */
+  durationSec: number;
+  /** 'split_top_visual' shows dramatic visual on top + large HD presenter on bottom; 'full_bleed' shows full-screen presenter */
+  layout?: 'full_bleed' | 'split_top_visual';
+  /** Optional top-half image path inside public/ for split_top_visual mode */
+  topImageSrc?: string;
+  /** Optional top-half video path inside public/ for split_top_visual mode */
+  topVideoSrc?: string;
+  /** Top badge shown over the split visual, e.g. "球星急診室 EP01" */
+  topBadge?: string;
+  /** Punchy white hook headline shown during opening seconds */
+  hookHeadline?: string;
+  /** Punchy gold second line shown during opening seconds */
+  hookSublineGold?: string;
+}
+
 export interface PresenterConfig {
   nameBadge: string;
   /**
@@ -179,6 +198,8 @@ export interface PresenterConfig {
   audioSrc?: string;
   /** Volume 0-1 */
   audioVolume?: number;
+  /** Optional viral Shorts full/split-screen presenter opening that smoothly morphs into PiP */
+  hookIntro?: PresenterHookIntroConfig;
 }
 
 export interface AudioBedConfig {

@@ -6,12 +6,14 @@ interface OutroCardProps {
   brandTitle: string;
   website: string;
   tagline?: string;
+  ctaQuestion?: string;
 }
 
 export const OutroCard: React.FC<OutroCardProps> = ({
   brandTitle,
   website,
   tagline,
+  ctaQuestion,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -84,6 +86,47 @@ export const OutroCard: React.FC<OutroCardProps> = ({
       >
         {website}
       </div>
+
+      {ctaQuestion && (
+        <div
+          style={{
+            marginTop: 34,
+            maxWidth: 820,
+            padding: '22px 32px',
+            borderRadius: 24,
+            backgroundColor: 'rgba(12, 30, 92, 0.92)',
+            border: `3px solid ${TOKENS.colors.goldPrimary}`,
+            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45)',
+            opacity: urlOpacity,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 10,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 24,
+              fontWeight: 900,
+              color: TOKENS.colors.goldPrimary,
+              letterSpacing: '0.06em',
+            }}
+          >
+            留言告訴程皓醫師
+          </div>
+          <div
+            style={{
+              fontSize: 34,
+              fontWeight: 900,
+              color: TOKENS.colors.textPrimary,
+              lineHeight: 1.38,
+              whiteSpace: 'pre-line',
+            }}
+          >
+            {ctaQuestion}
+          </div>
+        </div>
+      )}
 
       <div
         style={{

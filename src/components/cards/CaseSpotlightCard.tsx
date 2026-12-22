@@ -394,7 +394,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 244,
+                height: 316,
                 overflow: 'hidden',
                 borderBottom: `3px solid ${TOKENS.colors.goldPrimary}`,
                 backgroundColor: '#040C30',

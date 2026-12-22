@@ -26,7 +26,7 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
     durationInFrames: 18,
   });
 
-  const imgScale = interpolate(frame, [0, 300], [1.0, 1.05], {
+  const imgScale = interpolate(frame, [0, 300], [1.04, 1.09], {
     extrapolateRight: 'clamp',
   });
 
@@ -58,7 +58,8 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
           style={{
             width: '100%',
             height: '100%',
-            objectFit: 'contain',
+            objectFit: 'cover',
+            objectPosition: '50% 50%',
             transform: `scale(${imgScale})`,
           }}
         />
@@ -124,11 +125,11 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                   strokeWidth={0.75}
                   strokeDasharray="1.5 0.9"
                 />
-                {/* True geometric pulsing attention ring (compensated for ~1.82:1 stage card aspect) */}
+                {/* True geometric pulsing attention ring (compensated for ~1.60:1 expanded stage card aspect) */}
                 <ellipse
                   cx={pin.targetXPct}
                   cy={pin.targetYPct}
-                  rx={(pulse + 1.2) / 1.82}
+                  rx={(pulse + 1.2) / 1.6}
                   ry={pulse + 1.2}
                   fill="none"
                   stroke={accent}
@@ -138,7 +139,7 @@ export const AnatomyCard: React.FC<AnatomyCardProps> = ({
                 <ellipse
                   cx={pin.targetXPct}
                   cy={pin.targetYPct}
-                  rx={1.55 / 1.82}
+                  rx={1.55 / 1.6}
                   ry={1.55}
                   fill={accent}
                   stroke="#FFFFFF"

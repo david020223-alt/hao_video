@@ -1,5 +1,14 @@
 import React from 'react';
-import { Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
+import {
+  Img,
+  Loop,
+  OffthreadVideo,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { PresenterConfig } from '../schema/episode';
 import { TOKENS } from '../theme/tokens';
 
@@ -8,132 +17,396 @@ interface PresenterPiPProps {
 }
 
 /**
- * Persistent horizontal-aspect doctor PiP frame mounted ONCE at root
- * (zero flicker across scene cuts) inside the YouTube Shorts safe column,
- * with persistent yellow-bordered identity pill ("程皓醫師 | 運動醫學") above.
+ * Persistent doctor presenter mounted ONCE at root (zero audio break, zero flicker).
+ * - Standard mode: sleek yellow-bordered half-body PiP frame inside the Shorts safe column.
+ * - Optional `hookIntro` mode: opens full-bleed or 50/50 split-screen (dramatic sports visual
+ *   on top + large HD presenter speaking straight to camera on bottom), then smoothly morphs
+ *   into the standard PiP frame via spring interpolation with zero video/audio interruption.
  */
 export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const pulse = 0.65 + 0.35 * Math.sin((frame / 30) * Math.PI * 1.4);
 
+  const hook = presenter.hookIntro;
+  const hookFrames = hook ? Math.round(hook.durationSec * fps) : 0;
+  const hasHook = Boolean(hook && hookFrames > 0);
+
+  // morph: 0 = full/split hook opening, 1 = settled compact PiP frame
+  const morph = hasHook
+    ? frame < hookFrames
+      ? 0
+      : spring({
+          frame: frame - hookFrames,
+          fps,
+          config: { damping: 20, stiffness: 150 },
+          durationInFrames: 16,
+        })
+    : 1;
+
+  const isSplit = hook?.layout !== 'full_bleed';
+  const splitTopHeight = 840;
+
+  // Target settled PiP rectangle in absolute canvas coordinates
+  const pipLeft = TOKENS.canvas.width - TOKENS.layout.pipRight - TOKENS.layout.pipWidth;
+  const pipTop = TOKENS.layout.middleZoneTop;
+  const pipWidth = TOKENS.layout.pipWidth;
+  const pipHeight = TOKENS.layout.pipHeight;
+
+  // Starting hook rectangle for the presenter video
+  const startLeft = 0;
+  const startTop = isSplit ? splitTopHeight : 0;
+  const startWidth = TOKENS.canvas.width;
+  const startHeight = isSplit ? TOKENS.canvas.height - splitTopHeight : TOKENS.canvas.height;
+
+  const boxLeft = interpolate(morph, [0, 1], [startLeft, pipLeft]);
+  const boxTop = interpolate(morph, [0, 1], [startTop, pipTop]);
+  const boxWidth = interpolate(morph, [0, 1], [startWidth, pipWidth]);
+  const boxHeight = interpolate(morph, [0, 1], [startHeight, pipHeight]);
+  const borderRadius = interpolate(morph, [0, 1], [0, TOKENS.radii.pip]);
+  const borderWidth = interpolate(morph, [0, 1], [0, 4]);
+  const badgeOpacity = interpolate(morph, [0.55, 1], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const hookOverlayOpacity = hasHook
+    ? interpolate(morph, [0, 0.75], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 0;
+
+  // Slightly zoom presenter video in PiP (if configured) while keeping crisp natural framing in hook mode
+  const targetScale = presenter.scale ?? 1;
+  const activeScale = interpolate(morph, [0, 1], [1.0, targetScale]);
+  const topImgScale = interpolate(frame, [0, Math.max(1, hookFrames + 16)], [1.02, 1.12], {
+    extrapolateRight: 'clamp',
+  });
+
   return (
-    <div
-      style={{
-        position: 'absolute',
-        right: TOKENS.layout.pipRight,
-        top: TOKENS.layout.middleZoneTop,
-        width: TOKENS.layout.pipWidth,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        zIndex: 28,
-        fontFamily: TOKENS.font.family,
-      }}
-    >
-      {/* Persistent yellow-bordered presenter badge above PiP matching layout mockup */}
+    <>
+      {/* Optional opening hook backdrop (top dramatic sports/injury visual + bold hook banner) */}
+      {hasHook && hookOverlayOpacity > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 27,
+            opacity: hookOverlayOpacity,
+            pointerEvents: 'none',
+            fontFamily: TOKENS.font.family,
+          }}
+        >
+          {isSplit && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: TOKENS.canvas.width,
+                height: splitTopHeight,
+                overflow: 'hidden',
+                backgroundColor: '#040C30',
+                borderBottom: `6px solid ${TOKENS.colors.goldPrimary}`,
+                boxShadow: '0 10px 32px rgba(0, 0, 0, 0.55)',
+              }}
+            >
+              {hook?.topVideoSrc ? (
+                <Loop durationInFrames={236}>
+                  <OffthreadVideo
+                    src={staticFile(hook.topVideoSrc)}
+                    muted
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                </Loop>
+              ) : hook?.topImageSrc ? (
+                <Img
+                  src={staticFile(hook.topImageSrc)}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: '50% 42%',
+                    transform: `scale(${topImgScale})`,
+                  }}
+                />
+              ) : null}
+
+              {/* Clean cinematic top/bottom dark vignette for ultra-legible hook typography */}
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, rgba(3,10,46,0.78) 0%, rgba(3,10,46,0.12) 38%, rgba(3,10,46,0.18) 64%, rgba(3,10,46,0.92) 100%)',
+                }}
+              />
+
+              {/* Top hook badge */}
+              {hook?.topBadge && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 122,
+                    left: 44,
+                    padding: '8px 24px',
+                    borderRadius: TOKENS.radii.pill,
+                    backgroundColor: 'rgba(4, 12, 48, 0.90)',
+                    border: `2.5px solid ${TOKENS.colors.goldPrimary}`,
+                    color: TOKENS.colors.goldPrimary,
+                    fontSize: 30,
+                    fontWeight: 900,
+                    letterSpacing: '0.04em',
+                    boxShadow: '0 6px 20px rgba(0,0,0,0.45)',
+                  }}
+                >
+                  {hook.topBadge}
+                </div>
+              )}
+
+              {/* Giant viral hook headline anchored cleanly at lower edge of top visual */}
+              {(hook?.hookHeadline || hook?.hookSublineGold) && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 28,
+                    left: 44,
+                    right: 120,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                  }}
+                >
+                  {hook.hookHeadline && (
+                    <div
+                      style={{
+                        fontSize: 64,
+                        fontWeight: 900,
+                        color: TOKENS.colors.textPrimary,
+                        lineHeight: 1.15,
+                        textShadow: '0 6px 22px rgba(0,0,0,0.9)',
+                      }}
+                    >
+                      {hook.hookHeadline}
+                    </div>
+                  )}
+                  {hook.hookSublineGold && (
+                    <div
+                      style={{
+                        fontSize: 56,
+                        fontWeight: 900,
+                        color: TOKENS.colors.goldPrimary,
+                        lineHeight: 1.15,
+                        textShadow: '0 6px 22px rgba(0,0,0,0.9)',
+                      }}
+                    >
+                      {hook.hookSublineGold}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Full-bleed floating hook header when layout === 'full_bleed' */}
+          {!isSplit && (hook?.hookHeadline || hook?.hookSublineGold) && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 132,
+                left: 44,
+                right: 120,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 10,
+                zIndex: 32,
+              }}
+            >
+              {hook?.topBadge && (
+                <div
+                  style={{
+                    alignSelf: 'flex-start',
+                    padding: '7px 22px',
+                    borderRadius: TOKENS.radii.pill,
+                    backgroundColor: 'rgba(4, 12, 48, 0.90)',
+                    border: `2.5px solid ${TOKENS.colors.goldPrimary}`,
+                    color: TOKENS.colors.goldPrimary,
+                    fontSize: 28,
+                    fontWeight: 900,
+                  }}
+                >
+                  {hook.topBadge}
+                </div>
+              )}
+              {hook.hookHeadline && (
+                <div
+                  style={{
+                    fontSize: 68,
+                    fontWeight: 900,
+                    color: TOKENS.colors.textPrimary,
+                    lineHeight: 1.14,
+                    textShadow: '0 6px 24px rgba(0,0,0,0.92)',
+                  }}
+                >
+                  {hook.hookHeadline}
+                </div>
+              )}
+              {hook.hookSublineGold && (
+                <div
+                  style={{
+                    fontSize: 60,
+                    fontWeight: 900,
+                    color: TOKENS.colors.goldPrimary,
+                    lineHeight: 1.14,
+                    textShadow: '0 6px 24px rgba(0,0,0,0.92)',
+                  }}
+                >
+                  {hook.hookSublineGold}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Single continuous presenter container that smoothly morphs from Hook -> PiP */}
       <div
         style={{
           position: 'absolute',
-          top: -44,
-          whiteSpace: 'nowrap',
-          padding: '4px 18px',
-          borderRadius: TOKENS.radii.pill,
-          border: `2px solid ${TOKENS.colors.goldPrimary}`,
-          backgroundColor: TOKENS.colors.darkPillBg,
-          color: TOKENS.colors.goldPrimary,
-          fontSize: 21,
-          fontWeight: 800,
-          letterSpacing: '0.04em',
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
+          left: boxLeft,
+          top: boxTop,
+          width: boxWidth,
+          height: boxHeight,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          zIndex: 28,
+          fontFamily: TOKENS.font.family,
         }}
       >
-        {presenter.nameBadge}
-      </div>
+        {/* Persistent yellow-bordered presenter badge above settled PiP */}
+        <div
+          style={{
+            position: 'absolute',
+            top: -44,
+            whiteSpace: 'nowrap',
+            padding: '4px 18px',
+            borderRadius: TOKENS.radii.pill,
+            border: `2px solid ${TOKENS.colors.goldPrimary}`,
+            backgroundColor: TOKENS.colors.darkPillBg,
+            color: TOKENS.colors.goldPrimary,
+            fontSize: 21,
+            fontWeight: 800,
+            letterSpacing: '0.04em',
+            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
+            opacity: badgeOpacity,
+          }}
+        >
+          {presenter.nameBadge}
+        </div>
 
-      {/* Bright yellow-bordered upright upper-body PiP frame (size follows theme tokens) */}
-      <div
-        style={{
-          width: TOKENS.layout.pipWidth,
-          height: TOKENS.layout.pipHeight,
-          borderRadius: TOKENS.radii.pip,
-          border: `4px solid ${TOKENS.colors.goldPrimary}`,
-          backgroundColor: '#0A1845',
-          overflow: 'hidden',
-          position: 'relative',
-          boxShadow: '0 14px 36px rgba(0, 0, 0, 0.5)',
-        }}
-      >
-        {presenter.videoSrc ? (
-          <OffthreadVideo
-            src={staticFile(presenter.videoSrc)}
-            muted={Boolean(presenter.audioSrc)}
-            volume={presenter.audioVolume ?? 1}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: presenter.objectPosition ?? '50% 10%',
-              transform: presenter.scale ? `scale(${presenter.scale})` : undefined,
-              transformOrigin: '50% 20%',
-            }}
-          />
-        ) : presenter.fallbackPortraitSrc ? (
-          <Img
-            src={staticFile(presenter.fallbackPortraitSrc)}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: presenter.objectPosition ?? '50% 10%',
-              transform: presenter.scale ? `scale(${presenter.scale})` : undefined,
-              transformOrigin: '50% 20%',
-            }}
-          />
-        ) : (
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 16,
-              textAlign: 'center',
-              background:
-                'linear-gradient(160deg, rgba(15,36,112,0.95) 0%, rgba(4,12,48,0.98) 100%)',
-              gap: 8,
-            }}
-          >
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius,
+            border: borderWidth > 0.2 ? `${borderWidth}px solid ${TOKENS.colors.goldPrimary}` : 'none',
+            backgroundColor: '#0A1845',
+            overflow: 'hidden',
+            position: 'relative',
+            boxShadow: morph > 0.1 ? '0 14px 36px rgba(0, 0, 0, 0.5)' : 'none',
+          }}
+        >
+          {presenter.videoSrc ? (
+            <OffthreadVideo
+              src={staticFile(presenter.videoSrc)}
+              muted={Boolean(presenter.audioSrc)}
+              volume={presenter.audioVolume ?? 1}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: presenter.objectPosition ?? '50% 10%',
+                transform: activeScale !== 1 ? `scale(${activeScale})` : undefined,
+                transformOrigin: '50% 15%',
+              }}
+            />
+          ) : presenter.fallbackPortraitSrc ? (
+            <Img
+              src={staticFile(presenter.fallbackPortraitSrc)}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: presenter.objectPosition ?? '50% 10%',
+                transform: activeScale !== 1 ? `scale(${activeScale})` : undefined,
+                transformOrigin: '50% 15%',
+              }}
+            />
+          ) : (
             <div
               style={{
-                width: 68,
-                height: 68,
-                borderRadius: '50%',
-                border: `2px solid rgba(247, 209, 23, ${0.4 + 0.4 * pulse})`,
-                backgroundColor: 'rgba(247, 209, 23, 0.14)',
+                width: '100%',
+                height: '100%',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: TOKENS.colors.goldPrimary,
-                fontSize: 28,
-                fontWeight: 900,
+                padding: 16,
+                textAlign: 'center',
+                background:
+                  'linear-gradient(160deg, rgba(15,36,112,0.95) 0%, rgba(4,12,48,0.98) 100%)',
+                gap: 8,
               }}
             >
-              程
+              <div
+                style={{
+                  width: 68,
+                  height: 68,
+                  borderRadius: '50%',
+                  border: `2px solid rgba(247, 209, 23, ${0.4 + 0.4 * pulse})`,
+                  backgroundColor: 'rgba(247, 209, 23, 0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: TOKENS.colors.goldPrimary,
+                  fontSize: 28,
+                  fontWeight: 900,
+                }}
+              >
+                程
+              </div>
+              <div
+                style={{
+                  fontSize: 20,
+                  fontWeight: 800,
+                  color: TOKENS.colors.textPrimary,
+                }}
+              >
+                程皓醫師 PiP 槽位
+              </div>
             </div>
+          )}
+
+          {/* Subtle bottom readability gradient over bright white coat during hook opening */}
+          {hasHook && hookOverlayOpacity > 0.01 && (
             <div
               style={{
-                fontSize: 20,
-                fontWeight: 800,
-                color: TOKENS.colors.textPrimary,
+                position: 'absolute',
+                inset: 0,
+                opacity: hookOverlayOpacity,
+                background:
+                  'linear-gradient(180deg, rgba(4,12,48,0.06) 0%, rgba(4,12,48,0) 32%, rgba(4,12,48,0.58) 72%, rgba(4,12,48,0.88) 100%)',
+                pointerEvents: 'none',
               }}
-            >
-              程皓醫師 PiP 槽位
-            </div>
-          </div>
-        )}
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };

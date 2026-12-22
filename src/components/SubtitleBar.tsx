@@ -5,6 +5,8 @@ import { TOKENS } from '../theme/tokens';
 
 interface SubtitleBarProps {
   subtitles: SubtitleCue[];
+  /** Adds a subtle dark frosted backdrop when subtitles sit directly over full-width video */
+  overVideo?: boolean;
 }
 
 function parseHighlightedText(text: string): { content: string; highlight: boolean }[] {
@@ -37,7 +39,10 @@ function parseHighlightedText(text: string): { content: string; highlight: boole
   return parts;
 }
 
-export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
+export const SubtitleBar: React.FC<SubtitleBarProps> = ({
+  subtitles,
+  overVideo = false,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentSec = frame / fps;
@@ -88,7 +93,7 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
         opacity: Math.min(fadeIn, fadeOut),
         transform: `translateY(${translateY}px)`,
         fontFamily: TOKENS.font.family,
-        zIndex: 30,
+        zIndex: 45,
       }}
     >
       <div
@@ -98,8 +103,12 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({ subtitles }) => {
           lineHeight: 1.34,
           letterSpacing: '0.02em',
           color: TOKENS.colors.textPrimary,
-          textShadow: '0 4px 18px rgba(0, 0, 0, 0.85)',
+          textShadow: '0 4px 18px rgba(0, 0, 0, 0.92)',
           whiteSpace: 'pre-line',
+          padding: overVideo ? '10px 26px' : undefined,
+          borderRadius: overVideo ? 20 : undefined,
+          backgroundColor: overVideo ? 'rgba(4, 12, 48, 0.78)' : undefined,
+          border: overVideo ? '1.5px solid rgba(247, 209, 23, 0.45)' : undefined,
         }}
       >
         {segments.map((seg, i) => (
