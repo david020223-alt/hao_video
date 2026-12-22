@@ -126,7 +126,9 @@ npm run build:verified -- ep02_ajay_mitchell_acl
 
 ## 延伸閱讀與製作指南
 
+- [實戰製作問題復盤與流程優化總結（SOP v2）](docs/PRODUCTION_RETROSPECTIVE_AND_OPTIMIZATION.md)
 - [參與協作與更新指南（`CONTRIBUTING.md`）](CONTRIBUTING.md)
+- [雙語純人聲樣本與使用規範（`samples/voice/`）](samples/voice/README.md)
 - [人像與語速基準的適用範圍](docs/GOLDEN_STANDARD_AVATAR_VOICE.md)
 - [五輪工作流程深度循環優化審查報告](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
 - [HeyGen 試片、盲評、驗證與出片 SOP](docs/HEYGEN_AVATAR_SOP.md)
