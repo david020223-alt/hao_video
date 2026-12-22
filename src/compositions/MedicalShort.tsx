@@ -124,6 +124,7 @@ const SceneContent: React.FC<{
           <CaseSpotlightCard
             portrait={scene.stage.portrait}
             actionVideoSrc={scene.stage.actionVideoSrc}
+            actionImageSrc={scene.stage.actionImageSrc}
             actionVideoBadge={scene.stage.actionVideoBadge}
             caseBadge={scene.stage.caseBadge}
             caseTitle={scene.stage.caseTitle}

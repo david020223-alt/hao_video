@@ -60,6 +60,8 @@ export type StageCardConfig =
       portrait: DualPortraitItem;
       /** Optional dynamic playing basketball action clip embedded in the right card */
       actionVideoSrc?: string;
+      /** Optional static/Ken-Burns action visual embedded in the right card when no video clip is used */
+      actionImageSrc?: string;
       actionVideoBadge?: string;
       /** Right-hand structured clinical injury card */
       caseBadge: string;
