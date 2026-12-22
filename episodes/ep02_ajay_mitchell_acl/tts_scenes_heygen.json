@@ -1,7 +1,7 @@
 {
   "episodeId": "ep02_ajay_mitchell_acl",
   "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
-  "generatedAt": "2026-12-21T07:53:26.290Z",
+  "generatedAt": "2026-12-21T16:37:45.354Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -88,8 +88,8 @@
       "heygenSceneIndex": 3,
       "episodeSceneId": "anatomy",
       "chapter": "02 | 前十字與內側副韌帶解剖",
-      "traditionalSubtitleRef": "前十字韌帶在膝蓋正中央，負責拉住旋轉急停。內側副韌帶守在內側，防止膝蓋往內凹折。",
-      "ttsSafeInput": "前十字韧带在膝盖正中央，负责拉住旋转急停。内侧副韧带守在内侧，防止膝盖往内凹折。",
+      "traditionalSubtitleRef": "前十字韌帶在膝蓋正中央，負責穩定旋轉跟急停動作。內側副韌帶守在內側，防止膝蓋往內折。",
+      "ttsSafeInput": "前十字韧带在膝盖正中央，负责稳定旋转跟急停动作。内侧副韧带守在内侧，防止膝盖往内折。",
       "appliedRules": [
         "韌帶 -> 韧带",
         "內側 -> 内侧"
@@ -99,28 +99,19 @@
       "heygenSceneIndex": 4,
       "episodeSceneId": "injury_mechanism",
       "chapter": "03 | 如何受傷？",
-      "traditionalSubtitleRef": "打球高速切入急停的時候。如果腳步踩死，膝蓋突然往內塌下去又一扭。",
-      "ttsSafeInput": "打球高速切入急停的时候。如果脚步踩死，膝盖突然往内塌下去又一扭。",
+      "traditionalSubtitleRef": "打球高速切入急停的時候，如果腳步踩死、膝蓋突然往內塌、同時一扭，韌帶瞬間就會超過負荷。",
+      "ttsSafeInput": "打球高速切入急停的时候，如果脚步踩死、膝盖突然往内塌、同时一扭，韧带瞬间就会超过负荷。",
       "appliedRules": [
+        "韌帶 -> 韧带",
         "腳步 -> 脚步"
       ]
     },
     {
       "heygenSceneIndex": 5,
-      "episodeSceneId": "injury_mechanism",
-      "chapter": "03 | 如何受傷？",
-      "traditionalSubtitleRef": "力量瞬間就會爆掉！",
-      "ttsSafeInput": "力量瞬间就会爆掉。",
-      "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
-    },
-    {
-      "heygenSceneIndex": 6,
       "episodeSceneId": "dual_tear_mechanism",
       "chapter": "04 | 為何容易一起斷？",
-      "traditionalSubtitleRef": "膝蓋往內折那一瞬間，內側副韌帶先被扯傷。少了內側支撐，扭轉力全衝向正中央，前十字韌帶就跟著一起斷了！",
-      "ttsSafeInput": "膝盖往内折那一瞬间，内侧副韧带先被扯伤。少了内侧支撑，扭转力全冲向正中央，前十字韧带就跟着一起断了。",
+      "traditionalSubtitleRef": "膝蓋往內折的那一瞬間，內側副韌帶先被扯傷。少了內側支撐，扭轉力全集中到正中央，前十字韌帶就跟著一起斷了！",
+      "ttsSafeInput": "膝盖往内折的那一瞬间，内侧副韧带先被扯伤。少了内侧支撑，扭转力全集中到正中央，前十字韧带就跟着一起断了。",
       "appliedRules": [
         "內側支撐 -> 内侧支撑",
         "韌帶 -> 韧带",
@@ -129,11 +120,11 @@
       ]
     },
     {
-      "heygenSceneIndex": 7,
+      "heygenSceneIndex": 6,
       "episodeSceneId": "treatment_acute",
       "chapter": "05 | 治療一 | 急性期保護與消腫",
-      "traditionalSubtitleRef": "第一階段先戴護具，保護內側副韌帶、趕快消腫。同時早點喚醒大腿前側肌力，把膝蓋伸直的角度找回來。",
-      "ttsSafeInput": "第一阶段先戴护具，保护内侧副韧带、赶快消肿。同时早点唤醒大腿前侧肌力，把膝盖伸直的角度找回来。",
+      "traditionalSubtitleRef": "第一階段先戴護具，保護內側副韌帶、積極消腫。同時早點喚醒大腿前側肌力，把膝蓋伸直的角度找回來。",
+      "ttsSafeInput": "第一阶段先戴护具，保护内侧副韧带、积极消肿。同时早点唤醒大腿前侧肌力，把膝盖伸直的角度找回来。",
       "appliedRules": [
         "第一階段 -> 第一阶段",
         "韌帶 -> 韧带",
@@ -142,11 +133,11 @@
       ]
     },
     {
-      "heygenSceneIndex": 8,
+      "heygenSceneIndex": 7,
       "episodeSceneId": "treatment_prehab",
       "chapter": "06 | 治療二 | 保守、注射與術前復健",
-      "traditionalSubtitleRef": "好消息是內側副韌帶血流夠，多數能保守癒合。也能搭配高濃度葡萄糖，或PRP 注射輔助。",
-      "ttsSafeInput": "好消息是内侧副韧带血流够，多数能保守愈合。也能搭配高浓度葡萄糖，或P-R-P 注射辅助。",
+      "traditionalSubtitleRef": "好消息是內側副韌帶血流充足，多數能保守癒合，也能搭配高濃度葡萄糖或PRP 注射輔助。",
+      "ttsSafeInput": "好消息是内侧副韧带血流充足，多数能保守愈合，也能搭配高浓度葡萄糖或P-R-P 注射辅助。",
       "appliedRules": [
         "PRP -> P-R-P",
         "韌帶 -> 韧带",
@@ -155,45 +146,41 @@
       ]
     },
     {
-      "heygenSceneIndex": 9,
+      "heygenSceneIndex": 8,
       "episodeSceneId": "treatment_prehab",
       "chapter": "06 | 治療二 | 保守、注射與術前復健",
-      "traditionalSubtitleRef": "同時把開刀前的術前復健打好底！",
-      "ttsSafeInput": "同时把开刀前的术前复健打好底。",
+      "traditionalSubtitleRef": "同時先把術前復健打好底。",
+      "ttsSafeInput": "同时先把术前复健打好底。",
+      "appliedRules": []
+    },
+    {
+      "heygenSceneIndex": 9,
+      "episodeSceneId": "treatment_surgery",
+      "chapter": "07 | 治療三 | 前十字韌帶重建手術",
+      "traditionalSubtitleRef": "但前十字韌帶斷了很難自行癒合。職業球員要重回高強度切入，通常還是需要做前十字韌帶重建手術。",
+      "ttsSafeInput": "但前十字韧带断了很难自行愈合。职业球员要重回高强度切入，通常还是需要做前十字韧带重建手术。",
       "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
+        "韌帶 -> 韧带",
+        "癒合 -> 愈合"
       ]
     },
     {
       "heygenSceneIndex": 10,
-      "episodeSceneId": "treatment_surgery",
-      "chapter": "07 | 治療三 | 前十字韌帶重建手術",
-      "traditionalSubtitleRef": "但前十字韌帶斷了很難自己長回去。職業球員要重回高強度切入，通常還是得做前十字韌帶重建手術。",
-      "ttsSafeInput": "但前十字韧带断了很难自己长回去。职业球员要重回高强度切入，通常还是得做前十字韧带重建手术。",
+      "episodeSceneId": "summary_return",
+      "chapter": "08 | 總結 | 重返球場",
+      "traditionalSubtitleRef": "雖然這季提前結束，只要精準評估、按階段復健，把肌力練回來，還是有機會重返球場。",
+      "ttsSafeInput": "虽然这季提前结束，只要精准评估、按阶段复健，把肌力练回来，还是有机会重返球场。",
       "appliedRules": [
-        "韌帶 -> 韧带"
+        "階段復健 -> 阶段复健"
       ]
     },
     {
       "heygenSceneIndex": 11,
       "episodeSceneId": "summary_return",
       "chapter": "08 | 總結 | 重返球場",
-      "traditionalSubtitleRef": "雖然這季提前結束，只要好好評估、按階段復健。把肌力練回來，還是有機會重返球場！",
-      "ttsSafeInput": "虽然这季提前结束，只要好好评估、按阶段复健。把肌力练回来，还是有机会重返球场。",
-      "appliedRules": [
-        "階段復健 -> 阶段复健",
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
-    },
-    {
-      "heygenSceneIndex": 12,
-      "episodeSceneId": "summary_return",
-      "chapter": "08 | 總結 | 重返球場",
-      "traditionalSubtitleRef": "你打球扭到過膝蓋嗎？留言分享你的經驗！",
+      "traditionalSubtitleRef": "你打球扭到過膝蓋嗎？留言分享你的經驗。",
       "ttsSafeInput": "你打球扭到过膝盖吗？留言分享你的经验。",
-      "appliedRules": [
-        "！ -> 。 (Uf2xL9hfB04 穩重平順語氣防過度咬字)"
-      ]
+      "appliedRules": []
     }
   ]
 }

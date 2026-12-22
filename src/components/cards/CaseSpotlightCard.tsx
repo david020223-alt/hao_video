@@ -187,6 +187,7 @@ export const DualComparisonCard: React.FC<DualComparisonProps> = ({
 interface CaseSpotlightCardProps {
   portrait: DualPortraitItem;
   actionVideoSrc?: string;
+  actionImageSrc?: string;
   actionVideoBadge?: string;
   caseBadge: string;
   caseTitle: string;
@@ -204,6 +205,7 @@ interface CaseSpotlightCardProps {
 export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
   portrait,
   actionVideoSrc,
+  actionImageSrc,
   actionVideoBadge,
   caseBadge,
   caseTitle,
@@ -386,8 +388,8 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
             overflow: 'hidden',
           }}
         >
-          {/* Upper half: Full-width live playing basketball video */}
-          {actionVideoSrc && (
+          {/* Upper half: Full-width dynamic action video OR Ken-Burns editorial action visual */}
+          {(actionVideoSrc || actionImageSrc) && (
             <div
               style={{
                 position: 'relative',
@@ -399,17 +401,32 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
                 flexShrink: 0,
               }}
             >
-              <Loop durationInFrames={236}>
-                <OffthreadVideo
-                  src={staticFile(actionVideoSrc)}
-                  muted
+              {actionVideoSrc ? (
+                <Loop durationInFrames={236}>
+                  <OffthreadVideo
+                    src={staticFile(actionVideoSrc)}
+                    muted
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                </Loop>
+              ) : actionImageSrc ? (
+                <Img
+                  src={staticFile(actionImageSrc)}
                   style={{
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
+                    objectPosition: '50% 45%',
+                    transform: `scale(${interpolate(frame, [0, 540], [1.02, 1.12], {
+                      extrapolateRight: 'clamp',
+                    })})`,
                   }}
                 />
-              </Loop>
+              ) : null}
               {actionVideoBadge && (
                 <div
                   style={{
@@ -480,7 +497,7 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
               {caseSubtitle}
             </div>
 
-            {!actionVideoSrc && facts.length > 0 && (
+            {!actionVideoSrc && !actionImageSrc && facts.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
                 {facts.slice(0, 2).map((fact) => (
                   <div

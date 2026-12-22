@@ -50,7 +50,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
         {presenter.nameBadge}
       </div>
 
-      {/* Bright yellow-bordered upright upper-body PiP frame (276x358: smaller face + full white lab coat & RØDE mic torso) */}
+      {/* Bright yellow-bordered upright upper-body PiP frame (size follows theme tokens) */}
       <div
         style={{
           width: TOKENS.layout.pipWidth,
@@ -66,6 +66,8 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
         {presenter.videoSrc ? (
           <OffthreadVideo
             src={staticFile(presenter.videoSrc)}
+            muted={Boolean(presenter.audioSrc)}
+            volume={presenter.audioVolume ?? 1}
             style={{
               width: '100%',
               height: '100%',

@@ -21,6 +21,10 @@ export const RemotionRoot: React.FC = () => {
         fps={ep01.fps}
         width={TOKENS.canvas.width}
         height={TOKENS.canvas.height}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getTotalDurationInFrames(props.episode),
+          fps: props.episode.fps,
+        })}
         defaultProps={{
           episode: ep01,
           modeOverride: 'final' as const,
@@ -34,6 +38,10 @@ export const RemotionRoot: React.FC = () => {
         fps={ep01.fps}
         width={TOKENS.canvas.width}
         height={TOKENS.canvas.height}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getTotalDurationInFrames(props.episode),
+          fps: props.episode.fps,
+        })}
         defaultProps={{
           episode: ep01,
           modeOverride: 'review' as const,
@@ -60,6 +68,10 @@ export const RemotionRoot: React.FC = () => {
         fps={ep02.fps}
         width={TOKENS.canvas.width}
         height={TOKENS.canvas.height}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getTotalDurationInFrames(props.episode),
+          fps: props.episode.fps,
+        })}
         defaultProps={{
           episode: ep02,
           modeOverride: 'final' as const,
@@ -73,6 +85,10 @@ export const RemotionRoot: React.FC = () => {
         fps={ep02.fps}
         width={TOKENS.canvas.width}
         height={TOKENS.canvas.height}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getTotalDurationInFrames(props.episode),
+          fps: props.episode.fps,
+        })}
         defaultProps={{
           episode: ep02,
           modeOverride: 'review' as const,

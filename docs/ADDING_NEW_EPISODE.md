@@ -31,7 +31,7 @@ mkdir -p public/episodes/ep03_your_topic
 1. **案例人物照**：至 Wikimedia Commons 搜尋 CC BY / CC BY-SA 照片，記錄作者與授權條款。
 2. **醫學解剖插圖**：參考 `prompts/chatgpt_ai_studio_anatomy.md`，用 ChatGPT 或 Google AI Studio 生成暖米白底（`#F6F2EB`）、無文字的 3D 解剖圖（文字標註交給 `episode.json` 的 `pins` 渲染，保證繁體中文零錯字）。
 3. **動態情境 B-Roll**：參考 `prompts/google_flow_broll.md`，用 Google Flow 生成 16:9 匿名運動/生活情境影片 `.mp4`。
-4. **醫師虛擬主播**：依 `docs/HEYGEN_AVATAR_SOP.md` 匯入 HeyGen 或實拍主播 `.mp4`。
+4. **醫師虛擬主播**：依 [HeyGen 口播 SOP](HEYGEN_AVATAR_SOP.md) 登記實際 MP4。若使用外部 `audioSrc`，會自動靜音 MP4。
 
 ## 步驟 3：編輯 `episode.json`
 
@@ -50,6 +50,8 @@ mkdir -p public/episodes/ep03_your_topic
 
 字幕金字強調語法：
 - 在 `subtitles[].text` 中用全形括號 `【關鍵字】` 包住想強調的詞彙，系統會自動套用暖金色加粗樣式（括號本身不會顯示）。
+
+分鏡可選填 `ttsSegments`，只調整斷句與標點，字詞必須與對應字幕相同。詳見[範例](HEYGEN_AVATAR_SOP.md)。
 
 ## 步驟 4：在 `src/Root.tsx` 註冊新集數並輸出
 

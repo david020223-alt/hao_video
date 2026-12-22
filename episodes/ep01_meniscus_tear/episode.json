@@ -82,6 +82,9 @@
     },
     {
       "id": "anatomy",
+      "ttsSegments": [
+        "膝蓋裡面左右各有一個半月板，就像車子的避震器，專門幫你吸收衝擊、保護關節軟骨。"
+      ],
       "index": "02",
       "breadcrumb": "半月板解剖",
       "durationSec": 5.5,
@@ -274,6 +277,10 @@
     },
     {
       "id": "treatment_injection",
+      "ttsSegments": [
+        "保守治療也能搭配注射輔助修復，像是高濃度葡萄糖、PRP注射治療，或是自體骨髓注射治療。",
+        "但不是每種裂法都能靠打針長好，還是要讓醫師評估狀況。"
+      ],
       "index": "06",
       "breadcrumb": "治療二 | 增生及再生注射",
       "durationSec": 12.9,
@@ -319,6 +326,9 @@
     },
     {
       "id": "treatment_surgery",
+      "ttsSegments": [
+        "如果膝蓋已經會卡住、伸不直，就得跟醫師討論手術，而且會盡量幫你保留半月板。"
+      ],
       "index": "07",
       "breadcrumb": "治療三 | 必要時手術",
       "durationSec": 5.6,

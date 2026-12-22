@@ -14,6 +14,12 @@ raw_footage/
 private_assets/
 public/episodes/**/dr_hao_*.mp4
 public/episodes/**/google_flow_*.mp4
+
+# Private local audition exports and narration tracks
+avatar-review-*.json
+public/episodes/**/dr_hao_*.wav
+public/episodes/**/dr_hao_*.m4a
+public/episodes/**/dr_hao_*.mp3
 .media-receipts/
 *.draft.json
 *.release.json

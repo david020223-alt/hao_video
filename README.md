@@ -14,8 +14,8 @@
 2. **純淨發表級治療卡與醫療合規規範**：
    - 預設輸出即為乾淨、無「待補／審閱佔位／AI 生成動態」等內部註記字樣之發表級皇家金框治療要點卡（大字清晰呈現保守／注射／手術重點）；同時內建 `npm run validate` 自動檢查媒體路徑、時間軸連續性、字幕行數與敏感字詞。
 3. **混合式 AI 工具管線（音訊先行 × 親切微表情 × 5 輪流程優化）**：
-   - **虛擬主播與親切自然微表情**：使用 **HeyGen Creator**（`Dr. Cheng Hao Clinic` 複製聲音＋**Starfish** 亞洲語言引擎＋**Brand Glossary**），搭配 **`標準 (Avatar 6)` ＋ `更具表情的動作 = OFF`**、自然微笑半身底圖與仿 `Uf2xL9hfB04` 分段微表情提示詞，輸出 1080p 無浮水印、親切不嚴肅且嘴型自然克制的診間醫師畫面。
-   - **雙層發音聽審閘門**：算圖扣點前先免費試聽語音 → 經 **網頁版 Google AI Studio（Gemini Neon Extra High）** 審聽並更新 [`pronunciation/glossary.json`](pronunciation/glossary.json) → 零誤讀通過後才送出 HeyGen 1080p 算圖。
+   - **人像與口播**　先核對實際 Look、Mode 和聲音。純照片、真人影片分身與單純對嘴分開測試。專案產生配音稿、檢查本機輸出並合成影片，HeyGen 操作由創作者在自己的帳戶完成。
+   - **發音與節奏**　每個 scene 可用 `ttsSegments` 指定口語斷句。先聽聲音，再以同一音檔對照底圖與動作提示。用[本機盲評工具](tools/avatar-review.html)標記有疑問的時刻。
    - **醫學解剖與簡報插圖**：使用 **ChatGPT** 或 **Google AI Studio / Nano Banana** 依統一暖米白（`#F6F2EB`）教科書風格生成，並由 Remotion 疊加正圓脈動標註點與手機端超大標註字體（`36px`/`26px`）。
    - **無版權運動 B-Roll 動態**：使用 **Google Flow（Omni 1.2 Flash / Veo）** 生成匿名、無商標之切入、羽球跨步與標準 45° 側拍跳投重返球場動態短片。
    - **版權透明標示**：內建 Wikimedia Commons CC 授權標註與 `AI 動態示意` / `示意動畫` 標章。
@@ -61,7 +61,7 @@ hao_video/
 ├── episodes/
 │   └── ep02_ajay_mitchell_acl/         # 示範集數 EP02：雷霆後衛米契爾左膝 ACL + MCL 撕裂
 │       ├── episode.json                # 完整分鏡與字幕設定
-│       ├── narration_script.md         # 程皓醫師口播稿（可直接貼入 HeyGen）
+│       ├── narration_script.md         # 程皓醫師口播稿（審閱稿，送算依 tts_scenes_heygen.md）
 │       ├── narration.srt               # 時間軸字幕檔
 │       └── prompts.md                  # 本集專屬 AI 生圖與 Google Flow 提示詞
 ├── public/episodes/                    # Remotion 靜態媒體素材目錄
@@ -84,7 +84,20 @@ npm run studio
 ```
 啟動後瀏覽器會開啟 Remotion Studio，可即時逐格預覽 **`EP02-AjayMitchell-ACL-Review`**（審閱版）與 **`EP02-AjayMitchell-ACL`**（正式版）。
 
-### 3. 一鍵驗證、合成封面與輸出 `-14 LUFS` 廣播成片
+### 3. 先檢查配音與人像
+
+```bash
+npm test
+npm run validate
+npm run typecheck
+npm run prepare:tts -- ep02_ajay_mitchell_acl
+npm run avatar:plan -- ep02_ajay_mitchell_acl
+```
+
+沒有私有影片時可執行以上步驟。請依[人像測試與出片流程](docs/HEYGEN_AVATAR_SOP.md)試聽、比較與登記定稿。上面指令不會送出 HeyGen 任務，也不會更新已經產生的 MP4。請將本機盲評工具以瀏覽器直接開啟，只有下載專案後才可操作。試片、設定與評分留在 `private_assets/`。
+
+### 4. 輸出已備妥完整素材的集數
+
 ```bash
 # 靜態全檢（驗證素材路徑、時間軸、字幕行數與合規字詞）
 npm run validate
@@ -92,6 +105,8 @@ npm run validate
 # 一鍵全自動建置（validate → prepare:tts → sync:srt → tsc → bundle → IG 1:1 封面 → 1080×1920 合成 → -14 LUFS 母帶）
 npm run build:ep -- ep01_meniscus_tear
 npm run build:ep -- ep02_ajay_mitchell_acl
+# 或改用已登記的影片與正式合成模式，媒體檢查有異常就停止
+npm run build:verified -- ep02_ajay_mitchell_acl
 ```
 
 ---
@@ -111,10 +126,12 @@ npm run build:ep -- ep02_ajay_mitchell_acl
 
 ## 延伸閱讀與製作指南
 
+- [實戰製作問題復盤與流程優化總結（SOP v2）](docs/PRODUCTION_RETROSPECTIVE_AND_OPTIMIZATION.md)
 - [參與協作與更新指南（`CONTRIBUTING.md`）](CONTRIBUTING.md)
-- [**人像表情、頭部穩定度與語速黃金標準（Anchor：`Uf2xL9hfB04`，必讀）**](docs/GOLDEN_STANDARD_AVATAR_VOICE.md)
+- [雙語純人聲樣本與使用規範（`samples/voice/`）](samples/voice/README.md)
+- [人像與語速基準的適用範圍](docs/GOLDEN_STANDARD_AVATAR_VOICE.md)
 - [五輪工作流程深度循環優化審查報告](docs/FIVE_ROUND_OPTIMIZATION_AUDIT.md)
-- [HeyGen 虛擬主播與黃金標準調校 SOP](docs/HEYGEN_AVATAR_SOP.md)
+- [HeyGen 試片、盲評、驗證與出片 SOP](docs/HEYGEN_AVATAR_SOP.md)
 - [EP01 / EP02 實戰聽審與 18 場景觀眾視角 QA 紀錄](docs/AUDIO_VISUAL_QA_LOG.md)
 - [音訊先行 × Google AI Studio 聽審發音校正管線](docs/PRONUNCIATION_QA_PIPELINE.md)
 - [醫學與運動發音資料庫（`pronunciation/glossary.json`）](pronunciation/glossary.json)
