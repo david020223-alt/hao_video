@@ -5,6 +5,7 @@
   "private": false,
   "license": "MIT",
   "scripts": {
+    "media": "node publish/release.mjs",
     "studio": "remotion studio src/index.ts",
     "prepare:tts": "node scripts/prepare-tts.mjs",
     "sync:srt": "node scripts/sync-srt.mjs",

@@ -16,13 +16,13 @@ import path from 'node:path';
 
 const COMPOSITIONS = {
   ep01_meniscus_tear: {
-    videoComp: 'EP01-MeniscusTear-Review',
+    videoComp: 'EP01-MeniscusTear',
     coverComp: 'EP01-Cover',
     outMp4: 'out/ep01_meniscus_tear_shorts_final_v2.mp4',
     outCover: 'out/ep01_cover_thumb.png',
   },
   ep02_ajay_mitchell_acl: {
-    videoComp: 'EP02-AjayMitchell-ACL-Review',
+    videoComp: 'EP02-AjayMitchell-ACL',
     coverComp: 'EP02-Cover',
     outMp4: 'out/ep02_ajay_mitchell_acl_shorts_final_v2.mp4',
     outCover: 'out/ep02_cover_thumb.png',
@@ -36,6 +36,8 @@ if (!epId || !COMPOSITIONS[epId]) {
 }
 
 const spec = COMPOSITIONS[epId];
+if (!Object.hasOwn(COMPOSITIONS, epId) || spec.videoComp.endsWith('-Review')) throw Error('正式版不可使用 Review composition');
+fs.mkdirSync('out', { recursive: true });
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const run = (cmd, args, label) => {
   console.log(`\n[build-episode] >>> ${label}`);

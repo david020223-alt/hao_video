@@ -14,3 +14,7 @@ raw_footage/
 private_assets/
 public/episodes/**/dr_hao_*.mp4
 public/episodes/**/google_flow_*.mp4
+.media-receipts/
+*.draft.json
+*.release.json
+.env*

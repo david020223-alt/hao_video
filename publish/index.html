@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程皓醫師｜短影音發文台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Microsoft JhengHei",sans-serif;background:#eff4f7;color:#102744}
+header{background:#091d36;color:white;border-bottom:4px solid #ffd139;padding:23px max(5%,calc(50% - 590px))}
+header b{color:#ffd139;font-size:14px;letter-spacing:.12em}h1{font-size:26px;margin:3px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:17px}
+main{max-width:1220px;padding:18px;margin:auto;display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+section{background:white;padding:22px;border-radius:15px;margin-bottom:15px;box-shadow:0 4px 22px #0d244409}
+label{display:block;font-weight:bold;font-size:14px;margin:11px 0}
+input,textarea,select{display:block;width:100%;border:1px solid #bdcfda;background:#f8fafc;border-radius:7px;padding:10px;font-family:inherit;font-size:15px;line-height:1.55;color:inherit}
+input[type=checkbox]{display:inline;width:auto}textarea{resize:vertical}button,.btn{display:inline-block;text-decoration:none;font:inherit;font-size:14px;font-weight:bold;cursor:pointer;background:#075e67;color:white;padding:9px 15px;border:0;border-radius:8px;margin:3px}
+button.alt,.btn{color:#103a57;background:#e1eff5}a{color:#075e67;overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo>*{min-width:0}
+canvas,img{width:100%;height:auto;border-radius:9px}#front,#end{max-width:235px}
+.note,small{font-size:14px;color:#486079}#state{background:#fff3ca;padding:10px 14px;border-radius:7px;font-size:14px}#state.ok{background:#ceefe6}
+summary{font-weight:bold;cursor:pointer}#posts article{border-top:1px solid #dae5eb;padding:6px 0 14px}#posts textarea{font-size:14px}
+@media(max-width:780px){main{display:block;padding:10px}section{padding:16px}.duo{gap:8px}}
+</style>
+<header><b>DR. CHENG HAO　 /　 好動人生</b><h1>短影音發文台</h1>編輯本集 → 產生封面與文案 → 官網預覽 → 審核與發文</header>
+<main><div>
+<section><h2>01　建立本集</h2>
+<button id="blank">新增一集</button><button id="demo" class="alt">載入 EP03 範例</button><button id="save">下載工作草稿</button>
+<label>開啟工作草稿或 hao_video 的 episode.json<input id="load" type="file" accept=".json"></label>
+<small>只在本機操作。離開前請下載草稿，成片另存。匯入製作檔後須另填衛教文與授權。</small>
+<div class="duo"><label>系列<input id="series"></label><label>集數<input id="ep"></label></div>
+<label>網址代稱（小寫英文、數字、連字號）<input id="slug"></label>
+<div class="duo"><label>文章日期<input id="date" type="date"></label><label>分類<select id="category"><option value="sports-injury">運動傷害及疼痛</option><option value="weight-management">體重控制及減重</option><option value="training">運動訓練</option><option value="hyperbaric-oxygen">高壓氧治療</option></select></label></div>
+<label>官網標題<input id="title"></label>
+<div class="duo"><label>封面上行<input id="line1" maxlength="12"></label><label>封面下行<input id="line2" maxlength="12"></label></div>
+<label>開場問句<input id="hook"></label><label>事件摘要<textarea id="summary" rows="3" maxlength="200"></textarea></label>
+<label>觀眾可以怎麼做<textarea id="point" rows="3"></textarea></label>
+<label>主題標籤<input id="tags"></label>
+<label>素材來源、署名和 AI 說明<textarea id="credit" rows="2"></textarea></label>
+</section>
+<section><h2>02　官網專業圖文</h2>
+<label>情境圖或解剖圖（橫幅會置中裁切，請預覽）<input type="file" accept="image/png,image/jpeg,image/webp" id="art"></label>
+<canvas id="wide" width="1200" height="630"></canvas>
+<label>圖片替代文字<input id="alt"></label>
+<label>文章（小標以 ## 和空格開頭，段落分行）<textarea id="body" rows="15"></textarea></label>
+<label>研究圖表，每行「指標 | 人數 | 分母」，選填<textarea id="metrics" rows="2"></textarea></label>
+<label>每行「來源名稱 | https 網址」<textarea id="refs" rows="5"></textarea></label>
+<label>YouTube Shorts 連結或影片 ID，可稍後回填<input id="youtube"></label>
+<button id="export">匯出官網與發文資料</button>
+<p class="note">預設為草稿。先匯出測試，待 YouTube 可播放後再填連結，重新匯出更新。匯出不會公開任何內容。</p>
+</section>
+<section><h2>03　核對成片</h2><input type="file" id="movie" accept="video/mp4">
+<video id="player" controls style="max-width:100%;max-height:420px" hidden></video>
+<p id="status">尚未選擇成片</p>
+<label><input type="checkbox" id="review"> 已逐段核對醫療資訊、來源、用字、授權及 AI 揭露</label>
+<label><input type="checkbox" id="final"> 確認為正式版，已檢查字幕、片頭、片尾及音量</label>
+<label><input type="checkbox" id="links"> 官網與各帳號首頁導流已用手機實測</label>
+<div id="state" role="status"></div>
+</section></div><div>
+<section><h2>04　短片視覺</h2>
+<div class="duo"><div><canvas id="front" width="1080" height="1920"></canvas><button data-pic="front">下載直式封面</button></div><div><canvas id="end" width="1080" height="1920"></canvas><button data-pic="end">下載導流片尾</button></div></div>
+<p class="note">主標題避開右側按鈕與底部字幕。YouTube 請在手機 App 從影片內選封面影格。</p>
+<details><summary>頻道橫幅、頭像與首頁連結</summary><p><a download href="YouTube.jpg">YouTube 頻道橫幅 2560 × 1440</a></p><img src="YouTube.jpg" alt="程皓醫師好動人生頻道橫幅"><a download href="Facebook.jpg">Facebook 粉專封面 1640 × 720</a>
+<p>IG 與 TikTok 建議沿用官網白袍照作頭像。簡介可寫「程皓醫師｜運動醫學・疼痛治療・體重管理　看每集圖文、追蹤 FB ↓」。</p>
+<div id="bio"></div></details></section>
+<section><h2>05　各平台貼文與上架紀錄</h2>
+<small>官網上線後才啟用下方連結。IG 限動另貼當集網址。若帳號無網站欄，保留網址與粉專搜尋詞。</small>
+<div id="posts"></div><button id="txt">下載全部文案與上架紀錄</button>
+</section></div></main>
+<script>
+const sample={"series":"球星急診室","ep":"EP03","slug":"goga-pectoral-tendon","category":"sports-injury","date":"2026-12-23","title":"胸大肌肌腱斷裂後，多久能回球場？從 Goga Bitadze 的傷勢談起","line1":"胸大肌肌腱","line2":"斷裂了！","hook":"胸前一聲「啪」，還能抬手就沒事嗎？","summary":"魔術隊中鋒 Goga Bitadze 在比賽中受傷，球隊公布左側胸大肌肌腱斷裂，本季提前結束。為什麼受傷的位置在胸前，瘀青卻可能出現在手臂？","point":"如果受傷後推人、夾手突然沒力，或腋下前緣左右不對稱，先停下來，盡快找運動醫學科或骨科評估。","tags":"#胸大肌 #運動傷害 #籃球 #運動醫學","credit":"封面為 AI 示意圖，非球員本人。","body":"## 打球時，胸大肌在做什麼？\n\n把球從胸前用力傳出去，或伸手把籃板球收回胸前，都需要胸大肌幫忙。它從鎖骨、胸骨和肋軟骨附近往外延伸，肌腱接到上臂的肱骨，協助手臂往身體靠攏及向內旋轉。肌肉用力時若同時被快速拉長，肌肉與肌腱就可能受傷。\n\n魔術隊在 2026 年 12 月 20 日公告，Bitadze 在前一天對亞特蘭大的比賽中受傷，MRI 確認左側胸大肌肌腱斷裂。球隊公告沒有交代肌腱確切斷點，光靠比賽畫面也無法確認當下的受力方式。\n\n## 為什麼要看腋下和上臂？\n\n胸大肌肌腱靠近腋下前緣。受傷後，瘀血可能出現在胸前，也可能沿著上臂內側往下延伸。有人會覺得胸前突然被扯了一下，接著發現腋下前緣的輪廓變平，推門或把手臂往內夾時使不上力。\n\n手能舉高，只能說明部分動作還做得到。若出現上述變化，請先停止訓練，避免反覆用伏地挺身測試，盡快就醫。\n\n## 一定要開刀嗎？\n\n醫師會檢查胸肌輪廓與力量，必要時安排超音波或涵蓋胸大肌與肌腱附著處的 MRI，釐清受傷位置、撕裂範圍與肌腱回縮程度。一般肩關節 MRI 的範圍可能看不完整。\n\n部分撕裂或肌肉本體受傷，有機會透過保護和漸進復健恢復。若肌腱從肱骨端完全斷裂，且希望回到高強度運動，宜及早與骨科討論修補手術的效益與風險。\n\n## 回到球場，和回到原來的水準差在哪裡？\n\n一篇系統性回顧整理了接受胸大肌肌腱修補手術的研究。在有回報重返運動的 149 人中，134 人重返運動，平均約 6.1 個月。另有 128 人提供運動水準資料，其中 95 人回到受傷前的水準。兩組的分母不同。\n\n能開始傳球、能完成整堂訓練、能在對抗中搶籃板，是三個不同的目標。術後先保護修補處，再依醫療團隊安排恢復活動度與肌力，最後逐步加入專項動作和身體接觸。這些研究並非專門追蹤 NBA 球員，無法用平均值預測 Bitadze 的復出日期。","refs":"魔術隊傷情公告（2026-12-20） | https://cdn-uat.nba.com/news/goga-bitadze-orlando-magic-to-miss-remainder-of-season\nLong 等人，胸大肌受傷的診斷與處置（2022） | https://pmc.ncbi.nlm.nih.gov/articles/PMC9797018/\nYu 等人，胸大肌肌腱修補後重返運動的系統性回顧（2019） | https://pubmed.ncbi.nlm.nih.gov/30543493/","youtube":"","alt":"籃球員抱住左側胸前的情境插畫，橘色光圈提示不適區域。","chart":[["重返運動",134,149],["回到傷前水準",95,128]]};
+const $=id=>document.getElementById(id), fb='https://www.facebook.com/profile.php?id=100090796624852',base='https://drhaohao.com';
+const fields=Object.keys(sample).filter(k=>k!=='chart');
+const platforms={facebook:'Facebook Reels',instagram:'Instagram Reels',youtube:'YouTube Shorts',tiktok:'TikTok'};
+const go={facebook:'https://business.facebook.com/',instagram:'https://www.instagram.com/',youtube:'https://studio.youtube.com/',tiktok:'https://www.tiktok.com/upload'};
+function target(p,slug){return base+(slug?'/articles/'+slug+'/':'/videos/')+'?utm_source='+p+'&utm_medium=social&utm_campaign='+(slug||'video_hub')+'&utm_content='+(slug?'post':'profile')}
+function copyFor(e,p){
+ const action={facebook:'追蹤本粉專，下集繼續聊。',instagram:'收藏這支 Reels，點個人檔案連結看完整圖文與 FB 粉專。',youtube:'點頻道首頁的連結，找本集圖文和 Facebook 粉專。',tiktok:'到 drhaohao.com 找「衛教影音」，FB 搜尋「程皓醫師 好動人生」。'};
+ const intro={facebook:[e.hook,e.summary,e.point],instagram:[e.hook,e.point,e.summary],youtube:[e.summary,e.point],tiktok:[e.hook,e.point]};
+ return [...intro[p],e.series+' '+e.ep+'｜程皓醫師',action[p],
+ '官網圖文 '+target(p,e.slug)+'\nFacebook '+fb,e.credit,'一般衛教，個別情況請就醫評估。',e.tags+(p==='youtube'?' #Shorts':'')].join('\n\n')
+}
+function videoId(s){
+ if(!s||/^[\w-]{11}$/.test(s))return s;
+ const u=new URL(s);if(u.protocol!=='https:')throw Error('YouTube 連結需為 https');
+ const h=u.hostname.replace(/^(www|m)\./,'');
+ const v=h==='youtu.be'?u.pathname.slice(1):h==='youtube.com'?(u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(shorts|embed)\/([\w-]+)\/?$/)?.[2]):'';
+ if(!v||!/^[-\w]{11}$/.test(v))throw Error('請確認 YouTube 連結');return v
+}
+function get(){return Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))}
+function draw(c,s,x,y,size,max,color='#fff'){c.fillStyle=color;c.font='900 '+size+'px "Microsoft JhengHei",sans-serif';c.fillText(s,x,y,max)}
+let picture='',photo=null,complete=false,mediaURL='',generation=0;
+function paint(e){
+ for(const key of ['wide','front','end']){
+ const a=$(key),c=a.getContext('2d'),w=a.width,h=a.height;
+ const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#0b3875');bg.addColorStop(1,'#050d23');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ const gold='#ffdb35';
+ if(key!=='end'&&photo){
+ const hh=key==='wide'?630:1080,scale=Math.max(w/photo.width,hh/photo.height);
+ c.save();c.beginPath();c.rect(0,0,w,hh);c.clip();c.drawImage(photo,(w-photo.width*scale)/2,(hh-photo.height*scale)/2,photo.width*scale,photo.height*scale);c.restore();
+ }
+ if(key==='wide')continue;
+ if(key==='front'){
+ const shade=c.createLinearGradient(0,520,0,1080);shade.addColorStop(0,'#06143000');shade.addColorStop(1,'#061430');c.fillStyle=shade;c.fillRect(0,520,w,560);
+ c.fillStyle='#061430';c.fillRect(0,1080,w,840);
+ c.fillStyle=gold;c.fillRect(78,757,694,96);draw(c,e.series+'  '+e.ep,103,824,55,636,'#071d38');
+ draw(c,e.line1,72,1040,137,796);draw(c,e.line2,72,1210,137,796,gold);
+ draw(c,'程皓醫師  /  好動人生',80,1370,54,795);
+ }else{
+ draw(c,e.series+'   '+e.ep,80,620,56,780,gold);draw(c,'看完整圖文',77,825,116,804);
+ draw(c,'drhaohao.com',80,971,94,795,gold);draw(c,'官網選「衛教影音」',80,1070,59,790);
+ draw(c,'Facebook 搜尋',80,1240,52,760,'#90e5e8');draw(c,'程皓醫師 好動人生',80,1350,75,805)
+ }
+ c.fillStyle=gold;c.fillRect(80,1440,155,10)
+ }
+}
+const channels=Object.keys(platforms);
+function saveFile(name,value){
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(value instanceof Blob?value:new Blob([value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function asData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function setPic(src){
+ let token=++generation;picture='';photo=null;update();
+ if(!src)return;
+ let i=new Image();i.onload=()=>{if(token!==generation)return;photo=i;picture=src;update()};
+ i.onerror=()=>{if(token===generation)alert('請重新選擇 JPEG 或 PNG 圖片')};i.src=src
+}
+const posts=()=>Object.fromEntries(channels.map(p=>[p,{caption:$(p+'Caption').value,url:$(p+'Link').value}]));
+function update(reset=true){
+ const e=get();paint(e);
+ if(reset){
+  $('review').checked=$('links').checked=$('final').checked=false;
+  for(const p of channels)$(p+'Caption').value=copyFor(e,p)
+ }
+ check();
+}
+function check(){
+ const e=get(),missing=[];
+ if(!e.slug||!e.title||!e.body||!e.refs||!photo)missing.push('圖文資料');
+ if(!complete)missing.push('直式 MP4');
+ if(!$('review').checked)missing.push('醫療與授權');
+ if(!$('final').checked)missing.push('成片檢查');
+ if(!$('links').checked)missing.push('導流實測');
+ try{if(!videoId(e.youtube))missing.push('YouTube 連結')}catch{missing.push('正確的 YouTube 連結')}
+ $('state').className=missing.length?'':'ok';$('state').textContent=missing.length?'待補　'+missing.join('、'):'檢核完成，尚未送出。請核對各帳號與發文紀錄。'
+}
+function apply(e){
+ for(const k of fields)$(k).value=typeof e[k]==='string'?e[k]:'';
+ $('metrics').value=(e.chart||[]).map(r=>r.join(' | ')).join('\n');
+ $('movie').value=$('art').value='';$('player').hidden=true;$('player').removeAttribute('src');if(mediaURL)URL.revokeObjectURL(mediaURL);
+ complete=false;$('status').textContent='尚未選擇成片';
+ setPic(e===sample?'sample.jpg':/^data:image\/(jpeg|png|webp);base64,/.test(e.picture)?e.picture:'');
+ for(const p of channels)$(p+'Link').value=e.posts?.[p]?.url||'';
+}
+function bundle(work=false){
+ const e=get();
+ if(!work){
+ if(!e.series||!e.ep)throw Error('請填寫系列和集數');
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug))throw Error('請修正網址代稱');
+ for(const k of fields)if(k!=='youtube'&&!e[k])throw Error('尚缺欄位 '+k);
+ if(!photo)throw Error('請選擇圖片');
+ e.youtube=videoId(e.youtube);
+ for(const ref of e.refs.split('\n'))if(!/^.+\|\s*https:\/\//.test(ref))throw Error('請核對參考資料格式');
+ }
+ e.chart=$('metrics').value.trim().split('\n').filter(Boolean).map(s=>{const [a,b,c]=s.split('|');return [a.trim(),Number(b),Number(c)]});
+ e.picture=work?picture:$('wide').toDataURL('image/jpeg',.9);
+ e.reviewed=$('review').checked&&$('final').checked&&complete;
+ e.linksTested=$('links').checked;
+ const file=$('movie').files[0];if(file&&complete)e.master={name:file.name,size:file.size};
+ e.posts=posts();return e
+}
+for(const p of channels){
+ $('bio').insertAdjacentHTML('beforeend','<p><b>'+platforms[p]+'</b><br>'+target(p)+'</p>');
+ $('posts').insertAdjacentHTML('beforeend','<article><h3>'+platforms[p]+'</h3><textarea readonly rows="8" id="'+p+'Caption" aria-label="'+p+' 文案"></textarea><button id="'+p+'Copy">複製文案</button><a target="_blank" rel="noopener" class="btn" href="'+go[p]+'">開啟平台 ↗</a><label>發布後回填貼文網址<input type="url" id="'+p+'Link"></label></article>');
+ $(p+'Copy').onclick=async ev=>{const btn=ev.currentTarget;try{await navigator.clipboard.writeText($(p+'Caption').value);btn.textContent='已複製'}catch{$(p+'Caption').select();btn.textContent='請按 Ctrl+C'}setTimeout(()=>btn.textContent='複製文案',2000)}
+}
+$('bio').insertAdjacentHTML('beforeend','<p>Facebook 粉專<br>'+fb+'</p>');
+for(const k of [...fields,'metrics'])$(k).oninput=()=>update();
+for(const k of ['review','final','links'])$(k).onchange=check;
+$('art').onchange=async()=>{if($('art').files[0])setPic(await asData($('art').files[0]))};
+const fresh=()=>({series:'球星急診室',category:'sports-injury',date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})});
+$('blank').onclick=()=>{if(confirm('清空目前資料並新增一集？請先下載草稿。'))apply(fresh())};
+$('demo').onclick=()=>{if(confirm('以 EP03 取代畫面中的資料？'))apply(sample)};
+$('load').onchange=async()=>{try{
+ const f=$('load').files[0];if(!f)return;const a=JSON.parse(await f.text());
+ if(!('slug' in a)&&!a.id)throw Error('無法辨識的工作檔');
+ if(!confirm('以這份資料取代目前畫面？'))return;
+ apply(a.slug?a:{...fresh(),slug:a.id.replaceAll('_','-'),ep:a.episodeTag,title:a.title,line1:a.heroTitleWhite,line2:a.heroTitleGold,hook:a.cover?.hookLine1});
+}catch(err){alert(err.message)}finally{$('load').value=''}};
+$('movie').onchange=()=>{const f=$('movie').files[0],v=$('player');complete=false;$('final').checked=false;check();
+ if(mediaURL)URL.revokeObjectURL(mediaURL);if(!f)return;
+ v.hidden=false;v.onerror=()=>{$('status').textContent='無法播放';complete=false;check()};
+ v.onloadedmetadata=()=>{complete=f.type==='video/mp4'&&v.videoWidth===1080&&v.videoHeight===1920&&v.duration>=3&&v.duration<=90&&!/review/i.test(f.name);
+ $('status').textContent=f.name+' · '+v.videoWidth+' × '+v.videoHeight+' · '+v.duration.toFixed(1)+' 秒'+(complete?'，仍需人工核對版本':'，請用本流程的 1080 × 1920 正式版 MP4，3–90 秒');check()};v.src=mediaURL=URL.createObjectURL(f)};
+for(const b of document.querySelectorAll('[data-pic]'))b.onclick=()=>$(b.dataset.pic).toBlob(blob=>saveFile(b.dataset.pic+'.jpg',blob),'image/jpeg',.94);
+for(const id of ['save','export'])$(id).onclick=async()=>{try{
+ const e=bundle(id==='save');if(id==='save'&&e.picture==='sample.jpg'){const a=document.createElement('canvas');a.width=photo.width;a.height=photo.height;a.getContext('2d').drawImage(photo,0,0);e.picture=a.toDataURL('image/jpeg',.95)}
+ saveFile((e.slug||'new')+(id==='save'?'.draft':'.release')+'.json',JSON.stringify(e,null,2))
+}catch(err){alert(err.message)}};
+$('txt').onclick=()=>saveFile('captions.txt',get().title+'\n\n'+channels.map(p=>platforms[p]+'\n'+$(p+'Caption').value+'\n\n首頁 '+target(p)+'\n上架紀錄 '+$(p+'Link').value).join('\n\n'));
+apply(sample)
+</script></html>
