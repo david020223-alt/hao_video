@@ -9,7 +9,7 @@ import { send,fields } from './release.mjs';
 const markup=readFileSync(new URL('index.html',import.meta.url),'utf8');
 const nodes=new Map();
 function element(id){
- if(!nodes.has(id))nodes.set(id,{value:'',files:[],insertAdjacentHTML(){},removeAttribute(){},
+ if(!nodes.has(id))nodes.set(id,{value:'',setCustomValidity(){},files:[],insertAdjacentHTML(){},removeAttribute(){},
  getContext:()=>({createLinearGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){},save(){},restore(){},beginPath(){},rect(){},clip(){},drawImage(){}}),
  toDataURL:()=> 'data:image/jpeg;base64,AA=='});
  return nodes.get(id);
@@ -18,15 +18,17 @@ const ctx=vm.createContext({URL,document:{getElementById:element,querySelectorAl
 const run=code=>vm.runInContext(code,ctx);
 run(markup.split('<script>')[1].split('</script>')[0]);
 const e=run('bundle()');
-test('範例與四平台文案',()=>{
+test('範例與五平台文案',()=>{
  assert.equal(e.reviewed,false);
  assert.equal(e.chart[1][2],128);
- for(const p of ['facebook','instagram','youtube','tiktok']){
+ for(const p of ['facebook','instagram','youtube','tiktok','threads']){
    const data=fields(e,p,'test','true');
    assert.equal(data['platform[]'],p);
    assert.match(e.posts[p].caption,/100090796624852/);
    assert.ok(e.posts[p].caption.includes('utm_source='+p));
  }
+ assert.equal(fields(e,'threads','test','true').threads_title,e.posts.threads.caption);
+ assert.throws(()=>fields({...e,posts:{threads:{caption:e.posts.threads.caption+'A'.repeat(500)}}},'threads','test','true'),/500/);
  assert.equal(fields(e,'youtube','test','true').privacyStatus,'unlisted');
  assert.equal(fields(e,'facebook','test','true').facebook_page_id,'100090796624852');
  assert.equal(run("videoId('https://youtube.com/shorts/abc123_XYZ0?si=x')"),'abc123_XYZ0');

@@ -13,6 +13,7 @@
 | Facebook Reels | https://drhaohao.com/videos/?utm_source=facebook&utm_medium=social&utm_campaign=video_hub&utm_content=profile | 以粉專身分上傳，首則留言再放本集官網連結，檢查是否能點。 |
 | Instagram Reels | https://drhaohao.com/videos/?utm_source=instagram&utm_medium=social&utm_campaign=video_hub&utm_content=profile | 使用直式封面，調整格線裁切。分享限動時加入當集連結貼紙。若另發 FB，關閉同步分享。 |
 | YouTube Shorts | https://drhaohao.com/videos/?utm_source=youtube&utm_medium=social&utm_campaign=video_hub&utm_content=profile | 在手機 YouTube App 取片頭影格。說明與留言的網址不能直接點，口播請指向頻道首頁。 |
+| Threads | https://drhaohao.com/videos/?utm_source=threads&utm_medium=social&utm_campaign=video_hub&utm_content=profile | 確認已切到 @drchenghao，保留當集圖文與粉專網址。若 IG 已同步就不要重發。 |
 | TikTok | https://drhaohao.com/videos/?utm_source=tiktok&utm_medium=social&utm_campaign=video_hub&utm_content=profile | 發布前選取片頭影格，依帳號可用欄位設定網站，無欄位則用搜尋提示。 |
 
 ## 每一集
@@ -42,7 +43,7 @@ npm run check
 npm run build
 ```
 
-6. 照官網既有部署方式上線。先確認未登入的手機可開啟官網、播放及跳轉粉專，再將 YouTube 影片改為公開。依序發布其他三平台，或用下方選配工具。貼回各平台的永久網址，下載更新的工作草稿與上架紀錄。發布後隔天及第七天，比較各平台觀看、分享、收藏、官網來源與粉專新增追蹤。各平台計數定義不同，建議比較同平台前幾集。
+6. 照官網既有部署方式上線。先確認未登入的手機可開啟官網、播放及跳轉粉專，再將 YouTube 影片改為公開。依序發布其他四平台，或用下方選配工具。貼回各平台的永久網址，下載更新的工作草稿與上架紀錄。發布後隔天及第七天，比較各平台觀看、分享、收藏、官網來源與粉專新增追蹤。各平台計數定義不同，建議比較同平台前幾集。
 
 ## 選配代發
 
@@ -52,7 +53,7 @@ npm run build
 npm run media -- plan episode.release.json
 ```
 
-**send 會真實送出影片與文案到第三方。** 格式為 `npm run media -- send episode.release.json ready.mp4 平台 帳號代稱 AI標示`。帳號代稱必須和環境變數相同。最後一個參數依內容填 true 或 false。YouTube 限不公開列出，其他三者會對外發布。第一次選 youtube 時，YouTube 欄位與上架紀錄須為空。上傳後請依第 4–6 步回填並更新網站。其餘平台可選 facebook、instagram 或 tiktok，一次一個，須重新匯出已勾選導流實測的資料。請在後台確認成片與 AI 標示。
+**send 會真實送出影片與文案到第三方。** 格式為 `npm run media -- send episode.release.json ready.mp4 平台 帳號代稱 AI標示`。帳號代稱必須和環境變數相同。最後一個參數依內容填 true 或 false。YouTube 限不公開列出，其他四者會對外發布。第一次選 youtube 時，YouTube 欄位與上架紀錄須為空。上傳後請依第 4–6 步回填並更新網站。其餘平台可選 facebook、instagram、tiktok 或 threads，一次一個，須重新匯出已勾選導流實測的資料。請在後台確認成片與 AI 標示。
 
 每次送出會在 .media-receipts 建立本機收據，用 `npm run media -- status 請求編號` 查狀態。請求受理後還要確認實際發布結果。若中斷，先查後台與收據，確認完全沒有成功才移走該筆收據。請在同一部電腦的同一份專案操作，避免跨裝置重送。此檢查僅核對檔名和大小，送出前仍應核對內容。
 

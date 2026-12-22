@@ -5,17 +5,20 @@ import { randomUUID } from 'node:crypto';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const networks=['youtube','facebook','instagram','tiktok'];
+const networks=['youtube','facebook','instagram','tiktok','threads'];
 const api='https://api.upload-post.com/api/';
 export function fields(e,p,user,ai) {
   assert(networks.includes(p));
-  const caption=e.posts[p].caption;
+  const caption=e.posts[p]?.caption;
+  assert(caption,'請使用新版發文台重新匯出五平台文案');
+  if(p==='threads')assert([...caption].length<=500,'Threads 文案請縮短至 500 字');
   assert(caption.includes('utm_source='+p+'&')&&caption.includes('100090796624852')&&caption.includes('/articles/'+e.slug+'/'),'導流欄位不完整');
   const common={user,'platform[]':p,title:e.title,async_upload:'true',external_id:e.slug+'-'+p};
   const custom={
     youtube:{youtube_title:e.title,youtube_description:caption,privacyStatus:'unlisted',embeddable:'true',containsSyntheticMedia:ai},
     facebook:{facebook_page_id:'100090796624852',facebook_title:e.title,facebook_description:caption,facebook_media_type:'REELS',facebook_is_ai_generated:ai},
     instagram:{instagram_description:caption,media_type:'REELS',thumb_offset:'100',is_ai_generated:ai},
+    threads:{threads_title:caption},
     tiktok:{tiktok_title:caption,privacy_level:'PUBLIC_TO_EVERYONE',cover_timestamp:'100',is_aigc:ai,disable_inbox_fallback:'true'}
   };
   return {...common,...custom[p]};
@@ -24,7 +27,7 @@ function inspect(file) {
  const info=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',path.resolve(file)],{encoding:'utf8'}));
  const v=info.streams.find(s=>s.codec_type==='video');
  assert(v?.width===1080&&v.height===1920&&info.streams.some(s=>s.codec_type==='audio'),'需要直式 1080×1920、有音軌的影片');
- assert(Number(info.format.duration)>=3&&Number(info.format.duration)<=90,'這套四平台流程採用 3–90 秒成片');
+ assert(Number(info.format.duration)>=3&&Number(info.format.duration)<=90,'這套五平台流程採用 3–90 秒成片');
  return info.format.duration;
 }
 function compose(input,front,end,out) {
