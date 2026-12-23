@@ -26,6 +26,8 @@
     "avatar:verify": "node scripts/avatar-run.mjs verify",
     "avatar:inspect": "node scripts/inspect-presenter.mjs",
     "validate:media": "node scripts/validate-episode.mjs --require-media",
+    "validate:templates": "node scripts/validate-templates.mjs",
+    "new:from-template": "node scripts/new-episode-from-template.mjs",
     "build:verified": "node scripts/build-episode.mjs --verified"
   },
   "dependencies": {

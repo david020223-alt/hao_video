@@ -1,0 +1,411 @@
+{
+  "id": "08_oblique_strain",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "腹斜肌拉傷",
+  "heroTitleGold": "揮棒就抽痛！",
+  "seriesBadge": "球星急診室｜腹斜肌／核心側腹拉傷",
+  "title": "腹斜肌／核心側腹拉傷（Oblique Strain）｜棒球・網球・高爾夫常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/08_oblique_strain/injury.jpg",
+      "topBadge": "球星急診室｜棒球",
+      "hookHeadline": "猛力揮棒側腹一抽！",
+      "hookSublineGold": "為什麼連呼吸都會痛？"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "猛力揮棒側腹一抽！",
+    "hookLine2Gold": "為什麼連呼吸都會痛？",
+    "subBadge": "棒球・網球・高爾夫・腹斜肌／核心側腹拉傷",
+    "athleteImageSrc": "templates/injuries/08_oblique_strain/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/08_oblique_strain/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "棒球｜最新傷情",
+          "imageSrc": "templates/injuries/08_oblique_strain/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/08_oblique_strain/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "爆發旋轉撕裂",
+        "caseTitle": "側腹腹斜肌拉傷",
+        "caseSubtitle": "打者與投手常客・急著揮棒最易復發",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "側腹腹斜肌拉傷",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "棒球・網球・高爾夫",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "猛力揮棒側腹一抽！",
+        "line2Gold": "為什麼連呼吸都會痛？"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "全力一揮棒側腹突然一抽\n為什麼連【深呼吸跟翻身】都會痛？"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】揮棒扭轉拉傷\n進了傷兵名單，元凶就是【腹斜肌】"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "腹斜肌／核心側腹拉傷解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/08_oblique_strain/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜腹斜肌／核心側腹拉傷正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 76,
+            "yPct": 30,
+            "targetXPct": 56,
+            "targetYPct": 36,
+            "label": "下緣肋骨附著點",
+            "sublabel": "旋轉拉扯最常撕裂處",
+            "tone": "coral",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 76,
+            "yPct": 64,
+            "targetXPct": 58,
+            "targetYPct": 56,
+            "label": "內外腹斜肌",
+            "sublabel": "揮棒投球核心引擎",
+            "tone": "gold",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "下緣肋骨附著點",
+        "line2Gold": "內外腹斜肌"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "【腹斜肌】斜斜連在肋骨下緣跟骨盆之間\n是揮棒、投球與網球揮拍的【核心引擎】"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "所有下半身傳上來的爆發扭力\n都要靠它轉化成球棒跟球拍速度"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/08_oblique_strain/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜腹斜肌／核心側腹拉傷常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 34,
+            "targetXPct": 44,
+            "targetYPct": 52,
+            "label": "腹內斜肌撕裂",
+            "sublabel": "肋骨下緣劇烈抽痛",
+            "tone": "coral",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 22,
+            "yPct": 72,
+            "targetXPct": 46,
+            "targetYPct": 66,
+            "label": "軀幹旋轉剪力",
+            "sublabel": "打擊扭轉超載拉傷",
+            "tone": "gold",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "核心扭轉三大瞬間",
+        "pills": [
+          {
+            "label": "全力揮棒扭腰",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "跨步投球爆發",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "網球強力反拍",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "揮棒或大力抽球那一瞬間\n如果胸椎跟髖關節太緊、轉不開"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "扭力全卡在側腹肋骨下緣\n【腹內斜肌】就很容易直接扯傷"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "腹斜肌拉傷｜典型症狀",
+        "statusBadge": "",
+        "bullets": [
+          "側腹靠近下肋骨處突然刺痛、像被針扎",
+          "咳嗽、深呼吸、翻身起床或轉腰都會痛",
+          "輕壓肋骨下緣有明顯局部壓痛點"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "肋骨下緣刺痛",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "深呼吸翻身痛",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "切忌帶傷硬揮",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "拉傷後不只沒辦法扭腰揮棒\n連咳嗽、大笑或早上起床都超痛"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "最忌諱剛稍微不痛就硬揮\n腹斜肌一復發休養期常直接翻倍！"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療原則｜完全修復不搶快",
+        "statusBadge": "",
+        "bullets": [
+          "急性期完全停止揮棒與爆發扭轉動作",
+          "以超音波確認分級，先練無痛核心抗旋轉穩定",
+          "中度撕裂可評估 PRP 輔助軟組織修復"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "停止爆發旋轉",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "抗旋轉核心復健",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "這類傷幾乎不用開刀\n但急性期一定要【完全停掉爆發扭轉】"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "先練無痛的核心抗旋轉穩定\n中度撕裂也可評估【PRP】幫助癒合"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "復出時程與防復發關鍵",
+        "statusBadge": "",
+        "bullets": [
+          "職棒統計平均缺陣約 3–6 週（視分級而定）",
+          "復發率偏高，須從空揮、T 座到實戰漸進加量",
+          "同步檢視髖關節與胸椎活動度，別讓腰腹代償"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "徹底消痛",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "胸椎髖部解鎖",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "漸進恢復揮棒",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "職棒統計平均需要【3 到 6 週】恢復\n一定要從空揮、T 座循序加回強度"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "把胸椎跟髖關節活動度打開\n才不會下次一揮又拉傷側腹！"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_return.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你揮棒或揮拍拉傷過側腹嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你揮棒或打網球時側腹拉傷過嗎？\n留言告訴程皓醫師！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

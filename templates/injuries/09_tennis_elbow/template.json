@@ -1,0 +1,411 @@
+{
+  "id": "09_tennis_elbow",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "網球肘",
+  "heroTitleGold": "為何一直好不了？",
+  "seriesBadge": "球星急診室｜網球肘（肱骨外上髁炎）",
+  "title": "網球肘（肱骨外上髁炎）（Tennis Elbow (Lateral Epicondylitis)）｜網球・羽球・匹克球・日常常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/09_tennis_elbow/injury.jpg",
+      "topBadge": "球星急診室｜網球",
+      "hookHeadline": "手肘外側痛到連杯子都拿不穩？",
+      "hookSublineGold": "不打網球也會中標！"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "手肘外側痛到連杯子都拿不穩",
+    "hookLine2Gold": "不打網球也會中標！",
+    "subBadge": "網球・羽球・匹克球・日常・網球肘（肱骨外上髁炎）",
+    "athleteImageSrc": "templates/injuries/09_tennis_elbow/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/09_tennis_elbow/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "網球｜最新傷情",
+          "imageSrc": "templates/injuries/09_tennis_elbow/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/09_tennis_elbow/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "伸腕肌腱退化過載",
+        "caseTitle": "網球肘（肱骨外上髁炎）",
+        "caseSubtitle": "伸腕短肌肌腱微撕裂・慢性退化",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "網球肘（肱骨外上髁炎）",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "網球・羽球・匹克球・日常",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "手肘外側痛到連杯子都拿不穩？",
+        "line2Gold": "不打網球也會中標！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "手肘外側痛到連杯子都拿不穩？\n其實【不打網球】也很容易得網球肘！"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】反覆反拍震動負荷\n引發頑固的【網球肘】肱骨外上髁炎"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "網球肘解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/09_tennis_elbow/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜網球肘（肱骨外上髁炎）正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 26,
+            "targetXPct": 35,
+            "targetYPct": 58,
+            "label": "肱骨外上髁",
+            "sublabel": "手肘外側骨突痛點",
+            "tone": "coral",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 76,
+            "yPct": 30,
+            "targetXPct": 56,
+            "targetYPct": 62,
+            "label": "伸腕肌群",
+            "sublabel": "控制手腕上翹與握力",
+            "tone": "gold",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "肱骨外上髁",
+        "line2Gold": "伸腕肌群"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "前臂背面這群【伸腕肌肉】\n全部匯聚成一條肌腱，鎖在手肘外側骨頭上"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "每次握拍、轉手腕或提重物\n張力都會直接拉扯這個小附著點"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/09_tennis_elbow/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜網球肘（肱骨外上髁炎）常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 26,
+            "targetXPct": 36,
+            "targetYPct": 58,
+            "label": "伸腕肌腱退化區",
+            "sublabel": "微撕裂反覆累積",
+            "tone": "coral",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 76,
+            "yPct": 30,
+            "targetXPct": 58,
+            "targetYPct": 60,
+            "label": "握拍震動負荷",
+            "sublabel": "單反切球最吃力",
+            "tone": "gold",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大誘發動作",
+        "pills": [
+          {
+            "label": "反拍擊球甩腕",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "拍線過緊震手",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "長期提重滑鼠",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "打網球反拍、羽球或匹克球切球\n如果拍線太緊又習慣只靠手腕硬甩"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "肌腱長期超過負荷、來不及修復\n就會從發炎變成【慢性肌腱退化】"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "網球肘｜典型警訊",
+        "statusBadge": "",
+        "bullets": [
+          "手肘外側骨頭按壓劇痛，常痠延伸到前臂",
+          "擰毛巾、轉門把、提水壺或端咖啡杯都無力刺痛",
+          "打反拍、匹克球切球瞬間手肘外側一陣電痛"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "肘外側壓痛",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "擰毛巾無力",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "反拍擊球刺痛",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "手肘外側骨頭一壓就痛\n連擰毛巾、轉門把、提水壺都會刺痛"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "很多人貼藥布、吃消炎藥好像好一點\n一拿球拍就馬上復發！"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "精準治療｜告別只吃消炎藥",
+        "statusBadge": "",
+        "bullets": [
+          "網球肘本質是「肌腱退化」，光休息吃藥易復發",
+          "離心伸腕訓練（Tyler Twist）重建肌腱強度",
+          "頑固慢性痛搭配體外震波、高濃度葡萄糖或 PRP 注射"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "離心伸腕訓練",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "震波／PRP 修復",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "因為本質是肌腱退化\n最關鍵是做【伸腕離心訓練】刺激肌腱重生"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "拖太久的慢性網球肘\n可搭配【體外震波】、葡萄糖或【PRP 注射】修復"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "裝備調整與重返球場",
+        "statusBadge": "",
+        "bullets": [
+          "檢查握把尺寸、調降穿線磅數減少手肘震動",
+          "強化肩胛與核心，別只靠手腕硬甩發力",
+          "多數經系統治療 6–12 週顯著改善、免開刀"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "練離心肌腱",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "調拍線防震",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "無痛回球場",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "同時把球拍磅數調軟、握把換合手\n善用核心帶動揮拍分攤手肘壓力"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "多數不需要開刀\n6 到 12 週就能找回無痛握力！"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep01_meniscus_tear/google_flow_badminton.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你擰毛巾或打球手肘外側會痛嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你擰毛巾或打反拍手肘外側會痛嗎？\n留言告訴程皓醫師！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

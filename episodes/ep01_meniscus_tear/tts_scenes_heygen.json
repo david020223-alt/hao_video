@@ -1,7 +1,7 @@
 {
   "episodeId": "ep01_meniscus_tear",
   "title": "打球膝蓋又卡又痛？半月板為什麼那麼難好？籃球、羽球、網球、匹克球族必看！",
-  "generatedAt": "2026-12-21T10:50:35.548Z",
+  "generatedAt": "2026-12-23T09:21:58.030Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -56,6 +56,42 @@
       "category": "medical_acronym",
       "observedError": "有時會被讀成單字而非字母",
       "verifiedFix": "使用連字號拆音節 P-R-P"
+    },
+    {
+      "term": "UCL",
+      "displayZh": "尺側副韌帶",
+      "ttsReplacement": "尺侧副韧带",
+      "heygenPronunciation": "尺侧副韧带",
+      "category": "medical_acronym",
+      "observedError": "中文口播夾雜英文 UCL 容易生硬，改唸全中文尺側副韌帶最自然",
+      "verifiedFix": "畫面可標註 UCL，口播全面改唸「尺侧副韧带」"
+    },
+    {
+      "term": "TFCC",
+      "displayZh": "三角纖維軟骨",
+      "ttsReplacement": "三角纤维软古",
+      "heygenPronunciation": "三角纤维软古",
+      "category": "medical_acronym",
+      "observedError": "口播唸 T-F-C-C 較長且易黏連，軟骨亦容易四聲破音",
+      "verifiedFix": "口播改用中文「三角纤维软古」或拆音節 T-F-C-C"
+    },
+    {
+      "term": "SLAP",
+      "displayZh": "肩關節上唇撕裂",
+      "ttsReplacement": "肩关节上唇撕裂",
+      "heygenPronunciation": "肩关节上唇撕裂",
+      "category": "medical_acronym",
+      "observedError": "中英夾雜易斷句",
+      "verifiedFix": "口播改用中文「肩关节上唇撕裂」最自然清楚"
+    },
+    {
+      "term": "ATFL",
+      "displayZh": "前距腓韌帶",
+      "ttsReplacement": "前距腓韧带",
+      "heygenPronunciation": "前距腓韧带",
+      "category": "medical_acronym",
+      "observedError": "英文縮寫不易被一般球友聽懂",
+      "verifiedFix": "口播使用「外踝前距腓韧带」或「外踝韧带」"
     }
   ],
   "scenes": [

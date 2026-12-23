@@ -1,0 +1,411 @@
+{
+  "id": "12_plantar_fasciitis",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "足底筋膜炎",
+  "heroTitleGold": "踩地如針刺！",
+  "seriesBadge": "球星急診室｜足底筋膜炎",
+  "title": "足底筋膜炎（Plantar Fasciitis）｜羽球・籃球・跑步・久站常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/12_plantar_fasciitis/injury.jpg",
+      "topBadge": "球星急診室｜羽球",
+      "hookHeadline": "早上第一步踩地像踩針？",
+      "hookSublineGold": "足底筋膜炎別只靠拉筋！"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "早上第一步踩地像踩針",
+    "hookLine2Gold": "足底筋膜炎別只靠拉筋！",
+    "subBadge": "羽球・籃球・跑步・久站・足底筋膜炎",
+    "athleteImageSrc": "templates/injuries/12_plantar_fasciitis/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/12_plantar_fasciitis/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "羽球｜最新傷情",
+          "imageSrc": "templates/injuries/12_plantar_fasciitis/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/12_plantar_fasciitis/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "反覆墊步跨步過載",
+        "caseTitle": "足底筋膜炎（足跟內側痛）",
+        "caseSubtitle": "足底筋膜微撕裂退化・常拖成慢性痛",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "足底筋膜炎（足跟內側痛）",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "羽球・籃球・跑步・久站",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "早上第一步踩地像踩針？",
+        "line2Gold": "足底筋膜炎別只靠拉筋！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "早上起床第一步\n腳跟就痛得像【踩到針】一樣？"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】高強度墊步跨步負荷\n引發折磨人的【足底筋膜炎】"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "足底筋膜炎解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/12_plantar_fasciitis/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜足底筋膜炎正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 78,
+            "yPct": 26,
+            "targetXPct": 70,
+            "targetYPct": 74,
+            "label": "跟骨內側起點",
+            "sublabel": "承重拉扯最痛處",
+            "tone": "coral",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 24,
+            "yPct": 28,
+            "targetXPct": 48,
+            "targetYPct": 65,
+            "label": "足底筋膜弓弦",
+            "sublabel": "撐起足弓吸收衝擊",
+            "tone": "gold",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "跟骨內側起點",
+        "line2Gold": "足底筋膜弓弦"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "【足底筋膜】像一條厚實的弓弦\n從腳跟底下往前拉住整個足弓吸收衝擊"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "每次跨步落地或踮腳起動\n張力都會集中在腳跟內側起點"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/12_plantar_fasciitis/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜足底筋膜炎常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 78,
+            "yPct": 26,
+            "targetXPct": 66,
+            "targetYPct": 73,
+            "label": "足跟附著處退化",
+            "sublabel": "微撕裂與增厚發炎",
+            "tone": "coral",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 24,
+            "yPct": 28,
+            "targetXPct": 48,
+            "targetYPct": 66,
+            "label": "足弓緩衝超載",
+            "sublabel": "墊步跨步反覆拉扯",
+            "tone": "gold",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "羽球跑跳三大誘因",
+        "pills": [
+          {
+            "label": "頻繁墊步急停",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "小腿過緊牽拉",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "足底肌力不足",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "打羽球頻繁墊步跨步、長跑或球鞋鞋底磨平\n加上小腿太緊一直往後扯"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "足底筋膜反覆微撕裂退化\n就會越變越厚、一踩就劇痛"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "足底筋膜炎｜典型警訊",
+        "statusBadge": "",
+        "bullets": [
+          "早上起床第一步或久坐站起，足跟內側劇烈針刺痛",
+          "走幾分鐘好像緩解，但打完球或走久又更痛",
+          "單純換軟鞋墊沒練足底肌力，容易反覆發作"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "早起第一步刺痛",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "久坐起身又痛",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "單靠換鞋易復發",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "最經典就是【早起第一步】或久坐起身最痛\n走開一點以為沒事，打完球又爆痛"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "如果只靠買軟鞋墊沒強化足底\n常常拖半年都好不了！"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "進階治療｜肌力＋震波＋精準注射",
+        "statusBadge": "",
+        "bullets": [
+          "縮足訓練＋毛巾踮腳高負荷強化足底筋膜耐受度",
+          "同步放鬆小腿與阿基里斯腱，減少跟骨拉力",
+          "慢性頑固痛可搭配體外震波、高濃度葡萄糖或 PRP 修復"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "毛巾踮腳練筋膜",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "震波／注射修復",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "除了放鬆小腿跟足底滾球\n最有效的是【毛巾墊腳趾提踵】練強筋膜耐受力"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "頑固慢性足底痛\n搭配【體外震波】或高濃度葡萄糖、【PRP】效果更好"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "實戰保養與重返球場",
+        "statusBadge": "",
+        "bullets": [
+          "90% 以上透過系統保守治療即可明顯改善",
+          "挑選足弓支撐佳、中底未塌陷的專業羽球／運動鞋",
+          "早起先在床上勾腳伸展 30 秒再下床踩地"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "放鬆小腿",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "練強足底",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "輕盈回球場",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "超過九成患者靠系統復健就能大幅改善\n別忘了定期檢查球鞋中底支撐"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "早起先勾腳伸展再下床\n讓每一步都回到輕盈無痛！"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep01_meniscus_tear/google_flow_badminton.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你早起第一步腳跟會刺痛嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你早上起床第一步腳跟會像踩針一樣痛嗎？\n留言告訴程皓醫師！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

@@ -60,6 +60,42 @@
       "category": "medical_acronym",
       "observedError": "有時會被讀成單字而非字母",
       "verifiedFix": "使用連字號拆音節 P-R-P"
+    },
+    {
+      "term": "UCL",
+      "displayZh": "尺側副韌帶",
+      "ttsReplacement": "尺侧副韧带",
+      "heygenPronunciation": "尺侧副韧带",
+      "category": "medical_acronym",
+      "observedError": "中文口播夾雜英文 UCL 容易生硬，改唸全中文尺側副韌帶最自然",
+      "verifiedFix": "畫面可標註 UCL，口播全面改唸「尺侧副韧带」"
+    },
+    {
+      "term": "TFCC",
+      "displayZh": "三角纖維軟骨",
+      "ttsReplacement": "三角纤维软古",
+      "heygenPronunciation": "三角纤维软古",
+      "category": "medical_acronym",
+      "observedError": "口播唸 T-F-C-C 較長且易黏連，軟骨亦容易四聲破音",
+      "verifiedFix": "口播改用中文「三角纤维软古」或拆音節 T-F-C-C"
+    },
+    {
+      "term": "SLAP",
+      "displayZh": "肩關節上唇撕裂",
+      "ttsReplacement": "肩关节上唇撕裂",
+      "heygenPronunciation": "肩关节上唇撕裂",
+      "category": "medical_acronym",
+      "observedError": "中英夾雜易斷句",
+      "verifiedFix": "口播改用中文「肩关节上唇撕裂」最自然清楚"
+    },
+    {
+      "term": "ATFL",
+      "displayZh": "前距腓韌帶",
+      "ttsReplacement": "前距腓韧带",
+      "heygenPronunciation": "前距腓韧带",
+      "category": "medical_acronym",
+      "observedError": "英文縮寫不易被一般球友聽懂",
+      "verifiedFix": "口播使用「外踝前距腓韧带」或「外踝韧带」"
     }
   ],
   "phraseRules": [
@@ -242,6 +278,66 @@
       "tts": "伸直的角度",
       "observedError": "EP02 AI Studio Neon Extra High 實測「伸直角度」有短停頓切斷語氣，加「的」最連貫",
       "fixType": "phrasing_segmentation_fix"
+    },
+    {
+      "source": "髕骨肌腱炎",
+      "tts": "髌骨肌腱炎",
+      "observedError": "繁體「髕」字在語音模型中極易誤讀或停頓",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "髕腱炎",
+      "tts": "髌腱炎",
+      "observedError": "繁體「髕」字易破音",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "跳躍膝",
+      "tts": "跳跃膝",
+      "observedError": "繁體「躍」字轉簡體較穩",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "膕繩肌",
+      "tts": "腘绳肌",
+      "observedError": "罕見繁體「膕」字極易讀錯，建議口播亦可用「大腿后侧肌群」",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "尺側副韌帶",
+      "tts": "尺侧副韧带",
+      "observedError": "統一轉簡體防「側／韌」誤讀",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "旋轉肌袖",
+      "tts": "旋转肌袖",
+      "observedError": "統一轉簡體防「轉」聲調飄移",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "肱骨外上髁炎",
+      "tts": "肱骨外上髁炎",
+      "observedError": "「髁」為醫學字，配音前務必試聽確認唸作 kē",
+      "fixType": "medical_audit_watch"
+    },
+    {
+      "source": "三角纖維軟骨",
+      "tts": "三角纤维软古",
+      "observedError": "「軟骨」易誤讀為四聲「軟固」，沿用已驗證同音字「软古」",
+      "fixType": "homophone_tone_fix"
+    },
+    {
+      "source": "體外震波",
+      "tts": "体外震波",
+      "observedError": "繁體「體」轉簡體防語氣卡頓",
+      "fixType": "simplified_glyph"
+    },
+    {
+      "source": "足底筋膜炎",
+      "tts": "足底筋膜炎",
+      "observedError": "常見衛教詞，保持標準簡繁一致",
+      "fixType": "standard_medical"
     }
   ],
   "charFallbacks": {
@@ -277,7 +373,6 @@
     "負": "负",
     "責": "责",
     "穩": "稳",
-    "旋": "旋",
     "轉": "转",
     "則": "则",
     "蓋": "盖",
@@ -288,9 +383,7 @@
     "變": "变",
     "腳": "脚",
     "間": "间",
-    "塌": "塌",
     "龐": "庞",
-    "剪": "剪",
     "會": "会",
     "發": "发",
     "當": "当",
@@ -309,10 +402,8 @@
     "喚": "唤",
     "頭": "头",
     "機": "机",
-    "伸": "伸",
     "豐": "丰",
     "數": "数",
-    "透": "透",
     "癒": "愈",
     "開": "开",
     "復": "复",
@@ -327,15 +418,12 @@
     "讓": "让",
     "畫": "画",
     "點": "点",
-    "精": "精",
     "準": "准",
     "評": "评",
     "與": "与",
-    "客": "客",
     "觀": "观",
     "測": "测",
     "試": "试",
-    "仍": "仍",
     "勢": "势",
     "歸": "归",
     "場": "场",
@@ -345,7 +433,6 @@
     "體": "体",
     "隨": "随",
     "傷": "伤",
-    "害": "害",
     "衝": "冲",
     "擊": "击",
     "軟": "软",
@@ -359,8 +446,6 @@
     "訓": "训",
     "練": "练",
     "擔": "担",
-    "臀": "臀",
-    "群": "群",
     "慮": "虑",
     "況": "况",
     "顯": "显",
@@ -379,13 +464,11 @@
     "錯": "错",
     "讀": "读",
     "語": "语",
-    "音": "音",
     "採": "采",
     "並": "并",
     "戰": "战",
     "無": "无",
     "獨": "独",
-    "立": "立",
     "鬆": "松",
     "處": "处",
     "僅": "仅",
@@ -418,7 +501,26 @@
     "驗": "验",
     "納": "纳",
     "掛": "挂",
-    "告": "告",
-    "網": "网"
+    "網": "网",
+    "髕": "髌",
+    "躍": "跃",
+    "膕": "腘",
+    "繩": "绳",
+    "纖": "纤",
+    "維": "维",
+    "擠": "挤",
+    "夾": "夹",
+    "熱": "热",
+    "痠": "酸",
+    "脹": "胀",
+    "緩": "缓",
+    "離": "离",
+    "縮": "缩",
+    "揮": "挥",
+    "殺": "杀",
+    "傳": "传",
+    "撿": "捡",
+    "彎": "弯",
+    "彈": "弹"
   }
 }

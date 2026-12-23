@@ -1,0 +1,411 @@
+{
+  "id": "06_rotator_cuff",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "旋轉肌袖",
+  "heroTitleGold": "舉手就卡痛？",
+  "seriesBadge": "球星急診室｜肩膀旋轉肌袖撕裂／夾擠",
+  "title": "肩膀旋轉肌袖撕裂／夾擠（Rotator Cuff Tear & Impingement）｜棒球・羽球・網球・排球常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/06_rotator_cuff/injury.jpg",
+      "topBadge": "球星急診室｜棒球",
+      "hookHeadline": "舉手殺球投球就卡痛？",
+      "hookSublineGold": "小心旋轉肌袖拉警報！"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "舉手殺球投球就卡痛",
+    "hookLine2Gold": "小心旋轉肌袖拉警報！",
+    "subBadge": "棒球・羽球・網球・排球・肩膀旋轉肌袖撕裂／夾擠",
+    "athleteImageSrc": "templates/injuries/06_rotator_cuff/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/06_rotator_cuff/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "棒球｜最新傷情",
+          "imageSrc": "templates/injuries/06_rotator_cuff/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/06_rotator_cuff/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "過肩夾擠過負荷",
+        "caseTitle": "旋轉肌袖肌腱撕裂／夾擠",
+        "caseSubtitle": "棘上肌最常受損・夜間壓痛警訊",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "旋轉肌袖肌腱撕裂／夾擠",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "棒球・羽球・網球・排球",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "舉手殺球投球就卡痛？",
+        "line2Gold": "小心旋轉肌袖拉警報！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "每次殺球、發球或投球\n手一舉高肩膀就【卡卡刺痛】？"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】過肩負荷超標\n出現【旋轉肌袖夾擠與撕裂】"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "肩膀旋轉肌袖撕裂／夾擠解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/06_rotator_cuff/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜肩膀旋轉肌袖撕裂／夾擠正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 22,
+            "targetXPct": 56,
+            "targetYPct": 20,
+            "label": "肩峰骨弓",
+            "sublabel": "過肩舉手易狹窄夾擠",
+            "tone": "gold",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 78,
+            "yPct": 36,
+            "targetXPct": 58,
+            "targetYPct": 31,
+            "label": "棘上肌肌腱",
+            "sublabel": "旋轉肌袖最常受傷處",
+            "tone": "coral",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "肩峰骨弓",
+        "line2Gold": "棘上肌肌腱"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "【旋轉肌袖】由四條深層肌肉組成\n像四隻手把肩關節穩穩抓在窩裡"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "最上面的【棘上肌】卡在骨頭窄縫中\n是過肩運動最常被磨傷的位置"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/06_rotator_cuff/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜肩膀旋轉肌袖撕裂／夾擠常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 20,
+            "targetXPct": 39,
+            "targetYPct": 23,
+            "label": "肩峰下夾擠區",
+            "sublabel": "反覆摩擦發炎腫脹",
+            "tone": "gold",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 22,
+            "yPct": 68,
+            "targetXPct": 38,
+            "targetYPct": 32,
+            "label": "肌腱撕裂缺口",
+            "sublabel": "外展舉手無力刺痛",
+            "tone": "coral",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大過肩傷肩動作",
+        "pills": [
+          {
+            "label": "羽球高遠殺球",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "棒球高速投球",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "網球高拋發球",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "不管是棒球投球、羽球殺球還是網球發球\n都需要反覆高舉過肩發力"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "如果肩胛骨控制不好又圓肩\n肌腱就會一直被肩峰摩擦夾擠甚至撕裂"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "旋轉肌袖受損｜典型症狀",
+        "statusBadge": "",
+        "bullets": [
+          "手臂側舉 60–120 度時明顯「疼痛弧」卡痛",
+          "晚上睡覺壓到患側肩膀會痛醒",
+          "舉手拿東西、扣內衣或大力揮拍明顯無力"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "舉手疼痛弧",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "夜間側睡痛醒",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "過肩發力無力",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "最典型就是手舉到一半出現【疼痛弧】\n晚上側睡壓到還會痛醒"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "別以為只是五十肩硬拉\n有撕裂時亂拉反而越扯越大洞！"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療策略｜肩胛穩定與精準修復",
+        "statusBadge": "",
+        "bullets": [
+          "先矯正圓肩與肩胛骨控制，打開肩峰下空間",
+          "彈力帶外旋訓練強化旋轉肌袖耐力",
+          "肌腱發炎或部分撕裂可評估超音波導引 PRP／葡萄糖"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "肩胛穩定訓練",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "超音波精準注射",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "多數夾擠跟小撕裂不用開刀\n先練【肩胛穩定】跟彈力帶外旋肌力"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "搭配高解析超音波確認病灶\n也可評估高濃度葡萄糖或【PRP 注射】輔助"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "何時需手術？復健目標",
+        "statusBadge": "",
+        "bullets": [
+          "多數夾擠與小範圍部分撕裂可保守改善",
+          "全層撕裂合併明顯無力須評估關節鏡修補",
+          "肩關節外旋／內旋肌力平衡才算安全回場"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "打開肩峰空間",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "練穩肩胛",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "無痛全力揮拍",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "只有全層撕裂又明顯無力\n才需要討論關節鏡微創縫合手術"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "把肩胛跟旋轉肌練穩\n就能找回無痛又俐落的揮拍發力！"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep01_meniscus_tear/google_flow_badminton.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你打球舉手或側睡肩膀會痛嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你打球舉手或晚上側睡壓到肩膀會痛嗎？\n留言告訴程皓醫師！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

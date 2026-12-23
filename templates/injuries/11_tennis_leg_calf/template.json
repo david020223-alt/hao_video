@@ -1,0 +1,411 @@
+{
+  "id": "11_tennis_leg_calf",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "網球腿",
+  "heroTitleGold": "小腿突然像被踢！",
+  "seriesBadge": "球星急診室｜網球腿（小腿內側腓腸肌拉傷）",
+  "title": "網球腿（小腿內側腓腸肌拉傷）（Tennis Leg (Medial Gastrocnemius Tear)）｜網球・羽球・籃球・跑步常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/11_tennis_leg_calf/injury.jpg",
+      "topBadge": "球星急診室｜網球",
+      "hookHeadline": "打球像背後被狠踢一腳？",
+      "hookSublineGold": "小心是「網球腿」拉傷！"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "打球像背後被狠踢一腳",
+    "hookLine2Gold": "小心是「網球腿」拉傷！",
+    "subBadge": "網球・羽球・籃球・跑步・網球腿（小腿內側腓腸肌拉傷）",
+    "athleteImageSrc": "templates/injuries/11_tennis_leg_calf/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/11_tennis_leg_calf/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "網球｜最新傷情",
+          "imageSrc": "templates/injuries/11_tennis_leg_calf/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/11_tennis_leg_calf/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "啟動蹬地撕裂",
+        "caseTitle": "網球腿（內側腓腸肌撕裂）",
+        "caseSubtitle": "常與阿基里斯腱混淆・超音波秒鑑別",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "網球腿（內側腓腸肌撕裂）",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "網球・羽球・籃球・跑步",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "打球像背後被狠踢一腳？",
+        "line2Gold": "小心是「網球腿」拉傷！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "打球打到一半\n小腿突然像【被人從後面狠踢一腳】？"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】急停啟動拉傷小腿\n這就是球友超常見的【網球腿】"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "網球腿解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/11_tennis_leg_calf/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜網球腿（小腿內側腓腸肌拉傷）正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 34,
+            "targetXPct": 47,
+            "targetYPct": 42,
+            "label": "內側腓腸肌",
+            "sublabel": "小腿肚內側爆發肌",
+            "tone": "coral",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 76,
+            "yPct": 64,
+            "targetXPct": 49,
+            "targetYPct": 57,
+            "label": "肌腱交界處",
+            "sublabel": "網球腿最常扯裂點",
+            "tone": "gold",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "內側腓腸肌",
+        "line2Gold": "肌腱交界處"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "【網球腿】傷在【小腿肚內側的腓腸肌】\n位置比阿基里斯腱高出一大截"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "因為症狀很像阿基里斯腱斷裂\n現場很多人會嚇到以為自己斷筋了"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/11_tennis_leg_calf/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜網球腿（小腿內側腓腸肌拉傷）常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 46,
+            "targetXPct": 47,
+            "targetYPct": 54,
+            "label": "小腿肚內側撕裂",
+            "sublabel": "高於阿基里斯腱",
+            "tone": "coral",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 76,
+            "yPct": 74,
+            "targetXPct": 51,
+            "targetYPct": 74,
+            "label": "下方跟腱完整",
+            "sublabel": "超音波可快速區分",
+            "tone": "gold",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "網球腿發生瞬間",
+        "pills": [
+          {
+            "label": "膝蓋伸直跨步",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "前腳掌瞬間蹬起",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "小腿內側啪一聲",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "打網球、羽球或籃球突然加速啟動\n膝蓋打直、腳踝又猛力往後一蹬"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "內側腓腸肌在拉長狀態瞬間爆出力\n就把肌腱交界處直接扯裂"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "網球腿｜鑑別與警訊",
+        "statusBadge": "",
+        "bullets": [
+          "小腿肚內側突然劇痛，像被球打到或被踢一腳",
+          "常與阿基里斯腱斷裂混淆，痛點位置較高",
+          "若小腿持續緊脹發熱，須超音波排除血腫或靜脈栓塞"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "小腿肚劇痛",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "與跟腱斷裂鑑別",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "超音波查血腫",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "當下常會轉頭看是誰踢你\n接著小腿肚快速腫脹、甚至整片瘀青"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "只要做一次【高解析超音波】\n就能立刻確認跟腱沒斷、評估撕裂大小"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療原則｜幾乎免開刀、防硬拉筋",
+        "statusBadge": "",
+        "bullets": [
+          "急性期壓迫消腫、短暫墊高腳跟減輕拉扯，切勿硬拉筋",
+          "若肌間積血明顯，可由超音波導引抽吸加速消腫",
+          "進入亞急性期循序加入提踵離心訓練，必要時輔以 PRP"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "忌急性期硬拉筋",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "超音波引導修護",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "好消息是網球腿【幾乎不用開刀】\n但前幾天千萬別硬拉筋或猛揉推拿"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "如果積血較大可用超音波抽除\n中度撕裂也可搭配【PRP】縮短復原期"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "復健期程與重返球場",
+        "statusBadge": "",
+        "bullets": [
+          "網球腿預後遠比阿基里斯腱斷裂佳，幾乎免開刀",
+          "輕中度約 3–6 週可恢復慢跑與球類移動",
+          "單腳提踵次數與對側接近、跳躍不痛再全力打球"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "超音波確診",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "循序練提踵",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "3–6 週回場",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "按階段練回【單腳提踵肌力】\n多數 3 到 6 週就能重回球場"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "打球前記得動態暖身小腿\n就能大大降低網球腿找上門！"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep01_meniscus_tear/google_flow_badminton.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你打球小腿突然像被踢過嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你打網球或羽球遇過小腿突然「啪」一聲嗎？\n留言告訴程皓醫師！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "id": "03_achilles_tendon",
+  "seriesTitle": "球星急診室",
+  "episodeTag": "EPXX",
+  "heroTitleWhite": "阿基里斯腱",
+  "heroTitleGold": "斷裂警訊！",
+  "seriesBadge": "球星急診室｜阿基里斯腱斷裂／肌腱炎",
+  "title": "阿基里斯腱斷裂／肌腱炎（Achilles Tendon Rupture & Tendinopathy）｜籃球・羽球・網球常見傷病解析",
+  "mode": "final",
+  "fps": 30,
+  "presenter": {
+    "nameBadge": "程皓醫師 | 運動醫學",
+    "videoSrc": "",
+    "fallbackPortraitSrc": "episodes/ep02_ajay_mitchell_acl/dr_hao_clinic_warm_halfbody.jpg",
+    "objectPosition": "50% 0%",
+    "scale": 1.05,
+    "audioSrc": "",
+    "audioVolume": 1,
+    "hookIntro": {
+      "durationSec": 3.5,
+      "layout": "split_top_visual",
+      "topImageSrc": "templates/injuries/03_achilles_tendon/injury.jpg",
+      "topBadge": "球星急診室｜籃球",
+      "hookHeadline": "第一步啟動像被踢？",
+      "hookSublineGold": "阿基里斯腱最怕這瞬間！"
+    }
+  },
+  "audioBed": {
+    "src": "audio/hao_clinical_calm_bed.mp3",
+    "volume": 0.145,
+    "fadeOutSec": 2.2
+  },
+  "cover": {
+    "hookLine1": "第一步啟動像被踢",
+    "hookLine2Gold": "阿基里斯腱最怕這瞬間！",
+    "subBadge": "籃球・羽球・網球・阿基里斯腱斷裂／肌腱炎",
+    "athleteImageSrc": "templates/injuries/03_achilles_tendon/injury.jpg",
+    "anatomyImageSrc": "templates/injuries/03_achilles_tendon/anatomy.jpg",
+    "athleteObjectPosition": "50% 25%"
+  },
+  "scenes": [
+    {
+      "id": "hook_case",
+      "index": "01",
+      "breadcrumb": "球星傷情直擊",
+      "durationSec": 11.5,
+      "showHeader": true,
+      "showPiP": true,
+      "showPiPBadge": true,
+      "stage": {
+        "type": "case_spotlight",
+        "portrait": {
+          "name": "【替換球星姓名】",
+          "meta": "籃球｜最新傷情",
+          "imageSrc": "templates/injuries/03_achilles_tendon/injury.jpg",
+          "topBadge": "最新傷情",
+          "creditLine1": "替換為 Wikimedia Commons CC 授權球星照",
+          "creditLine2": "並標註作者與授權條款"
+        },
+        "actionImageSrc": "templates/injuries/03_achilles_tendon/anatomy.jpg",
+        "actionVideoBadge": "傷勢部位示意",
+        "caseBadge": "爆發力蹬地斷裂",
+        "caseTitle": "阿基里斯腱完全斷裂",
+        "caseSubtitle": "黃金期評估手術・復健約 9–12 個月",
+        "facts": [
+          {
+            "label": "確診傷勢",
+            "value": "阿基里斯腱完全斷裂",
+            "highlight": true
+          },
+          {
+            "label": "好發運動",
+            "value": "籃球・羽球・網球",
+            "highlight": false
+          }
+        ],
+        "footerNote": "資料來源：球隊傷病公告（衛教科普整理）"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "第一步啟動像被踢？",
+        "line2Gold": "阿基里斯腱最怕這瞬間！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "啟動第一步突然像【被踢一腳】？\n阿基里斯腱最怕這個瞬間！"
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7,
+          "text": "歡迎來到【球星急診室】\n我是運動醫學科【程皓醫師】"
+        },
+        {
+          "startSec": 7,
+          "endSec": 11.5,
+          "text": "【球星案例槽位】在爆發啟動時\n不幸遭遇【阿基里斯腱斷裂】"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "index": "02",
+      "breadcrumb": "阿基里斯腱斷裂／肌腱炎解剖構造",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/03_achilles_tendon/anatomy.jpg",
+        "topBadge": "解剖示意",
+        "disclaimer": "示意圖｜阿基里斯腱斷裂／肌腱炎正常解剖示意，非個別球員檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 28,
+            "targetXPct": 50,
+            "targetYPct": 34,
+            "label": "小腿三頭肌",
+            "sublabel": "爆發蹬地動力來源",
+            "tone": "gold",
+            "delaySec": 0.4
+          },
+          {
+            "xPct": 76,
+            "yPct": 68,
+            "targetXPct": 50,
+            "targetYPct": 66,
+            "label": "阿基里斯腱",
+            "sublabel": "人體最粗壯肌腱",
+            "tone": "coral",
+            "delaySec": 2.2
+          }
+        ]
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "小腿三頭肌",
+        "line2Gold": "阿基里斯腱"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "【阿基里斯腱】是人體最粗的肌腱\n負責把小腿爆發力傳到腳跟"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "但跟骨上方 4 到 6 公分處血流較少\n是最容易退化跟斷裂的脆弱帶"
+        }
+      ]
+    },
+    {
+      "id": "injury_mechanism",
+      "index": "03",
+      "breadcrumb": "怎麼受傷？力學機制",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "anatomy",
+        "imageSrc": "templates/injuries/03_achilles_tendon/injury.jpg",
+        "topBadge": "受傷力學示意",
+        "disclaimer": "示意圖｜阿基里斯腱斷裂／肌腱炎常見受損機制示意，非個別檢查影像",
+        "pins": [
+          {
+            "xPct": 22,
+            "yPct": 34,
+            "targetXPct": 50,
+            "targetYPct": 53,
+            "label": "缺血脆弱帶",
+            "sublabel": "跟骨上方 4–6 公分",
+            "tone": "gold",
+            "delaySec": 0.5
+          },
+          {
+            "xPct": 76,
+            "yPct": 66,
+            "targetXPct": 50,
+            "targetYPct": 62,
+            "label": "肌腱完全斷裂",
+            "sublabel": "瞬間爆發蹬地拉斷",
+            "tone": "coral",
+            "delaySec": 2.4
+          }
+        ]
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "高風險發力瞬間",
+        "pills": [
+          {
+            "label": "前腳掌瞬間蹬地",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "小腿過度緊繃",
+            "activateAtSec": 2.8
+          },
+          {
+            "label": "缺血帶瞬間拉斷",
+            "activateAtSec": 5.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "打籃球切入或羽球後撤起跳\n腳踝背屈又瞬間猛力蹬地"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "如果平時小腿太緊或已有慢性發炎\n強大拉力就會瞬間把肌腱扯斷"
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "index": "04",
+      "breadcrumb": "典型警訊與自我觀察",
+      "durationSec": 6.8,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "04",
+        "heading": "阿基里斯腱斷裂｜關鍵警訊",
+        "statusBadge": "",
+        "bullets": [
+          "後方像被人重踢一腳，常伴隨「啪」聲響",
+          "腳跟上方摸起來有凹陷空隙感",
+          "無法單腳踮腳尖，但仍可能勉強行走別誤判"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "三大觀察警訊",
+        "pills": [
+          {
+            "label": "像被踢一腳",
+            "activateAtSec": 0.4
+          },
+          {
+            "label": "無法踮腳尖",
+            "activateAtSec": 2.4
+          },
+          {
+            "label": "黃金期快就醫",
+            "activateAtSec": 4.2
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.2,
+          "text": "當下常聽到【啪】一聲\n感覺背後被球或被人狠踢一腳"
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 6.8,
+          "text": "就算還能勉強走路\n只要【無法單腳踮腳尖】就得立刻就醫！"
+        }
+      ]
+    },
+    {
+      "id": "treatment_conservative",
+      "index": "05",
+      "breadcrumb": "治療一｜復健與注射輔助",
+      "durationSec": 8.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "05",
+        "heading": "治療選擇｜肌腱炎 vs 完全斷裂",
+        "statusBadge": "",
+        "bullets": [
+          "慢性肌腱炎：負荷控制＋離心墊腳＋體外震波",
+          "完全斷裂：運動員多建議微創手術修補",
+          "保護性漸進復健：依週期調整背屈角度與負重"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "pills_sequence",
+        "eyebrow": "精準分階治療",
+        "pills": [
+          {
+            "label": "肌腱炎早期保養",
+            "activateAtSec": 0.6
+          },
+          {
+            "label": "斷裂手術修補",
+            "activateAtSec": 4
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4.2,
+          "text": "如果只是早期肌腱炎\n靠【離心踮腳訓練】與震波多能改善"
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 8.5,
+          "text": "但若是完全斷裂的運動員\n通常建議把握黃金期做【微創修補手術】"
+        }
+      ]
+    },
+    {
+      "id": "recovery_return",
+      "index": "06",
+      "breadcrumb": "復健期程與重返球場",
+      "durationSec": 7.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "placeholder",
+        "indexLabel": "06",
+        "heading": "復健與重返球場期程",
+        "statusBadge": "",
+        "bullets": [
+          "術後約 8–12 週逐步脫離保護靴恢復行走",
+          "重建小腿離心肌力與彈跳爆發力是關鍵",
+          "重返高強度球類運動平均約 9–12 個月"
+        ],
+        "complianceNote": ""
+      },
+      "callout": {
+        "type": "formula",
+        "items": [
+          {
+            "label": "黃金期評估",
+            "activateAtSec": 0.5
+          },
+          {
+            "label": "階梯式復健",
+            "activateAtSec": 2.5
+          },
+          {
+            "label": "安全回球場",
+            "activateAtSec": 4.8
+          }
+        ]
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "text": "術後保護靴按週期調整角度\n逐步喚醒小腿力量與彈性"
+        },
+        {
+          "startSec": 4,
+          "endSec": 7.5,
+          "text": "平均需要【9 到 12 個月】完整復健\n才能安全重返高強度球場"
+        }
+      ]
+    },
+    {
+      "id": "summary_return",
+      "index": "07",
+      "breadcrumb": "重返賽場｜互動提問",
+      "durationSec": 3.5,
+      "showHeader": true,
+      "showPiP": true,
+      "stage": {
+        "type": "video_stage",
+        "topBadge": "重返球場",
+        "videoSrc": "episodes/ep02_ajay_mitchell_acl/google_flow_return.mp4",
+        "fallbackImageSrc": "episodes/ep02_ajay_mitchell_acl/broll_return_court.jpg",
+        "disclaimer": "復健示意｜按階段復健與客觀肌力評估目標"
+      },
+      "callout": {
+        "type": "headline",
+        "line1": "精準診斷復健",
+        "line2Gold": "安全重返球場！"
+      },
+      "subtitles": [
+        {
+          "startSec": 0,
+          "endSec": 3.5,
+          "text": "你起床或打球前腳跟會緊繃嗎？\n留言告訴【程皓醫師】！"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "durationSec": 3.5,
+      "showHeader": false,
+      "showPiP": false,
+      "stage": {
+        "type": "outro",
+        "brandTitle": "程皓醫師 | 運動醫學",
+        "website": "drhaohao.com",
+        "tagline": "本影片為衛教科普內容，個人傷勢請諮詢專科醫師",
+        "ctaQuestion": "你打球前有習慣暖身伸展小腿嗎？\n腳跟後方會僵硬嗎？留言告訴我！"
+      },
+      "callout": {
+        "type": "none"
+      },
+      "subtitles": []
+    }
+  ]
+}
