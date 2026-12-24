@@ -449,73 +449,92 @@ export const CaseSpotlightCard: React.FC<CaseSpotlightCardProps> = ({
           )}
 
           {/* Lower half: Bold, high-contrast mobile-sized clinical headline (no tiny boxes!) */}
-          <div
-            style={{
-              flex: 1,
-              padding: '16px 20px 18px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 10,
-            }}
-          >
-            <div
-              style={{
-                display: 'inline-flex',
-                alignSelf: 'flex-start',
-                padding: '5px 14px',
-                borderRadius: TOKENS.radii.pill,
-                backgroundColor: 'rgba(255, 107, 87, 0.22)',
-                border: '2px solid rgba(255, 107, 87, 0.85)',
-                color: '#FFADA0',
-                fontSize: 21,
-                fontWeight: 900,
-              }}
-            >
-              {caseBadge}
-            </div>
-
-            <div
-              style={{
-                fontSize: 34,
-                fontWeight: 900,
-                color: TOKENS.colors.textPrimary,
-                lineHeight: 1.18,
-              }}
-            >
-              {caseTitle}
-            </div>
-
-            <div
-              style={{
-                fontSize: 27,
-                fontWeight: 900,
-                color: TOKENS.colors.goldPrimary,
-                lineHeight: 1.24,
-              }}
-            >
-              {caseSubtitle}
-            </div>
-
-            {!actionVideoSrc && !actionImageSrc && facts.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
-                {facts.slice(0, 2).map((fact) => (
+          {(() => {
+            const isMinimalPunchy = !caseSubtitle && facts.length === 0;
+            return (
+              <div
+                style={{
+                  flex: 1,
+                  padding: isMinimalPunchy ? '18px 20px' : '16px 20px 18px 20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: isMinimalPunchy ? 'center' : 'stretch',
+                  gap: isMinimalPunchy ? 16 : 10,
+                }}
+              >
+                {caseBadge && (
                   <div
-                    key={fact.label}
                     style={{
-                      fontSize: 26,
-                      fontWeight: 800,
-                      color: fact.highlight
-                        ? TOKENS.colors.goldPrimary
-                        : TOKENS.colors.textPrimary,
+                      display: 'inline-flex',
+                      alignSelf: isMinimalPunchy ? 'center' : 'flex-start',
+                      padding: isMinimalPunchy ? '8px 24px' : '5px 14px',
+                      borderRadius: TOKENS.radii.pill,
+                      backgroundColor: 'rgba(255, 107, 87, 0.24)',
+                      border: isMinimalPunchy
+                        ? '3px solid rgba(255, 107, 87, 0.92)'
+                        : '2px solid rgba(255, 107, 87, 0.85)',
+                      color: isMinimalPunchy ? '#FFD0C7' : '#FFADA0',
+                      fontSize: isMinimalPunchy ? 34 : 21,
+                      fontWeight: 900,
+                      letterSpacing: isMinimalPunchy ? '0.04em' : undefined,
                     }}
                   >
-                    • {fact.value}
+                    {caseBadge}
                   </div>
-                ))}
+                )}
+
+                <div
+                  style={{
+                    fontSize: isMinimalPunchy ? 50 : 34,
+                    fontWeight: 900,
+                    color: isMinimalPunchy
+                      ? TOKENS.colors.goldPrimary
+                      : TOKENS.colors.textPrimary,
+                    lineHeight: 1.16,
+                    textAlign: isMinimalPunchy ? 'center' : 'left',
+                    textShadow: isMinimalPunchy
+                      ? '0 4px 16px rgba(0, 0, 0, 0.6)'
+                      : undefined,
+                  }}
+                >
+                  {caseTitle}
+                </div>
+
+                {caseSubtitle && (
+                  <div
+                    style={{
+                      fontSize: 27,
+                      fontWeight: 900,
+                      color: TOKENS.colors.goldPrimary,
+                      lineHeight: 1.24,
+                    }}
+                  >
+                    {caseSubtitle}
+                  </div>
+                )}
+
+                {!actionVideoSrc && !actionImageSrc && facts.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
+                    {facts.slice(0, 2).map((fact) => (
+                      <div
+                        key={fact.label}
+                        style={{
+                          fontSize: 26,
+                          fontWeight: 800,
+                          color: fact.highlight
+                            ? TOKENS.colors.goldPrimary
+                            : TOKENS.colors.textPrimary,
+                        }}
+                      >
+                        • {fact.value}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            );
+          })()}
         </div>
 
         <div

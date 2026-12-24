@@ -112,7 +112,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
               }}
             >
               {hook?.topVideoSrc ? (
-                <Loop durationInFrames={236}>
+                <Loop durationInFrames={hook.topVideoLoopFrames ?? 120}>
                   <OffthreadVideo
                     src={staticFile(hook.topVideoSrc)}
                     muted
@@ -142,9 +142,93 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                   position: 'absolute',
                   inset: 0,
                   background:
-                    'linear-gradient(180deg, rgba(3,10,46,0.78) 0%, rgba(3,10,46,0.12) 38%, rgba(3,10,46,0.18) 64%, rgba(3,10,46,0.92) 100%)',
+                    'linear-gradient(180deg, rgba(3,10,46,0.72) 0%, rgba(3,10,46,0.08) 34%, rgba(3,10,46,0.16) 66%, rgba(3,10,46,0.92) 100%)',
                 }}
               />
+
+              {/* Pulsing red target circle over collision point (transformative sports-med commentary) */}
+              {hook?.impactCircle && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: `${hook.impactCircle.xPct}%`,
+                    top: `${hook.impactCircle.yPct}%`,
+                    transform: `translate(-50%, -50%) scale(${0.95 + 0.08 * pulse})`,
+                    width: (hook.impactCircle.radiusPx ?? 72) * 2,
+                    height: (hook.impactCircle.radiusPx ?? 72) * 2,
+                    borderRadius: '50%',
+                    border: '8px solid #FF3B30',
+                    boxShadow:
+                      '0 0 28px rgba(255, 59, 48, 0.9), inset 0 0 18px rgba(255, 59, 48, 0.35)',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {hook.impactCircle.label && (
+                    <div
+                      style={{
+                        marginTop: -44,
+                        padding: '4px 16px',
+                        borderRadius: 999,
+                        backgroundColor: '#FF3B30',
+                        color: '#FFFFFF',
+                        fontSize: 24,
+                        fontWeight: 900,
+                        whiteSpace: 'nowrap',
+                        boxShadow: '0 4px 14px rgba(0,0,0,0.65)',
+                      }}
+                    >
+                      {hook.impactCircle.label}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Glowing 3D anatomy mini-PiP in top-right (instant mute-friendly medical credibility) */}
+              {hook?.miniAnatomyPipSrc && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 118,
+                    right: 40,
+                    width: 246,
+                    height: 162,
+                    borderRadius: 18,
+                    border: `3.5px solid ${TOKENS.colors.goldPrimary}`,
+                    overflow: 'hidden',
+                    backgroundColor: '#F6F2EB',
+                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.65)',
+                  }}
+                >
+                  <Img
+                    src={staticFile(hook.miniAnatomyPipSrc)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  {hook.miniAnatomyPipLabel && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        bottom: 8,
+                        left: 10,
+                        padding: '3px 12px',
+                        borderRadius: 999,
+                        backgroundColor: 'rgba(4, 12, 48, 0.92)',
+                        border: '1.5px solid #FF6B57',
+                        color: '#FFD0C7',
+                        fontSize: 18,
+                        fontWeight: 900,
+                      }}
+                    >
+                      {hook.miniAnatomyPipLabel}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Top hook badge */}
               {hook?.topBadge && (

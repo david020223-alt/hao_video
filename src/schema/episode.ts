@@ -50,6 +50,17 @@ export interface CaseFactItem {
   highlight?: boolean;
 }
 
+export interface StatsChartBar {
+  label: string;
+  valueLabel: string;
+  sublabel?: string;
+  /** Bar fill width percentage (0..100) */
+  percent: number;
+  tone?: 'gold' | 'cyan' | 'coral';
+  icon?: 'chart' | 'ball' | 'alert';
+  activateAtSec?: number;
+}
+
 export type StageCardConfig =
   | {
       type: 'dual_comparison';
@@ -105,6 +116,15 @@ export type StageCardConfig =
         topBadge: string;
         disclaimer: string;
       };
+    }
+  | {
+      type: 'stats_chart';
+      heading: string;
+      topBadge?: string;
+      bars: StatsChartBar[];
+      scaleLeft?: string;
+      scaleRight?: string;
+      footnote?: string;
     }
   | {
       type: 'outro';
@@ -171,8 +191,21 @@ export interface PresenterHookIntroConfig {
   layout?: 'full_bleed' | 'split_top_visual';
   /** Optional top-half image path inside public/ for split_top_visual mode */
   topImageSrc?: string;
-  /** Optional top-half video path inside public/ for split_top_visual mode */
+  /** Optional top-half muted video path inside public/ for split_top_visual mode */
   topVideoSrc?: string;
+  /** Optional exact loop duration in frames for short muted slow-mo impact clips */
+  topVideoLoopFrames?: number;
+  /** Optional pulsing red target circle drawn over the impact point (transformative commentary visual) */
+  impactCircle?: {
+    xPct: number;
+    yPct: number;
+    radiusPx?: number;
+    label?: string;
+  };
+  /** Optional glowing 3D anatomy mini-PiP overlaid in top-right of the hook visual (mute-friendly credibility) */
+  miniAnatomyPipSrc?: string;
+  /** Optional short label inside the mini 3D anatomy PiP (e.g. "股四頭肌") */
+  miniAnatomyPipLabel?: string;
   /** Top badge shown over the split visual, e.g. "球星急診室 EP01" */
   topBadge?: string;
   /** Punchy white hook headline shown during opening seconds */

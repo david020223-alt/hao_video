@@ -19,6 +19,7 @@ import {
 } from '../components/cards/CaseSpotlightCard';
 import { OutroCard } from '../components/cards/OutroCard';
 import { PlaceholderReviewCard } from '../components/cards/PlaceholderReviewCard';
+import { StatsChartCard } from '../components/cards/StatsChartCard';
 import { VideoStageCard } from '../components/cards/VideoStageCard';
 import { EpisodeConfig, RenderMode, SceneConfig } from '../schema/episode';
 import { TOKENS } from '../theme/tokens';
@@ -164,6 +165,16 @@ const SceneContent: React.FC<{
             complianceNote={scene.stage.complianceNote}
             mode={mode}
             finalMedia={scene.stage.finalMedia}
+          />
+        )}
+        {scene.stage.type === 'stats_chart' && (
+          <StatsChartCard
+            heading={scene.stage.heading}
+            topBadge={scene.stage.topBadge}
+            bars={scene.stage.bars}
+            scaleLeft={scene.stage.scaleLeft}
+            scaleRight={scene.stage.scaleRight}
+            footnote={scene.stage.footnote}
           />
         )}
       </div>
