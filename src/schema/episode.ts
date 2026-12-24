@@ -187,8 +187,12 @@ export interface SceneConfig {
 export interface PresenterHookIntroConfig {
   /** Duration in seconds for full-screen / split-screen presenter opening before morphing into PiP */
   durationSec: number;
-  /** 'split_top_visual' shows dramatic visual on top + large HD presenter on bottom; 'full_bleed' shows full-screen presenter */
-  layout?: 'full_bleed' | 'split_top_visual';
+  /**
+   * 'hero_video_corner_pip': giant (~60% screen) top impact video + ~1/4-screen bottom-right doctor PiP (recommended default);
+   * 'split_top_visual': 50/50 split visual on top + full-width presenter on bottom;
+   * 'full_bleed': full-screen presenter
+   */
+  layout?: 'full_bleed' | 'split_top_visual' | 'hero_video_corner_pip';
   /** Optional top-half image path inside public/ for split_top_visual mode */
   topImageSrc?: string;
   /** Optional top-half muted video path inside public/ for split_top_visual mode */

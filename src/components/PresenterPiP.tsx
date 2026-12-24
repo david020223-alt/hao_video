@@ -44,8 +44,10 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
         })
     : 1;
 
-  const isSplit = hook?.layout !== 'full_bleed';
-  const splitTopHeight = 680;
+  const isHeroCorner = hook?.layout === 'hero_video_corner_pip';
+  const isSplit = hook?.layout === 'split_top_visual' || (!hook?.layout && hasHook);
+  const hasTopVisual = isSplit || isHeroCorner;
+  const splitTopHeight = isHeroCorner ? 1120 : 680;
 
   // Target settled PiP rectangle in absolute canvas coordinates
   const pipLeft = TOKENS.canvas.width - TOKENS.layout.pipRight - TOKENS.layout.pipWidth;
@@ -54,21 +56,40 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
   const pipHeight = TOKENS.layout.pipHeight;
 
   // Starting hook rectangle for the presenter video
-  const startLeft = 0;
-  const startTop = isSplit ? splitTopHeight : 0;
-  const startWidth = TOKENS.canvas.width;
-  const startHeight = isSplit ? TOKENS.canvas.height - splitTopHeight : TOKENS.canvas.height;
+  const cornerWidth = 468;
+  const cornerHeight = 580;
+  const cornerRight = 56;
+  const startLeft = isHeroCorner
+    ? TOKENS.canvas.width - cornerRight - cornerWidth
+    : 0;
+  const startTop = isHeroCorner
+    ? 865
+    : isSplit
+      ? splitTopHeight
+      : 0;
+  const startWidth = isHeroCorner ? cornerWidth : TOKENS.canvas.width;
+  const startHeight = isHeroCorner
+    ? cornerHeight
+    : isSplit
+      ? TOKENS.canvas.height - splitTopHeight
+      : TOKENS.canvas.height;
 
   const boxLeft = interpolate(morph, [0, 1], [startLeft, pipLeft]);
   const boxTop = interpolate(morph, [0, 1], [startTop, pipTop]);
   const boxWidth = interpolate(morph, [0, 1], [startWidth, pipWidth]);
   const boxHeight = interpolate(morph, [0, 1], [startHeight, pipHeight]);
-  const borderRadius = interpolate(morph, [0, 1], [0, TOKENS.radii.pip]);
-  const borderWidth = interpolate(morph, [0, 1], [0, 4]);
-  const badgeOpacity = interpolate(morph, [0.55, 1], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const borderRadius = interpolate(
+    morph,
+    [0, 1],
+    [isHeroCorner ? 26 : 0, TOKENS.radii.pip]
+  );
+  const borderWidth = interpolate(morph, [0, 1], [isHeroCorner ? 5 : 0, 4]);
+  const badgeOpacity = isHeroCorner
+    ? 1
+    : interpolate(morph, [0.55, 1], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
   const hookOverlayOpacity = hasHook
     ? interpolate(morph, [0, 0.75], [1, 0], {
         extrapolateLeft: 'clamp',
@@ -97,20 +118,35 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
             fontFamily: TOKENS.font.family,
           }}
         >
-          {isSplit && (
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: TOKENS.canvas.width,
-                height: splitTopHeight,
-                overflow: 'hidden',
-                backgroundColor: '#040C30',
-                borderBottom: `6px solid ${TOKENS.colors.goldPrimary}`,
-                boxShadow: '0 10px 32px rgba(0, 0, 0, 0.55)',
-              }}
-            >
+          {hasTopVisual && (
+            <>
+              {/* Deep navy studio canvas underneath giant top video so slide-01 never bleeds through */}
+              {isHeroCorner && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: splitTopHeight,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    background:
+                      'linear-gradient(180deg, #07144A 0%, #040B2E 55%, #02071F 100%)',
+                  }}
+                />
+              )}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: TOKENS.canvas.width,
+                  height: splitTopHeight,
+                  overflow: 'hidden',
+                  backgroundColor: '#040C30',
+                  borderBottom: `6px solid ${TOKENS.colors.goldPrimary}`,
+                  boxShadow: '0 10px 32px rgba(0, 0, 0, 0.55)',
+                }}
+              >
               {hook?.topVideoSrc ? (
                 <Loop durationInFrames={hook.topVideoLoopFrames ?? 120}>
                   <OffthreadVideo
@@ -252,8 +288,8 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                 </div>
               )}
 
-              {/* Giant viral hook headline anchored cleanly at lower edge of top visual */}
-              {(hook?.hookHeadline || hook?.hookSublineGold) && (
+              {/* Giant viral hook headline anchored cleanly at lower edge of top visual (for split_top_visual) */}
+              {!isHeroCorner && (hook?.hookHeadline || hook?.hookSublineGold) && (
                 <div
                   style={{
                     position: 'absolute',
@@ -294,10 +330,52 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                 </div>
               )}
             </div>
+            {/* Left-side bold hook headline beside bottom-right corner PiP (for hero_video_corner_pip) */}
+            {isHeroCorner && (hook?.hookHeadline || hook?.hookSublineGold) && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: splitTopHeight + 36,
+                  left: 48,
+                  width: 472,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                }}
+              >
+                {hook.hookHeadline && (
+                  <div
+                    style={{
+                      fontSize: 54,
+                      fontWeight: 900,
+                      color: TOKENS.colors.textPrimary,
+                      lineHeight: 1.2,
+                      textShadow: '0 4px 18px rgba(0,0,0,0.85)',
+                    }}
+                  >
+                    {hook.hookHeadline}
+                  </div>
+                )}
+                {hook.hookSublineGold && (
+                  <div
+                    style={{
+                      fontSize: 48,
+                      fontWeight: 900,
+                      color: TOKENS.colors.goldPrimary,
+                      lineHeight: 1.22,
+                      textShadow: '0 4px 18px rgba(0,0,0,0.85)',
+                    }}
+                  >
+                    {hook.hookSublineGold}
+                  </div>
+                )}
+              </div>
+            )}
+            </>
           )}
 
           {/* Full-bleed floating hook header when layout === 'full_bleed' */}
-          {!isSplit && (hook?.hookHeadline || hook?.hookSublineGold) && (
+          {!hasTopVisual && (hook?.hookHeadline || hook?.hookSublineGold) && (
             <div
               style={{
                 position: 'absolute',
