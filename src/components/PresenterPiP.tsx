@@ -56,14 +56,14 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
   const pipHeight = TOKENS.layout.pipHeight;
 
   // Starting hook rectangle for the presenter video
-  const cornerWidth = 468;
-  const cornerHeight = 580;
+  const cornerWidth = 406;
+  const cornerHeight = 504;
   const cornerRight = 56;
   const startLeft = isHeroCorner
     ? TOKENS.canvas.width - cornerRight - cornerWidth
     : 0;
   const startTop = isHeroCorner
-    ? 865
+    ? 940
     : isSplit
       ? splitTopHeight
       : 0;

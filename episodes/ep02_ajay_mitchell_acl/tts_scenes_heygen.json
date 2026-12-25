@@ -1,7 +1,7 @@
 {
   "episodeId": "ep02_ajay_mitchell_acl",
   "title": "雷霆隊後衛米契爾左膝 ACL + MCL 撕裂：為什麼兩條韌帶常常一起斷？",
-  "generatedAt": "2026-12-23T09:21:58.733Z",
+  "generatedAt": "2026-12-25T00:21:07.417Z",
   "heygenBrandGlossary": [
     {
       "term": "Ajay Mitchell",
@@ -29,6 +29,15 @@
       "category": "player",
       "observedError": "中英夾雜易語氣斷裂",
       "verifiedFix": "口播直接唸「恩比德」，畫面卡片同步顯示英文 Joel Embiid，最自然流暢"
+    },
+    {
+      "term": "Luka Doncic",
+      "displayZh": "東契奇",
+      "ttsReplacement": "东气奇",
+      "heygenPronunciation": "东气奇",
+      "category": "player",
+      "observedError": "HeyGen 中文引擎會把破音字「契」誤讀成 xī（聽起來像「東西奇」）",
+      "verifiedFix": "配音稿改寫「东气奇」可 100% 穩定唸出 dōng qì qí，繁體字幕維持「東契奇」"
     },
     {
       "term": "ACL",
