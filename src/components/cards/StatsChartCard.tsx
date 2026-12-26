@@ -57,6 +57,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const isDense = bars.length >= 4;
 
   const cardEnter = spring({
     frame,
@@ -108,11 +109,12 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
           flex: 1,
           borderRadius: TOKENS.radii.innerCard,
           border: '1.5px solid rgba(247, 209, 23, 0.34)',
-          padding: '22px 28px 18px 28px',
+          padding: isDense ? '16px 24px 12px 24px' : '22px 28px 18px 28px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          gap: 14,
+          gap: isDense ? 8 : 14,
+          overflow: 'hidden',
         }}
       >
         {/* Header row */}
@@ -170,7 +172,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            gap: 18,
+            gap: isDense ? 9 : 18,
           }}
         >
           {bars.map((bar) => {
@@ -194,9 +196,9 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 8,
-                  padding: '12px 16px',
-                  borderRadius: 16,
+                  gap: isDense ? 5 : 8,
+                  padding: isDense ? '8px 14px' : '12px 16px',
+                  borderRadius: 14,
                   backgroundColor: active
                     ? 'rgba(255, 255, 255, 0.06)'
                     : 'rgba(255, 255, 255, 0.025)',
@@ -218,7 +220,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
                     <RowIcon icon={bar.icon} color={tone.accent} />
                     <div
                       style={{
-                        fontSize: 28,
+                        fontSize: isDense ? 25 : 28,
                         fontWeight: 800,
                         color: TOKENS.colors.textPrimary,
                       }}
@@ -235,7 +237,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
                   >
                     <span
                       style={{
-                        fontSize: 34,
+                        fontSize: isDense ? 29 : 34,
                         fontWeight: 900,
                         color: tone.accent,
                       }}
@@ -260,7 +262,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
                 <div
                   style={{
                     width: '100%',
-                    height: 22,
+                    height: isDense ? 15 : 22,
                     borderRadius: 999,
                     backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     overflow: 'hidden',

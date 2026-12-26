@@ -199,12 +199,17 @@ export interface PresenterHookIntroConfig {
   topVideoSrc?: string;
   /** Optional exact loop duration in frames for short muted slow-mo impact clips */
   topVideoLoopFrames?: number;
-  /** Optional pulsing red target circle drawn over the impact point (transformative commentary visual) */
+  /** Optional pulsing red target circle or pointer line drawn over the injury point (transformative commentary visual) */
   impactCircle?: {
     xPct: number;
     yPct: number;
     radiusPx?: number;
     label?: string;
+    /** 'circle' (default pulsing target ring) or 'pointer' (clean callout line + anchor dot for moving limbs) */
+    style?: 'circle' | 'pointer';
+    /** Label badge position in percent when style === 'pointer' */
+    labelXPct?: number;
+    labelYPct?: number;
   };
   /** Optional glowing 3D anatomy mini-PiP overlaid in top-right of the hook visual (mute-friendly credibility) */
   miniAnatomyPipSrc?: string;

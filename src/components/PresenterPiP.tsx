@@ -182,8 +182,78 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                 }}
               />
 
-              {/* Pulsing red target circle over collision point (transformative sports-med commentary) */}
-              {hook?.impactCircle && (
+              {/* Pulsing red target circle OR clean broadcast pointer line over injury point */}
+              {hook?.impactCircle && hook.impactCircle.style === 'pointer' ? (
+                (() => {
+                  const tx = (hook.impactCircle.xPct / 100) * TOKENS.canvas.width;
+                  const ty = (hook.impactCircle.yPct / 100) * splitTopHeight;
+                  const lx = ((hook.impactCircle.labelXPct ?? Math.max(12, hook.impactCircle.xPct - 18)) / 100) * TOKENS.canvas.width;
+                  const ly = ((hook.impactCircle.labelYPct ?? Math.max(18, hook.impactCircle.yPct - 14)) / 100) * splitTopHeight;
+                  const elbowX = lx + (tx > lx ? 48 : -48);
+                  return (
+                    <>
+                      <svg
+                        width={TOKENS.canvas.width}
+                        height={splitTopHeight}
+                        viewBox={`0 0 ${TOKENS.canvas.width} ${splitTopHeight}`}
+                        style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+                      >
+                        <defs>
+                          <filter id="ptrGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="5" floodColor="rgba(0,0,0,0.75)" />
+                          </filter>
+                        </defs>
+                        <polyline
+                          points={`${lx},${ly} ${elbowX},${ly} ${tx},${ty}`}
+                          fill="none"
+                          stroke="rgba(0,0,0,0.65)"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <polyline
+                          points={`${lx},${ly} ${elbowX},${ly} ${tx},${ty}`}
+                          fill="none"
+                          stroke="#FF3B30"
+                          strokeWidth="5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          filter="url(#ptrGlow)"
+                        />
+                        <circle
+                          cx={tx}
+                          cy={ty}
+                          r={8 + 2.5 * pulse}
+                          fill="#FF3B30"
+                          stroke="#FFFFFF"
+                          strokeWidth="3.5"
+                        />
+                      </svg>
+                      {hook.impactCircle.label && (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: lx,
+                            top: ly,
+                            transform: 'translate(-50%, -50%)',
+                            padding: '6px 20px',
+                            borderRadius: 999,
+                            backgroundColor: '#FF3B30',
+                            border: '2.5px solid #FFFFFF',
+                            color: '#FFFFFF',
+                            fontSize: 25,
+                            fontWeight: 900,
+                            whiteSpace: 'nowrap',
+                            boxShadow: '0 6px 18px rgba(0,0,0,0.68)',
+                          }}
+                        >
+                          {hook.impactCircle.label}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()
+              ) : hook?.impactCircle ? (
                 <div
                   style={{
                     position: 'absolute',
@@ -219,7 +289,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                     </div>
                   )}
                 </div>
-              )}
+              ) : null}
 
               {/* Glowing 3D anatomy mini-PiP in top-right (instant mute-friendly medical credibility) */}
               {hook?.miniAnatomyPipSrc && (
@@ -350,6 +420,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                       fontWeight: 900,
                       color: TOKENS.colors.textPrimary,
                       lineHeight: 1.2,
+                      whiteSpace: 'pre-line',
                       textShadow: '0 4px 18px rgba(0,0,0,0.85)',
                     }}
                   >
@@ -363,6 +434,7 @@ export const PresenterPiP: React.FC<PresenterPiPProps> = ({ presenter }) => {
                       fontWeight: 900,
                       color: TOKENS.colors.goldPrimary,
                       lineHeight: 1.22,
+                      whiteSpace: 'pre-line',
                       textShadow: '0 4px 18px rgba(0,0,0,0.85)',
                     }}
                   >
