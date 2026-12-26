@@ -121,6 +121,8 @@ export type StageCardConfig =
       type: 'stats_chart';
       heading: string;
       topBadge?: string;
+      /** 'bars' (default horizontal bar comparison / ladder) or 'kpi' (giant bold player stat numbers, no bars) */
+      variant?: 'bars' | 'kpi';
       bars: StatsChartBar[];
       scaleLeft?: string;
       scaleRight?: string;

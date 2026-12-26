@@ -6,6 +6,7 @@ import { TOKENS } from '../../theme/tokens';
 interface StatsChartCardProps {
   heading: string;
   topBadge?: string;
+  variant?: 'bars' | 'kpi';
   bars: StatsChartBar[];
   scaleLeft?: string;
   scaleRight?: string;
@@ -50,6 +51,7 @@ const RowIcon: React.FC<{ icon?: StatsChartBar['icon']; color: string }> = ({
 export const StatsChartCard: React.FC<StatsChartCardProps> = ({
   heading,
   topBadge = '實證數據圖解',
+  variant = 'bars',
   bars,
   scaleLeft = '短期：2–3 場',
   scaleRight = '嚴重：數週恢復',
@@ -165,7 +167,100 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
           )}
         </div>
 
-        {/* Visual Horizontal Bar Comparison Rows */}
+        {/* Giant Big-Number KPI Tiles (variant === 'kpi') OR Horizontal Comparison Bars */}
+        {variant === 'kpi' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'stretch',
+              justifyContent: 'center',
+              gap: bars.length >= 3 ? 16 : 24,
+              padding: '6px 0',
+            }}
+          >
+            {bars.map((bar) => {
+              const tone = toneMap[bar.tone || 'gold'];
+              const startFrame = Math.round((bar.activateAtSec ?? 0) * fps);
+              const active = frame >= startFrame;
+              const pop = spring({
+                frame: Math.max(0, frame - startFrame),
+                fps,
+                config: { damping: 14, stiffness: 140 },
+                durationInFrames: 20,
+              });
+              const scale = active ? interpolate(pop, [0, 1], [0.88, 1]) : 0.94;
+              const tileOpacity = active ? 1 : 0.35;
+
+              return (
+                <div
+                  key={bar.label}
+                  style={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textAlign: 'center',
+                    padding: '22px 14px',
+                    borderRadius: 20,
+                    background: active
+                      ? 'linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%)'
+                      : 'rgba(255, 255, 255, 0.02)',
+                    border: active
+                      ? `3px solid ${tone.accent}`
+                      : '1.5px solid rgba(255, 255, 255, 0.14)',
+                    boxShadow: active ? tone.glow : 'none',
+                    opacity: tileOpacity,
+                    transform: `scale(${scale})`,
+                    gap: 14,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      fontSize: bars.length >= 3 ? 24 : 28,
+                      fontWeight: 800,
+                      color: TOKENS.colors.textSecondary,
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    <RowIcon icon={bar.icon} color={tone.accent} />
+                    <span>{bar.label}</span>
+                  </div>
+                  <div
+                    style={{
+                      fontSize: bars.length >= 3 ? 68 : 84,
+                      fontWeight: 900,
+                      color: tone.accent,
+                      lineHeight: 1.05,
+                      letterSpacing: '-0.02em',
+                      textShadow: active ? '0 4px 20px rgba(0,0,0,0.6)' : 'none',
+                    }}
+                  >
+                    {bar.valueLabel}
+                  </div>
+                  {bar.sublabel && (
+                    <div
+                      style={{
+                        fontSize: bars.length >= 3 ? 21 : 24,
+                        fontWeight: 700,
+                        color: TOKENS.colors.textPrimary,
+                        opacity: 0.9,
+                        lineHeight: 1.25,
+                      }}
+                    >
+                      {bar.sublabel}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
         <div
           style={{
             flex: 1,
@@ -282,6 +377,7 @@ export const StatsChartCard: React.FC<StatsChartCardProps> = ({
             );
           })}
         </div>
+        )}
 
         {/* Bottom time-scale reference ruler */}
         <div

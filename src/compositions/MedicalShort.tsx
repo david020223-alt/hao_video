@@ -171,6 +171,7 @@ const SceneContent: React.FC<{
           <StatsChartCard
             heading={scene.stage.heading}
             topBadge={scene.stage.topBadge}
+            variant={scene.stage.variant}
             bars={scene.stage.bars}
             scaleLeft={scene.stage.scaleLeft}
             scaleRight={scene.stage.scaleRight}
