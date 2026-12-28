@@ -17,5 +17,9 @@
 
 ## 4. 程皓醫師專屬 HeyGen 模板與後製規格
 - **音色**：`Dr. Cheng Hao Studio v2`（`Chinese`、`Speed: 1.2`）；英文縮寫一律加連字號（`N-B-A`、`D-V`、`A-C-L`），數字轉中文大寫，音訊後製套用微調廣播暖度 EQ 與 `-14.0 LUFS` 響度標準化。
-- **人像與動作**：`Hao` 閉唇放鬆微笑 Look ＋ `Avatar 6` 標準版 ＋ `更具表情的動作` **關閉**；自訂動作指令為「自我介紹時輕放手在胸口一次、不拍兩下，其餘時間放鬆自然小幅度點頭」。
+- **人像與表情／手勢情緒分級**：
+  - 固定使用 `Hao` 閉唇基準 Look ＋ `Avatar 6` 標準版 ＋ `更具表情的動作` **關閉**。
+  - **嚴肅傷病消息（如球星剛受傷、韌帶／肌腱斷裂）**：**開場先不笑（保持專注、關切、沉穩表情）**，直到**自我介紹時才帶出溫暖微笑**，並以**左手單手輕放胸口一次（不拍兩下）**，其餘時間雙手自然放下。
+    - Custom Motion Prompt：`Calm, empathetic medical doctor speaking naturally to camera with subtle small mouth movement; start with a serious, concerned, neutral expression with no smile during the opening injury news, then transition into a warm gentle smile and rest only the left hand lightly over the chest once without tapping during self-introduction, otherwise keep both hands relaxed down.`
+  - **勵志回歸／一般衛教消息**：自然親切開場，自我介紹時同樣**左手單手輕放胸口一次（不拍兩下）**。
 - **臉部陰影柔光補亮**：後製固定套用暗部柔化曲線（`curves=master='0/0 0.16/0.24 0.48/0.54 0.84/0.87 1/1',eq=contrast=0.95:brightness=0.02:saturation=1.03`），柔和眼下與下顎陰影且保留白袍細節。
