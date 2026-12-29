@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -35,6 +36,8 @@ export type BreakingTradeProps = {
   title?: string;
   audioSrc?: string;
   voiceSrc?: string;
+  presenterVideoSrc?: string;
+  brandBadge?: string;
   timings?: BreakingTradeTimings;
 };
 
@@ -164,7 +167,7 @@ const TopHeader: React.FC<{ title: string; tag: string; isCrimson?: boolean }> =
 };
 
 /* Scene 1: Breaking Flash Reveal with Warriors #3 AD Photo framed cleanly below header */
-const Scene1Breaking: React.FC<{ title: string }> = ({ title }) => {
+const Scene1Breaking: React.FC<{ title: string; hasPip?: boolean }> = ({ title, hasPip }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const slam = spring({ frame, fps, config: { damping: 12, stiffness: 180 }, durationInFrames: 18 });
@@ -219,27 +222,27 @@ const Scene1Breaking: React.FC<{ title: string }> = ({ title }) => {
       <div
         style={{
           position: 'absolute',
-          bottom: 215,
-          left: 56,
-          right: 56,
+          bottom: hasPip ? 235 : 265,
+          left: hasPip ? 40 : 56,
+          right: hasPip ? 320 : 56,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          alignItems: hasPip ? 'flex-start' : 'center',
           gap: 18,
-          transform: `scale(${interpolate(slam, [0, 1], [1.22, 1])})`,
+          transform: `scale(${interpolate(slam, [0, 1], [1.18, 1])})`,
           opacity: slam,
           zIndex: 20,
         }}
       >
         <div
           style={{
-            padding: '22px 46px',
+            padding: hasPip ? '20px 34px' : '22px 46px',
             borderRadius: 24,
             background: 'linear-gradient(90deg, #F59E0B 0%, #F7D117 50%, #F59E0B 100%)',
             color: '#06123B',
-            fontSize: 66,
+            fontSize: hasPip ? 56 : 66,
             fontWeight: 900,
-            letterSpacing: '0.03em',
+            letterSpacing: '0.02em',
             boxShadow: '0 14px 36px rgba(247, 209, 23, 0.45)',
           }}
         >
@@ -247,9 +250,10 @@ const Scene1Breaking: React.FC<{ title: string }> = ({ title }) => {
         </div>
         <div
           style={{
-            fontSize: 40,
+            fontSize: 38,
             fontWeight: 800,
             color: '#F8FAFC',
+            paddingLeft: hasPip ? 8 : 0,
             textShadow: '0 4px 16px rgba(0,0,0,0.9)',
             opacity: subPop,
             transform: `translateY(${interpolate(subPop, [0, 1], [18, 0])}px)`,
@@ -284,10 +288,10 @@ const Scene2WarriorsGet: React.FC<{ title: string }> = ({ title }) => {
       <div
         style={{
           position: 'absolute',
-          top: 345,
+          top: 340,
           left: 56,
           right: 56,
-          height: 1020,
+          height: 940,
           borderRadius: 34,
           border: `5px solid ${TOKENS.colors.goldPrimary}`,
           background:
@@ -377,11 +381,11 @@ const Scene2WarriorsGet: React.FC<{ title: string }> = ({ title }) => {
         </div>
       </div>
 
-      {/* Bottom accent bar */}
+      {/* Bottom accent bar (clears bottom-right corner PiP cleanly) */}
       <div
         style={{
           position: 'absolute',
-          bottom: 255,
+          top: 1315,
           left: 56,
           right: 56,
           textAlign: 'center',
@@ -476,7 +480,7 @@ const Scene3WizardsGet: React.FC<{
                   display: 'flex',
                   alignItems: 'center',
                   gap: 24,
-                  height: 245,
+                  height: 222,
                   borderRadius: 26,
                   border: '3px solid rgba(248, 113, 113, 0.65)',
                   background:
@@ -619,10 +623,10 @@ const Scene4BigThree: React.FC<{
       <div
         style={{
           position: 'absolute',
-          top: 360,
+          top: 350,
           left: 36,
           right: 36,
-          height: 690,
+          height: 640,
           borderRadius: 34,
           border: `4px solid ${TOKENS.colors.goldPrimary}`,
           background:
@@ -718,13 +722,13 @@ const Scene4BigThree: React.FC<{
       <div
         style={{
           position: 'absolute',
-          top: 1095,
+          top: 1030,
           left: 48,
           right: 48,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 24,
+          gap: 20,
           textAlign: 'center',
         }}
       >
@@ -924,7 +928,7 @@ const Scene5Reactions: React.FC<{ title: string; card2Delay?: number }> = ({
       <div
         style={{
           position: 'absolute',
-          bottom: 430,
+          top: 1120,
           left: 52,
           right: 52,
           display: 'flex',
@@ -1049,15 +1053,124 @@ const Scene6Outro: React.FC<{ ctaDelay?: number }> = ({ ctaDelay = 12 }) => {
   );
 };
 
+/* Persistent bottom-right corner PiP of Dr. Cheng Hao (zero flicker, continuous audio) */
+const CornerPresenterPiP: React.FC<{ videoSrc: string }> = ({ videoSrc }) => {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: 44,
+        bottom: 185,
+        width: 252,
+        height: 332,
+        borderRadius: TOKENS.radii.pip,
+        border: `4px solid ${TOKENS.colors.goldPrimary}`,
+        backgroundColor: '#040C30',
+        overflow: 'hidden',
+        boxShadow: '0 16px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(247, 209, 23, 0.28)',
+        zIndex: 40,
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile(videoSrc)}
+        volume={1.0}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: '50% 18%',
+          transform: 'scale(1.06)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          padding: '6px 0 7px 0',
+          background: 'linear-gradient(180deg, rgba(4,12,48,0) 0%, rgba(4,12,48,0.92) 55%)',
+          textAlign: 'center',
+          fontFamily: FONT,
+          fontSize: 22,
+          fontWeight: 900,
+          color: TOKENS.colors.goldPrimary,
+          letterSpacing: '0.06em',
+        }}
+      >
+        程皓醫師
+      </div>
+    </div>
+  );
+};
+
+/* Persistent gold-bordered corner brand pill ("程皓醫師｜運動醫學") — zero avatar needed */
+const CornerBrandBadge: React.FC<{ label: string; hideAfterFrame?: number }> = ({
+  label,
+  hideAfterFrame,
+}) => {
+  const frame = useCurrentFrame();
+  const opacity =
+    hideAfterFrame !== undefined
+      ? interpolate(frame, [hideAfterFrame - 6, hideAfterFrame + 4], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 1;
+
+  if (opacity <= 0.01) {
+    return null;
+  }
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: 48,
+        bottom: 155,
+        zIndex: 40,
+        opacity,
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '10px 26px',
+        borderRadius: TOKENS.radii.pill,
+        border: `2.5px solid ${TOKENS.colors.goldPrimary}`,
+        backgroundColor: 'rgba(4, 12, 48, 0.90)',
+        color: TOKENS.colors.goldPrimary,
+        fontFamily: FONT,
+        fontSize: 28,
+        fontWeight: 900,
+        letterSpacing: '0.05em',
+        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.58), 0 0 14px rgba(247, 209, 23, 0.22)',
+      }}
+    >
+      <span
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: '50%',
+          backgroundColor: TOKENS.colors.goldPrimary,
+          flexShrink: 0,
+        }}
+      />
+      {label}
+    </div>
+  );
+};
+
 export const BreakingTradeShort: React.FC<BreakingTradeProps> = ({
   title = '勇士重磅交易！',
   audioSrc = 'audio/hao_clinical_calm_bed.mp3',
   voiceSrc,
+  presenterVideoSrc,
+  brandBadge = '程皓醫師｜運動醫學',
   timings = DEFAULT_TIMINGS,
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const bgmBaseVol = voiceSrc ? 0.14 : 0.58;
+  const hasNarration = Boolean(presenterVideoSrc || voiceSrc);
+  const bgmBaseVol = hasNarration ? 0.14 : 0.58;
   const bgmVol = interpolate(frame, [durationInFrames - 45, durationInFrames], [bgmBaseVol, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -1066,10 +1179,10 @@ export const BreakingTradeShort: React.FC<BreakingTradeProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: '#02081F' }}>
       {audioSrc && <Audio src={staticFile(audioSrc)} volume={bgmVol} />}
-      {voiceSrc && <Audio src={staticFile(voiceSrc)} volume={1.0} />}
+      {!presenterVideoSrc && voiceSrc && <Audio src={staticFile(voiceSrc)} volume={1.0} />}
 
       <Sequence from={timings.scene1.from} durationInFrames={timings.scene1.duration}>
-        <Scene1Breaking title={title} />
+        <Scene1Breaking title={title} hasPip={Boolean(presenterVideoSrc)} />
       </Sequence>
 
       <Sequence from={timings.scene2.from} durationInFrames={timings.scene2.duration}>
@@ -1095,6 +1208,12 @@ export const BreakingTradeShort: React.FC<BreakingTradeProps> = ({
       <Sequence from={timings.scene6.from} durationInFrames={timings.scene6.duration}>
         <Scene6Outro ctaDelay={timings.scene6CtaDelay} />
       </Sequence>
+
+      {presenterVideoSrc ? (
+        <CornerPresenterPiP videoSrc={presenterVideoSrc} />
+      ) : brandBadge ? (
+        <CornerBrandBadge label={brandBadge} hideAfterFrame={timings.scene6.from} />
+      ) : null}
     </AbsoluteFill>
   );
 };
