@@ -1,3 +1,5 @@
+import { SeriesThemeId } from '../theme/seriesThemes';
+
 export type RenderMode = 'review' | 'final';
 
 export interface SubtitleCue {
@@ -242,6 +244,8 @@ export interface PresenterConfig {
   audioSrc?: string;
   /** Volume 0-1 */
   audioVolume?: number;
+  /** When true, hides the doctor avatar/video PiP box and renders only the persistent corner brand badge pill */
+  badgeOnly?: boolean;
   /** Optional viral Shorts full/split-screen presenter opening that smoothly morphs into PiP */
   hookIntro?: PresenterHookIntroConfig;
 }
@@ -274,7 +278,9 @@ export interface CoverConfig {
 
 export interface EpisodeConfig {
   id: string;
-  /** Series title rendered in bright yellow on row 1, e.g. "球星傷病解密" */
+  /** Visual series theme: 'er_broadcast' (《球星急診室》, default) or 'biomech_lab' (《球星人體實驗室》) */
+  theme?: SeriesThemeId;
+  /** Series title rendered in primary accent on row 1, e.g. "球星傷病解密" or "球星人體實驗室" */
   seriesTitle?: string;
   /** Episode pill code next to seriesTitle, e.g. "EP02" */
   episodeTag?: string;
